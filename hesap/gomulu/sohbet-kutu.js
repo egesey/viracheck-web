@@ -150,6 +150,7 @@ const SVG = {
   kilit: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
   belge: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>',
   geri: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg>',
+  ok: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
   dis: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
   sohbet: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg>',
   tik: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>',
@@ -204,7 +205,7 @@ export async function kur(el, s) {
     bosalt(sagUst);
     if (!k) return;
     sagUst.append(
-      h('a', { sinif: 'ust-link', href: git('/mesajlar'), target: '_blank', rel: 'noopener' }, L.tum, svg('dis')),
+      h('a', { sinif: 'ust-link', href: git('/mesajlar') }, L.tum, svg('ok')),
     );
   }
   const durdur = () => { if (zamanlayici) clearInterval(zamanlayici); zamanlayici = null; };
@@ -323,9 +324,9 @@ export async function kur(el, s) {
       if (t.durum === 'onaylandi' && !t.iade) dug.append(adim(L.odedim, 'm.odemeBildir', tid, L.odediniz));
       // İptal / iade adımları sözleşme sayfasında (rezervasyon sitesi) yürür; kutu durumu gösterir ve oraya götürür.
       if (t.iade || (['onaylandi', 'odeme_bildirildi', 'odeme_alindi'].includes(t.durum) && t.belgeVar)) {
-        dug.append(h('a', { sinif: 'cizgi-dug', href: git(`/belge#id=${encodeURIComponent(tid)}`), target: '_blank', rel: 'noopener' }, t.iade ? L.iadeAyrinti : L.iptalIade));
+        dug.append(h('a', { sinif: 'cizgi-dug', href: git(`/belge#id=${encodeURIComponent(tid)}`) }, t.iade ? L.iadeAyrinti : L.iptalIade));
       }
-      if (t.belgeVar) dug.append(h('a', { sinif: 'cizgi-dug', href: git(`/belge#id=${encodeURIComponent(tid)}`), target: '_blank', rel: 'noopener' }, svg('belge'), L.sozlesmeAc));
+      if (t.belgeVar) dug.append(h('a', { sinif: 'cizgi-dug', href: git(`/belge#id=${encodeURIComponent(tid)}`) }, svg('belge'), L.sozlesmeAc));
       kart.append(
         h('div', { sinif: 'teklif-bas' }, h('span', { sinif: 'etiket', metin: L.teklif }), durumRozeti({ durum: t.durum, iade: t.iade }, t.iade ? L.iadeDurum?.[t.iade.durum] ?? t.durumYazi : L.durum[t.durum] ?? t.durumYazi)),
         h('h3', { metin: tk.baslik }),
@@ -488,7 +489,7 @@ export async function kur(el, s) {
         svg('sohbet'),
         h('b', { metin: L.buSizin }),
         h('p', { metin: L.buSizinM }),
-        h('a', { sinif: 'altin-dug', href: git('/mesajlar'), target: '_blank', rel: 'noopener' }, L.git, svg('dis')),
+        h('a', { sinif: 'altin-dug', href: git('/mesajlar') }, L.git, svg('ok')),
       ),
     );
   }
