@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V+D5VstHpi+JB1NT6Whq2CDd9nb7YuaY07hfWTmr4yY=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-EArtXkm7vfPfS57I8EX68luKXS+Wd+oz9rbs4S6eofY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KAwK6wj9lx8rpqdCABlvwKPQK6JhWd3ul7kvlCflewo=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-EArtXkm7vfPfS57I8EX68luKXS+Wd+oz9rbs4S6eofY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yacht Charter Istanbul — Bosphorus Yacht Rental &amp; Boat Tours | ViraCheck</title>
@@ -20,6 +20,8 @@
     try {
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
       var t = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language;
+      // Hesap sitesinden gelen bağlantı dili taşır (?dil=tr|en): o dil seçilmiş sayılır, sayfa ona uyar.
+      var q = new URLSearchParams(location.search).get('dil'); if (q === 'tr' || q === 'en') { yaz(q); t = q; }
       var d = t === 'tr' || t === 'en' ? t : (/^tr/i.test(navigator.language || '') ? 'tr' : 'en');
       if (d === document.documentElement.lang) return;
       var l = document.querySelector('link[rel="alternate"][hreflang="' + d + '"]');
@@ -55,17 +57,18 @@
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=37e6d1a5b6">
-<link rel="stylesheet" href="tekne.css?v=c415f08548">
+<link rel="stylesheet" href="vip.css?v=acad2f9068">
+<link rel="stylesheet" href="tekne.css?v=379782ccb8">
 </head>
 <body class="tekne-sayfa liman-sayfa sayfa-istanbul">
 <header class="ust" id="ust">
   <div class="ic">
     <a class="marka" href="index-en.html"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</a>
-    <nav class="menu" aria-label="Menu"><a href="yacht-charter.html">Charter &amp; Tours</a><a href="yacht-charter-istanbul.html" aria-current="page">Istanbul</a><a href="index-en.html#fiyat">Pricing</a><a href="index-en.html#sss">FAQ</a></nav>
+    <nav class="menu" aria-label="Menu"><a href="yacht-charter.html">Charter &amp; Tours</a><a href="boat-events-istanbul.html">Events</a><a href="weather.html">Weather</a><a href="coves.html">Coves</a><a href="index-en.html#fiyat">Pricing</a><a href="index-en.html#sss">FAQ</a></nav>
+    <a class="hesap" href="https://rezervasyon.viracheck.com.tr/?dil=en" title="My account" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></a>
     <a class="dil" href="istanbul-yat-kiralama.html" hreflang="tr">TR</a>
     <a class="dug dug-cizgi" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Get the app</a>
-    <details class="mmenu"><summary aria-label="Menu"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="yacht-charter.html">Charter &amp; Tours</a><a class="mm-a" href="yacht-charter-istanbul.html" aria-current="page">Istanbul</a><a class="mm-a" href="index-en.html#fiyat">Pricing</a><a class="mm-a" href="index-en.html#sss">FAQ</a><a class="mm-btn" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Download on the App Store</a></div></details>
+    <details class="mmenu"><summary aria-label="Menu"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="yacht-charter.html">Charter &amp; Tours</a><a class="mm-a" href="boat-events-istanbul.html">Events</a><a class="mm-a" href="weather.html">Weather</a><a class="mm-a" href="coves.html">Coves</a><a class="mm-a" href="index-en.html#fiyat">Pricing</a><a class="mm-a" href="index-en.html#sss">FAQ</a><a class="mm-a" data-hesap href="https://rezervasyon.viracheck.com.tr/?dil=en">My account</a><a class="mm-btn" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Download on the App Store</a></div></details>
   </div>
 </header>
 
@@ -119,6 +122,7 @@
           <span class="tn-olcu"><span>Shared tours</span><span class="tn-fiyat">on GetYourGuide</span></span></span>
       </a>
     </div>
+    <a class="sb-serit bel" href="private-yachts-istanbul.html"><span class="sb-serit-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-2.6 4H5.6zM12 3v13M12 4.5 18 14h-6M10.5 7 6 14h4.5"/></svg></span><span class="sb-serit-yazi"><span class="etiket">Istanbul · From the owner</span><b>Charter a yacht <em>straight from</em> the owner.</b><small>No middleman: chat directly on our site with owners who charter their own yachts.</small></span><span class="sb-serit-ok">See the boats<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </section>
 
@@ -176,7 +180,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Boat charter, boat tours and a sailing assistant. Twelve countries, one app.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="yacht-charter.html">Charter &amp; Tours</a></li><li><a href="yacht-charter-bodrum.html">Yacht charter Bodrum</a></li><li><a href="yacht-charter-istanbul.html">Yacht charter Istanbul</a></li><li><a href="index-en.html#fiyat">Pricing</a></li><li><a href="index-en.html#sss">FAQ</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-en.html">Partnerships</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-en.html">Photo credits</a></li><li><a href="istanbul-yat-kiralama.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-en.html">Privacy Policy</a></li><li><a href="kvkk-tr.html">KVKK (Türkçe)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="yacht-charter.html">Charter &amp; Tours</a></li><li><a href="yacht-charter-bodrum.html">Yacht charter Bodrum</a></li><li><a href="yacht-charter-istanbul.html">Yacht charter Istanbul</a></li><li><a href="boat-events-istanbul.html">Istanbul boat events</a></li><li><a href="private-yachts-istanbul.html">Yachts from owners</a></li><li><a href="weather.html">Weather</a></li><li><a href="coves.html">Coves</a></li><li><a href="index-en.html#fiyat">Pricing</a></li><li><a href="index-en.html#sss">FAQ</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-en.html">Partnerships</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-en.html">Photo credits</a></li><li><a href="istanbul-yat-kiralama.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-en.html">Privacy Policy</a></li><li><a href="kvkk-tr.html">KVKK (Türkçe)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · Not a replacement for official maritime warnings or the skipper’s judgement.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>

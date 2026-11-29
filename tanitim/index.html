@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V+D5VstHpi+JB1NT6Whq2CDd9nb7YuaY07hfWTmr4yY=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-wwaqqXiEmQqOfedDMa7uGCOG7QDqrSfzFD2f74TUpnk=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KAwK6wj9lx8rpqdCABlvwKPQK6JhWd3ul7kvlCflewo=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-wwaqqXiEmQqOfedDMa7uGCOG7QDqrSfzFD2f74TUpnk=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ViraCheck — Tekne Kiralama, Tekne Turu ve Seyir Asistanı</title>
@@ -20,6 +20,8 @@
     try {
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
       var t = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language;
+      // Hesap sitesinden gelen bağlantı dili taşır (?dil=tr|en): o dil seçilmiş sayılır, sayfa ona uyar.
+      var q = new URLSearchParams(location.search).get('dil'); if (q === 'tr' || q === 'en') { yaz(q); t = q; }
       var d = t === 'tr' || t === 'en' ? t : (/^tr/i.test(navigator.language || '') ? 'tr' : 'en');
       if (d === document.documentElement.lang) return;
       var l = document.querySelector('link[rel="alternate"][hreflang="' + d + '"]');
@@ -47,7 +49,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=37e6d1a5b6">
+<link rel="stylesheet" href="vip.css?v=acad2f9068">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ViraCheck ücretli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, uygulama ücretsiz. Kiralama ve tur bölgeleri, rüzgâr ve deniz durumu, seyre uygunluk tavsiyesi ve imdat ekranı ücretsiz sürümde açık. Pro abonelik sınırları kaldırır: 7 günlük tahmin, tüm koylar, sınırsız seyir defteri ve PDF dışa aktarma. Pro’yu 1 hafta ücretsiz deneyebilirsiniz; yıllık plan aylığa göre %69 daha ucuzdur."}}, {"@type": "Question", "name": "Tekne kiralamayı ViraCheck mi yapıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. ViraCheck bölgeleri listeler; dokunduğunuzda iş ortağımızın (SamBoat, SkipperCity, Viravira, GetYourGuide) rezervasyon sayfası açılır. Fiyat, ödeme, sözleşme ve iptal iş ortağıyla yürür. Bu bağlantılardan komisyon alabiliriz; ödediğiniz fiyat değişmez."}}, {"@type": "Question", "name": "Hesap açmam gerekiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. ViraCheck hesap, e-posta ya da ad istemez. Kontrol listeleriniz, seyir defteriniz ve tekne bilgileriniz yalnızca kendi cihazınızda saklanır."}}, {"@type": "Question", "name": "Android ya da bilgisayarda kullanabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Uygulama iPhone ve iPad için App Store’da. Android ve bilgisayarda viracheck.com.tr adresinden tarayıcı sürümünü kullanabilirsiniz; aynı özellikler orada da var."}}, {"@type": "Question", "name": "Hava ve deniz verisi nereden geliyor?", "acceptedAnswer": {"@type": "Answer", "text": "Rüzgâr, dalga ve deniz durumu Open-Meteo’dan, koy ve plajlar OpenStreetMap’ten, Mavi Bayrak bilgisi FEE’den gelir. ViraCheck yardımcı bir araçtır; resmî denizcilik uyarılarının ve kaptanın kararının yerine geçmez."}}, {"@type": "Question", "name": "Hangi ülkelerde kiralama var?", "acceptedAnswer": {"@type": "Answer", "text": "Türkiye, Yunanistan, Hırvatistan, İtalya, İspanya, Fransa, Portekiz, Karadağ, Malta, Monako, ABD ve Dubai — toplam 12 ülkede 93 bölge. Bölgeler bulunduğunuz yere uzaklığına göre sıralanır."}}]}</script>
 <style>
 html.cercevede .btn-ghost[href="/"]{display:none}
@@ -64,10 +66,11 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
 <header class="ust" id="ust">
   <div class="ic">
     <a class="marka" href="#"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</a>
-    <nav class="menu" aria-label="Menü"><a href="tekne-kirala.html">Kirala &amp; Tur</a><a href="hava.html">Hava</a><a href="koylar.html">Koylar</a><a href="#fiyat">Fiyat</a><a href="#sss">SSS</a></nav>
+    <nav class="menu" aria-label="Menü"><a href="tekne-kirala.html">Kirala &amp; Tur</a><a href="istanbul-organizasyon.html">Organizasyon</a><a href="hava.html">Hava</a><a href="koylar.html">Koylar</a><a href="#fiyat">Fiyat</a><a href="#sss">SSS</a></nav>
+    <a class="hesap" href="https://rezervasyon.viracheck.com.tr/?dil=tr" title="Hesabım" aria-label="Hesabım"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></a>
     <a class="dil" href="index-en.html" hreflang="en">EN</a>
     <a class="dug dug-cizgi" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">Uygulamayı indir</a>
-    <details class="mmenu"><summary aria-label="Menü"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="tekne-kirala.html">Kirala &amp; Tur</a><a class="mm-a" href="hava.html">Hava</a><a class="mm-a" href="koylar.html">Koylar</a><a class="mm-a" href="#fiyat">Fiyat</a><a class="mm-a" href="#sss">SSS</a><a class="mm-btn" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">App Store'dan indir</a></div></details>
+    <details class="mmenu"><summary aria-label="Menü"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="tekne-kirala.html">Kirala &amp; Tur</a><a class="mm-a" href="istanbul-organizasyon.html">Organizasyon</a><a class="mm-a" href="hava.html">Hava</a><a class="mm-a" href="koylar.html">Koylar</a><a class="mm-a" href="#fiyat">Fiyat</a><a class="mm-a" href="#sss">SSS</a><a class="mm-a" data-hesap href="https://rezervasyon.viracheck.com.tr/?dil=tr">Hesabım</a><a class="mm-btn" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">App Store'dan indir</a></div></details>
   </div>
 </header>
 
@@ -81,7 +84,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </video>
   <script>if (matchMedia('(orientation: portrait)').matches) document.currentScript.previousElementSibling.poster = 'img/yat-poster-dikey.webp';</script>
   <div class="ic">
-    <span class="etiket">Tekne kiralama · Tekne turu · Seyir</span>
+    <span class="etiket">Yat kiralama · Organizasyon · Seyir</span>
     <h1>Denize çıkmanın<br><em>en zarif</em> yolu.</h1>
     <p class="alt">Tekneyi bulun, rüzgârı okuyun, rotanızı çizin. On iki ülkede, tek uygulamada — hesap açmadan.</p>
     <div class="dugmeler">
@@ -89,18 +92,32 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
       <a class="dug dug-cizgi" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">App Store'dan indir</a>
     </div>
   </div>
-  <a class="kaydir" href="#giris" aria-label="Aşağı kaydır"><span>Keşfedin</span><i></i></a>
-  <div class="serit"><div class="ic"><div><b>12</b><span>Ülke</span></div><div><b>93</b><span>Kiralama ve<br>tur bölgesi</span></div><div><b>9.310</b><span>Koy ve plaj</span></div><div><b>0</b><span>Hesap<br>gerekmez</span></div></div></div>
+  <a class="kaydir" href="#organizasyon" aria-label="Aşağı kaydır"><span>Keşfedin</span><i></i></a>
+  <div class="serit"><div class="ic"><div><b>12</b><span>Ülke</span></div><div><b>93</b><span>Kiralama ve<br>tur bölgesi</span></div><div><b>9.310</b><span>Koy ve plaj</span></div><div><i class="serit-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><span>Hesap<br>gerekmez</span></div></div></div>
 </section>
 
-<section class="soz" id="giris">
-  <div class="ic bel">
-    <span class="etiket orta">ViraCheck</span>
-    <p>Rezervasyon bir günlük iş, seyir bir haftalık. <em>Tekneyi bulduğunuz yerde</em> rüzgârı, koyları ve kalkış öncesi her kontrolü de bulun.</p>
-    <div class="imza">Bodrum'dan Santorini'ye, Hvar'dan Saint-Tropez'e</div>
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="org-vitrin" id="organizasyon">
+  <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="" loading="lazy" width="2400" height="1350" decoding="async"></picture>
+  <div class="ic">
+    <div class="org-bas bel">
+      <div><span class="etiket">İstanbul · Organizasyon</span><h2>Boğazda <em>unutulmaz bir gün.</em></h2></div>
+      <p>Evlilik teklifinden yılbaşı gecesine on iki organizasyon. Paketi seçin, işin ehli organizatörümüze sitemiz üzerinden yazın; süslemeden müziğe her şeyi yatınızda o hazırlasın.</p>
+    </div>
+    <div class="org-kartlar bel">
+        <a class="org-kart" href="istanbul-organizasyon.html#p-teklif"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6"/><path d="m9.5 4.5 2.5-2 2.5 2-2.5 3z"/></svg></span><b>Evlilik teklifi</b><small>Gün batımında, köprünün ışıkları yanarken “Evet” anı.</small><span class="org-sure">3–4 saat</span><span class="org-ok">Bilgi al <span>→</span></span></a>
+        <a class="org-kart" href="istanbul-organizasyon.html#p-dogum"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.8c-.9-.8-.9-2.1 0-3.3.9 1.2.9 2.5 0 3.3z"/></svg></span><b>Doğum günü</b><small>Süsleme, pasta ve müzikle Boğazda bir kutlama.</small><span class="org-sure">4 saat</span><span class="org-ok">Bilgi al <span>→</span></span></a>
+        <a class="org-kart" href="istanbul-organizasyon.html#p-kurumsal"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><b>Kurumsal etkinlik</b><small>Şirket yemeği, lansman ve ekip buluşmaları.</small><span class="org-sure">4–6 saat</span><span class="org-ok">Bilgi al <span>→</span></span></a>
+        <a class="org-kart" href="istanbul-organizasyon.html#p-yilbasi"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>Yılbaşı gecesi</b><small>Geri sayımı Boğazda, havai fişeklerin karşısında yapın.</small><span class="org-sure">6 saat</span><span class="org-ok">Bilgi al <span>→</span></span></a>
+    </div>
+    <div class="org-alt bel">
+      <a class="dug dug-pirinc" href="istanbul-organizasyon.html">12 organizasyonu görün <span>→</span></a>
+      <ul class="org-guven"><li>Doğrudan organizatörle</li><li>Ödeme organizatöre</li><li>Üyelik gerekmez</li></ul>
+    </div>
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="bolgeler" id="bolgeler">
   <div class="ic">
     <div class="bas bel">
@@ -112,17 +129,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
-<section class="hizmet" id="kiralama">
-  <div class="foto"><picture><source srcset="img/kiralama-yelken.webp" type="image/webp"><img src="img/kiralama-yelken.jpg" alt="Yelken açmış bir yat" loading="lazy" width="1400" height="929" decoding="async"></picture></div>
-  <div class="metin bel">
-    <span class="etiket">Tekne kiralama</span>
-    <h2>Teknenin tamamı<br><em>sizin.</em></h2>
-    <div class="sayi"><b>88</b><span>Kiralama<br>bölgesi</span></div>
-    <p>Dümen sizde ya da kaptanlı: yelkenli, katamaran ve motoryat. Fiyat, müsaitlik ve ödeme iş ortağımızın sayfasında; ödediğiniz fiyat değişmez.</p>
-    <a class="ok-link" href="tekne-kirala.html#adim-1">Kiralama bölgelerini keşfedin <span>→</span></a>
-    <div class="ortaklar">SamBoat · SkipperCity · Viravira</div>
-  </div>
-</section>
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="keyif" id="keyif">
   <div class="ic bel">
     <span class="etiket orta">Yatta hizmet</span>
@@ -137,6 +144,18 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
     <a class="ok-link" href="tekne-kirala.html">Rezervasyon yap <span>→</span></a>
   </div>
 </section>
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="hizmet" id="kiralama">
+  <div class="foto"><picture><source srcset="img/kira-kahraman.webp" type="image/webp"><img src="img/kira-kahraman.jpg" alt="İskelede bir süper yat, yukarıdan" loading="lazy" width="2400" height="1350" decoding="async"></picture></div>
+  <div class="metin bel">
+    <span class="etiket">Yat kiralama</span>
+    <h2>Yatın tamamı<br><em>sizin.</em></h2>
+    <div class="sayi"><b>88</b><span>Kiralama<br>bölgesi</span></div>
+    <p>Dümen sizde ya da kaptanlı: yelkenli, katamaran ve motoryat. Fiyat, müsaitlik ve ödeme iş ortağımızın sayfasında; ödediğiniz fiyat değişmez.</p>
+    <a class="ok-link" href="tekne-kirala.html#adim-1">Kiralama bölgelerini keşfedin <span>→</span></a>
+    <div class="ortaklar">SamBoat · SkipperCity · Viravira</div>
+  </div>
+</section>
 <section class="hizmet ters">
   <div class="foto"><picture><source srcset="img/kiralama-gulet.webp" type="image/webp"><img src="img/kiralama-gulet.jpg" alt="Bir guletin güvertesi" loading="lazy" width="1200" height="900" decoding="async"></picture></div>
   <div class="metin bel">
@@ -149,6 +168,18 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<section class="hizmet sahip-bolum">
+  <div class="foto"><picture><source srcset="img/tur-motoryat.webp" type="image/webp"><img src="img/tur-motoryat.jpg" alt="Koyda demirli bir motoryat" loading="lazy" width="1200" height="900" decoding="async"></picture></div>
+  <div class="metin bel">
+    <span class="etiket">Sahibinden yat</span>
+    <h2>Aracısız,<br><em>doğrudan sahibinden.</em></h2>
+    <p>Yatını kendisi kiralatan sahiplerle sitemiz üzerinden doğrudan yazışın; tarihi, süreyi ve fiyatı birlikte belirleyin. Ruhsatı ve sigortası kontrol edilen yatlar, rozetleriyle.</p>
+    <a class="ok-link" href="sahibinden-yat.html">Sahibinden yatları görün <span>→</span></a>
+    <div class="ortaklar">Şimdilik İstanbul · Motoryat · Gulet · Katamaran · Yelkenli · Sürat teknesi</div>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="gece" id="ozellikler">
   <div class="ic">
     <div class="ust-yazi bel">
@@ -164,6 +195,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="fiyat" id="fiyat">
   <div class="ic">
     <div class="bas bel">
@@ -175,6 +207,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="sss" id="sss">
   <div class="ic izgara">
     <div class="bel"><span class="etiket">Sık sorulanlar</span><h2 style="margin-top:18px">Aklınıza<br><em>takılanlar</em></h2></div>
@@ -182,6 +215,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="kapanis">
   <picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="" loading="lazy" width="1000" height="750" decoding="async"></picture>
   <div class="ic bel">
@@ -202,7 +236,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Tekne kiralama, tekne turu ve seyir asistanı. On iki ülkede, tek uygulamada.</p>
       </div>
-      <div><h4>Keşfet</h4><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="#fiyat">Fiyat</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="index-en.html" hreflang="en">English</a></li></ul></div><div><h4>Yasal</h4><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
+      <div><h4>Keşfet</h4><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="istanbul-organizasyon.html">İstanbul organizasyonları</a></li><li><a href="sahibinden-yat.html">Sahibinden yatlar</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="#fiyat">Fiyat</a></li><li><a href="#sss">Sık sorulanlar</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="index-en.html" hreflang="en">English</a></li></ul></div><div><h4>Yasal</h4><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
     </div>
     <p class="veri">Hava ve deniz verileri: <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · Koy ve plaj verileri © <a href="https://www.openstreetmap.org">OpenStreetMap</a> katkıda bulunanları · Mavi Bayrak: <a href="https://www.blueflag.global">FEE</a>, 2026 sezonu</p>
     <div class="dip"><span>© 2026 ViraCheck · Resmî denizcilik uyarılarının ve kaptanın kararının yerine geçmez.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>

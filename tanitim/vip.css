@@ -10,9 +10,9 @@
 @font-face{font-family:"Cormorant";font-weight:600;font-style:normal;font-display:swap;src:url(yazi/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Cormorant";font-weight:500;font-style:italic;font-display:swap;src:url(yazi/cormorant-garamond-latin-ext-500-italic.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Cormorant";font-weight:500;font-style:italic;font-display:swap;src:url(yazi/cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(/yazi/Inter_400Regular.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(/yazi/Inter_500Medium.woff2) format("woff2")}
-@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(/yazi/Inter_600SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(yazi/Inter_400Regular.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(yazi/Inter_500Medium.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(yazi/Inter_600SemiBold.woff2) format("woff2")}
 
 :root{
   color-scheme:light;
@@ -73,8 +73,11 @@ h2 em, h1 em{font-style:italic; color:var(--pirinc)}
 .menu{display:flex; gap:34px; margin-left:auto}
 .menu a{font:500 .74rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; opacity:.85; transition:opacity .2s}
 .menu a:hover{opacity:1}
+.menu a{white-space:nowrap}
+/* Altı menü öğesi dar masaüstünde de tek satıra sığsın. */
+@media (max-width:1240px){ .ust .ic{gap:26px} .menu{gap:20px} .menu a{letter-spacing:.12em} .ust .dug{white-space:nowrap; padding-left:16px; padding-right:16px} }
 .ust .dil{font:600 .72rem/1 var(--sans); letter-spacing:.16em; opacity:.8}
-.ust .dug{height:42px; padding:0 20px; font-size:.72rem}
+.ust .dug{height:42px; padding:0 20px; font-size:.72rem; white-space:nowrap}
 .ust.kayik{background:rgba(247,243,236,.97); color:var(--metin); height:70px; box-shadow:0 1px 0 var(--cizgi)}
 .ust.kayik .dug-cizgi{border-color:var(--metin); color:var(--metin)}
 .ust.kayik .dug-cizgi:hover{background:var(--metin); color:var(--fildisi)}
@@ -687,3 +690,93 @@ html[data-tema="koyu"] .yapiskan-cta{color:#0B1B2B}
 
 /* Açılış ve kapanıştaki köşe izleri kaldırıldı. */
 .anasayfa .kahraman::before, .anasayfa .kapanis::before{display:none}
+
+
+/* Ana sayfa: sahibinden yat (03) ve organizasyon vitrini */
+.anasayfa .hizmet.sahip-bolum .foto::before{content:"03"}
+.anasayfa .hizmet.sahip-bolum .foto img{object-position:40% 50%}
+.org-vitrin{position:relative; overflow:hidden; padding:150px 0 140px; color:#F3EEE4; background:#0B1B2B}
+.org-vitrin > picture img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; transform:scale(1.04)}
+.org-vitrin::before{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(6,16,26,.93) 0%, rgba(6,16,26,.8) 34%, rgba(6,16,26,.62) 58%, rgba(9,22,35,.9) 84%, #0B1B2B 100%), linear-gradient(90deg, rgba(6,16,26,.35), rgba(6,16,26,0) 40%, rgba(6,16,26,.35)), radial-gradient(900px 420px at 80% 10%, rgba(169,130,75,.16), transparent 70%)}
+.org-vitrin::after{content:""; position:absolute; left:0; right:0; top:0; height:1px; z-index:1; background:linear-gradient(90deg, transparent, rgba(217,190,140,.7), transparent)}
+.org-vitrin > picture{position:absolute; inset:0; z-index:0}
+.org-vitrin .ic{position:relative; z-index:2}
+.org-vitrin .etiket{color:#E9D4A6}
+.org-bas{display:grid; grid-template-columns:1.15fr 1fr; gap:60px; align-items:end; margin-bottom:64px}
+.org-bas h2{margin:22px 0 0; color:#fff; font-size:clamp(2.6rem, 5vw, 4.4rem); line-height:1.02}
+.org-bas h2 em{color:#E9D4A6}
+.org-bas p{margin:0; color:rgba(243,238,228,.86); max-width:470px; text-shadow:0 1px 14px rgba(3,10,18,.6)}
+.org-kartlar{display:grid; grid-template-columns:repeat(4, 1fr); gap:16px}
+.org-kart{position:relative; display:flex; flex-direction:column; gap:12px; padding:30px 26px 26px; background:rgba(11,27,43,.68); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:inset 0 0 0 1px rgba(217,190,140,.28); color:#F3EEE4 !important; transition:transform .5s cubic-bezier(.2,.7,.2,1), background .4s, box-shadow .4s}
+.org-kart::before{content:""; position:absolute; left:0; right:0; top:0; height:2px; background:linear-gradient(90deg, #CBA86E, #A9824B); transform:scaleX(0); transform-origin:left; transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.org-ik{display:grid; place-items:center; width:58px; height:58px; margin-bottom:8px; border-radius:50%; color:#E9D4A6; box-shadow:0 0 0 1px rgba(217,190,140,.55), 0 0 0 6px rgba(11,27,43,.55), 0 0 0 7px rgba(217,190,140,.22); transition:background .4s, color .4s}
+.org-ik .ik{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+.org-kart b{font:500 1.75rem/1.05 var(--serif); color:#fff}
+.org-kart small{font-size:.9rem; line-height:1.55; color:rgba(243,238,228,.72)}
+.org-sure{margin-top:auto; padding-top:14px; border-top:1px solid rgba(217,190,140,.2); font:600 .6rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:#E9D4A6}
+.org-ok{font:600 .64rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:#fff; display:inline-flex; gap:8px}
+.org-ok span{transition:transform .3s}
+@media (hover:hover) and (pointer:fine){
+  .org-kart:hover{transform:translateY(-8px); background:rgba(11,27,43,.82); box-shadow:inset 0 0 0 1px rgba(217,190,140,.6), 0 30px 60px -20px rgba(0,0,0,.6)}
+  .org-kart:hover::before{transform:scaleX(1)}
+  .org-kart:hover .org-ik{background:linear-gradient(180deg, #CBA86E, #A9824B); color:#0B1B2B}
+  .org-kart:hover .org-ok span{transform:translateX(5px)}
+}
+.org-alt{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; margin-top:54px}
+.org-guven{display:flex; flex-wrap:wrap; gap:10px 28px; margin:0; padding:0; list-style:none; font:600 .62rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:rgba(243,238,228,.75)}
+.org-guven li{display:inline-flex; align-items:center; gap:10px}
+.org-guven li::before{content:""; width:6px; height:6px; background:#CBA86E; transform:rotate(45deg)}
+@media (max-width:1000px){ .org-kartlar{grid-template-columns:1fr 1fr} .org-bas{grid-template-columns:1fr; gap:22px} }
+@media (max-width:640px){
+  .org-vitrin{padding:100px 0 90px}
+  .org-kartlar{gap:10px}
+  .org-kart{padding:22px 16px 18px; gap:8px}
+  .org-ik{width:48px; height:48px}
+  .org-kart b{font-size:1.35rem}
+  .org-kart small{display:none}
+  .org-alt{flex-direction:column; align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){ .org-kart, .org-kart::before{transition:none} }
+
+/* Uygulama özellik kutuları: her kutuda metin iki yandan da boşluklu (ilk sütun da). */
+.ozellikler .oz:nth-child(n){padding-left:36px; padding-right:36px}
+@media (max-width:980px){ .ozellikler .oz:nth-child(n){padding:32px 26px 34px} }
+@media (max-width:640px){ .ozellikler .oz:nth-child(n){padding:30px 22px} }
+.anasayfa #kiralama .foto img{object-position:68% 50%}
+
+/* Ana sayfa: 01–02–03 bölümleri arasında koyu boşluk, ortadan geçen altın çizgi ve elmas süs */
+.anasayfa .hizmet{position:relative}
+.anasayfa .hizmet + .hizmet{margin-top:26px; border-top:0}
+.anasayfa .hizmet + .hizmet::before{content:""; position:absolute; z-index:3; left:0; right:0; top:-26px; height:26px; pointer-events:none;
+  background:linear-gradient(90deg, rgba(203,168,110,0) 0%, rgba(203,168,110,.85) 22%, #E9D4A6 50%, rgba(203,168,110,.85) 78%, rgba(203,168,110,0) 100%) center / 100% 1px no-repeat, #06101A}
+.anasayfa .hizmet + .hizmet::after{content:""; position:absolute; z-index:4; left:50%; top:-18px; width:10px; height:10px; margin-left:-5px; transform:rotate(45deg); background:#06101A; border:1px solid #E9D4A6; box-shadow:0 0 0 4px #06101A, 0 0 14px rgba(233,212,166,.45); pointer-events:none}
+@media (max-width:640px){ .anasayfa .hizmet + .hizmet{margin-top:20px} .anasayfa .hizmet + .hizmet::before{top:-20px; height:20px} .anasayfa .hizmet + .hizmet::after{top:-15px} }
+.serit .serit-ik{display:inline-grid; place-items:center; align-self:center; width:34px; height:34px; color:var(--pirinc-acik)}
+.serit .serit-ik svg{width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round}
+.serit div:has(.serit-ik){align-items:center}
+
+/* ------------------------------------------------------------ ana sayfa: bölüm geçişleri
+   Her bölüm sınırında ortası altın, kenarlara solan ince çizgi ve elmas süs (01–02–03 ayracıyla aynı dil).
+   Krem bölümler kenarlarda hafif gölgeyle koyu bölümlere yumuşakça bağlanır. */
+.ayrac{position:relative; z-index:6; height:0; pointer-events:none}
+.ayrac::before{content:""; position:absolute; left:0; right:0; top:-1px; height:2px; background:linear-gradient(90deg, rgba(169,130,75,0) 0%, rgba(184,148,90,.85) 22%, #D9BE8C 50%, rgba(184,148,90,.85) 78%, rgba(169,130,75,0) 100%); box-shadow:0 0 10px rgba(217,190,140,.25)}
+.ayrac i{position:absolute; left:50%; top:-7px; width:14px; height:14px; margin-left:-7px; transform:rotate(45deg); background:#0B1B2B; border:1px solid #E9D4A6; box-shadow:0 0 0 5px rgba(11,27,43,.0), 0 0 16px rgba(233,212,166,.55)}
+.ayrac i::after{content:""; position:absolute; inset:3px; background:linear-gradient(135deg, #E9D4A6, #A9824B)}
+.anasayfa .keyif, .anasayfa .fiyat{box-shadow:inset 0 34px 46px -38px rgba(6,16,26,.55), inset 0 -34px 46px -38px rgba(6,16,26,.55)}
+.anasayfa .gece::before{display:none}
+.anasayfa .bolgeler{background-image:radial-gradient(900px 500px at 15% 0%, rgba(169,130,75,.10), transparent 70%), linear-gradient(180deg, #0B1B2B 0%, #0B1B2B 80%, #0C1D2E 100%)}
+@media (max-width:640px){ .ayrac i{width:9px; height:9px; margin-left:-5px; top:-5px} .ayrac i::after{inset:2px} }
+
+/* Üst şerit: rezervasyon hesabı simgesi (Google ile giriş, ayrı rezervasyon sitesi) */
+.ust .hesap{display:inline-grid; place-items:center; width:38px; height:38px; flex:none; border-radius:50%; border:1px solid rgba(169,130,75,.45); color:inherit; transition:background .3s, color .3s, border-color .3s}
+.ust .hesap svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round}
+.ust .hesap:hover{background:var(--pirinc); border-color:var(--pirinc); color:#fff}
+.ust .dil{margin-left:0}
+.ust .hesap{margin-left:auto}
+.mmenu-panel .mm-a[data-hesap]{color:var(--pirinc-koyu)}
+
+/* Üst menü: logo yerinde kalır; menü öğeleri sağa yaslanır, logo ile menü arasında nefes payı olur. */
+.ust .ic{gap:28px}
+.ust .menu{gap:30px; padding-left:64px}
+.ust .menu a{letter-spacing:.16em}
+@media (max-width:1240px){ .ust .ic{gap:22px} .ust .menu{gap:20px; padding-left:24px} .ust .menu a{letter-spacing:.12em} }

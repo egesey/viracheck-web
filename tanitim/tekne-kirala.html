@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V+D5VstHpi+JB1NT6Whq2CDd9nb7YuaY07hfWTmr4yY=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-N+yhIchhm7Q34JWVmhNKLLCkR4Z99Qmuo54dZ+03mcI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KAwK6wj9lx8rpqdCABlvwKPQK6JhWd3ul7kvlCflewo=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-88xvpr0SvavJgYkd/UTp+Otrb0GZsLYhV+2cZotDBH8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yat Kiralama ve Tekne Kiralama — Gulet, Motoryat, Katamaran | ViraCheck</title>
@@ -20,6 +20,8 @@
     try {
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
       var t = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language;
+      // Hesap sitesinden gelen bağlantı dili taşır (?dil=tr|en): o dil seçilmiş sayılır, sayfa ona uyar.
+      var q = new URLSearchParams(location.search).get('dil'); if (q === 'tr' || q === 'en') { yaz(q); t = q; }
       var d = t === 'tr' || t === 'en' ? t : (/^tr/i.test(navigator.language || '') ? 'tr' : 'en');
       if (d === document.documentElement.lang) return;
       var l = document.querySelector('link[rel="alternate"][hreflang="' + d + '"]');
@@ -40,17 +42,18 @@
 <meta property="og:url" content="https://viracheck.com.tr/tanitim/tekne-kirala.html">
 <meta property="og:image" content="https://viracheck.com.tr/tanitim/img/kira-kahraman.jpg">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=37e6d1a5b6">
-<link rel="stylesheet" href="tekne.css?v=c415f08548">
+<link rel="stylesheet" href="vip.css?v=acad2f9068">
+<link rel="stylesheet" href="tekne.css?v=379782ccb8">
 </head>
 <body class="tekne-sayfa">
 <header class="ust" id="ust">
   <div class="ic">
     <a class="marka" href="index.html"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</a>
-    <nav class="menu" aria-label="Menü"><a href="tekne-kirala.html" aria-current="page">Kirala &amp; Tur</a><a href="hava.html">Hava</a><a href="koylar.html">Koylar</a><a href="index.html#fiyat">Fiyat</a><a href="index.html#sss">SSS</a></nav>
+    <nav class="menu" aria-label="Menü"><a href="tekne-kirala.html" aria-current="page">Kirala &amp; Tur</a><a href="istanbul-organizasyon.html">Organizasyon</a><a href="hava.html">Hava</a><a href="koylar.html">Koylar</a><a href="index.html#fiyat">Fiyat</a><a href="index.html#sss">SSS</a></nav>
+    <a class="hesap" href="https://rezervasyon.viracheck.com.tr/?dil=tr" title="Hesabım" aria-label="Hesabım"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></a>
     <a class="dil" href="yacht-charter.html" hreflang="en">EN</a>
     <a class="dug dug-cizgi" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">Uygulamayı indir</a>
-    <details class="mmenu"><summary aria-label="Menü"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="tekne-kirala.html" aria-current="page">Kirala &amp; Tur</a><a class="mm-a" href="hava.html">Hava</a><a class="mm-a" href="koylar.html">Koylar</a><a class="mm-a" href="index.html#fiyat">Fiyat</a><a class="mm-a" href="index.html#sss">SSS</a><a class="mm-btn" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">App Store'dan indir</a></div></details>
+    <details class="mmenu"><summary aria-label="Menü"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="tekne-kirala.html" aria-current="page">Kirala &amp; Tur</a><a class="mm-a" href="istanbul-organizasyon.html">Organizasyon</a><a class="mm-a" href="hava.html">Hava</a><a class="mm-a" href="koylar.html">Koylar</a><a class="mm-a" href="index.html#fiyat">Fiyat</a><a class="mm-a" href="index.html#sss">SSS</a><a class="mm-a" data-hesap href="https://rezervasyon.viracheck.com.tr/?dil=tr">Hesabım</a><a class="mm-btn" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">App Store'dan indir</a></div></details>
   </div>
 </header>
 
@@ -86,7 +89,14 @@
 <section class="ad-bolum" id="adim-1">
   <div class="ic">
     <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">Adım 1 / 3 · Liman</span><h2>Nereye <em>açılıyoruz?</em></h2></div>
-      <p>Hizmet verdiğimiz 12 ülke. Bir ülkeye dokunun; limanları açılsın, size en uygununu seçin.</p></div>
+      <p>Önce nasıl kiralayacağınızı seçin: şirket güvencesiyle ya da doğrudan sahibinden. Sonra bir ülkeye dokunun, limanınızı seçin.</p></div>
+    <div class="as-bas bel" id="as-kaynak"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">Kiralama şekli</span><span class="as-durum">Sıradaki</span></div>
+    <div class="kn-izgara bel" role="radiogroup" aria-label="Şirket ya da sahibinden">
+      <button type="button" class="kn-kart" data-kaynak="sirket" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="kn-etiket">12 ülke · 93 liman</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>Şirket güvencesiyle</b><small>Anlaşmalı olduğumuz şirketlerin güvenli sayfalarında rezervasyon; ödeme ve iptal şirket güvencesinde.</small><span class="kn-liste"><span>Güvenli ödeme</span><span>Anında rezervasyon</span><span>Binlerce yat</span></span></button>
+      <button type="button" class="kn-kart" data-kaynak="sahip" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="kn-etiket">Şimdilik İstanbul</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>Sahibinden</b><small>Aracı şirket yok. Yatını kendisi kiralatan sahiple sitemiz üzerinden doğrudan yazışın, fiyatı birlikte belirleyin.</small><span class="kn-liste"><span>Aracısız</span><span>Site üzerinden mesajlaşma</span><span>Ödeme yat sahibine</span></span></button>
+    </div>
+    <div class="as-bas bel" id="as-liman"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">Liman</span><span class="as-durum">Sıradaki</span></div>
+    <p class="kn-not" id="kn-not" hidden data-bos="Sahibinden yat ilanı şu an henüz yok; çok yakında burada. Şimdilik “Şirket güvencesiyle” seçeneğinden yatları inceleyip hemen kiralayabilirsiniz.">Sahibinden yatlar şimdilik yalnızca İstanbul’da. Yeni şehirler yakında.</p>
     <div class="ul-izgara">
       <button type="button" class="ul-kart bel ul-0" data-ulke="tr">
         <picture><source srcset="img/koy-oludeniz.webp" type="image/webp"><img src="img/koy-oludeniz.jpg" alt="" loading="eager" width="1200" height="900"></picture>
@@ -271,14 +281,14 @@
 <section class="ad-bolum ad-3" id="adim-3">
   <div class="ic">
     <div class="ad-bas bel"><span class="ad-no">03</span><div><span class="etiket">Adım 3 / 3 · Rezervasyon</span><h2>Her şey <em>hazır.</em></h2></div>
-      <p>Seçimlerinizi gözden geçirin; yatlar iş ortağımızın güvenli sayfasında, seçtiğiniz tarihle açılsın.</p></div>
+      <p><span class="sirket-yazi">Seçimlerinizi gözden geçirin; yatlar iş ortağımızın güvenli sayfasında, seçtiğiniz tarihle açılsın.</span><span class="sahip-yazi">Seçimlerinizi gözden geçirin; seçtiğiniz güne uygun sahibinden yatlar listelensin.</span></p></div>
     <div class="oz-kart bel">
       <div class="oz-gorsel"><img id="oz-gorsel" src="img/tur-hepsi.jpg" alt="" loading="lazy" width="1200" height="900"></div>
       <div class="oz-govde">
         <dl class="oz-liste" id="oz-liste"></dl>
         <a class="tk-ara oz-dug" id="oz-dug" target="_blank" rel="noopener sponsored"><span id="oz-dug-yazi">Rezervasyona geç</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
         <p class="oz-uyari" id="oz-uyari" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Önce <a href="#adim-1">bir liman seçin</a>.</p>
-        <ul class="oz-guven"><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg>Ödeme ve onay iş ortağının güvenli sayfasında</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Fiyatınıza ek ücret eklenmez</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>İptal koşulları her ilanda açıkça yazılı</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-4.5v-2a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v5m0-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L4 13.5a1.6 1.6 0 0 1 2.7-1.6L7 13"/></svg>Hesap açmanız gerekmez</li></ul>
+        <ul class="oz-guven"><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg>Ödeme ve onay iş ortağının güvenli sayfasında</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Fiyatınıza ek ücret eklenmez</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>İptal koşulları her ilanda açıkça yazılı</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-4.5v-2a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0v5m0-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L4 13.5a1.6 1.6 0 0 1 2.7-1.6L7 13"/></svg>Hesap açmanız gerekmez</li></ul><ul class="oz-guven sahip-guven"><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Yat sahibiyle sitemiz üzerinden mesajlaşırsınız</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Anlaşma, iki tarafın onayladığı yazılı sözleşmeyle</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 10h18M7 15h4"/></svg>Ödeme sözleşmeden sonra doğrudan yat sahibine</li><li><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Fiyatınıza ek ücret eklenmez</li></ul>
       </div>
     </div>
   </div>
@@ -314,7 +324,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Tekne kiralama, tekne turu ve seyir asistanı. On iki ülkede, tek uygulamada.</p>
       </div>
-      <div><h4>Keşfet</h4><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="index.html#fiyat">Fiyat</a></li><li><a href="index.html#sss">Sık sorulanlar</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="index-en.html" hreflang="en">English</a></li></ul></div><div><h4>Yasal</h4><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
+      <div><h4>Keşfet</h4><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="istanbul-organizasyon.html">İstanbul organizasyonları</a></li><li><a href="sahibinden-yat.html">Sahibinden yatlar</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="index.html#fiyat">Fiyat</a></li><li><a href="index.html#sss">Sık sorulanlar</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="index-en.html" hreflang="en">English</a></li></ul></div><div><h4>Yasal</h4><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
     </div>
     <p class="veri">Hava ve deniz verileri: <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · Koy ve plaj verileri © <a href="https://www.openstreetmap.org">OpenStreetMap</a> katkıda bulunanları · Mavi Bayrak: <a href="https://www.blueflag.global">FEE</a>, 2026 sezonu</p>
     <div class="dip"><span>© 2026 ViraCheck · Resmî denizcilik uyarılarının ve kaptanın kararının yerine geçmez.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
@@ -325,7 +335,7 @@
 <!-- Şehir penceresi -->
 <div class="sh-ortu" id="sh-ortu" hidden>
   <div class="sh-pano" role="dialog" aria-modal="true" aria-labelledby="sh-baslik">
-    <div class="sh-ust"><img id="sh-gorsel" src="" alt=""><button type="button" class="sh-kapat" id="sh-kapat" aria-label="Kapat"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sh-ust"><img id="sh-gorsel" alt=""><button type="button" class="sh-kapat" id="sh-kapat" aria-label="Kapat"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="sh-ust-yazi"><span class="etiket">Adım 1 / 3 · Liman seçin</span><h3 id="sh-baslik"></h3><p id="sh-acik"></p></div></div>
     <div class="sh-govde"><div class="sh-izgara" id="sh-izgara"></div></div>
   </div>
@@ -406,6 +416,27 @@
   var EKSIK = { sehir: 'bir liman seçin', mod: 'yat ya da tur seçin', tekne: 'yat tipini seçin', sure: 'saatlik ya da konaklamalı seçin', tarih: 'tarih seçin', donem: 'saati seçin' };
   var EKSIK_DUG = { sehir: 'Liman seçin', mod: 'Deneyim seçin', tekne: 'Yat seçin', sure: 'Süre seçin', tarih: 'Tarih seçin', donem: 'Saat seçin' };
   var IPUCU = { mod: 'Önce yat mı, tur mu, onu seçin.', tekne: 'Şimdi yatınızı seçin.', sure: 'Saatlik mi, konaklamalı mı kiralayacaksınız?', tarih: 'Şimdi takvimden gününüzü seçin.', donem: 'Son olarak günün hangi saatlerinde denizde olacağınızı seçin.' };
+  // Kiralama şekli: şirket güvencesiyle (platformlar) ya da sahibinden (yat sahibiyle site üzerinden mesajlaşma).
+  // SAHIP: sahibinden yatı olan şehirler ve oradaki yat tipleri; sahibinden-yat.html'deki kartlarla aynı tutulur.
+  var SAHIP = { istanbul: ['motoryat', 'gulet', 'katamaran', 'yelkenli', 'surat'] };
+  // Gerçek ilanlardan: veri/sahibinden.json (ilan üreteci, scripts/lib/ilanUretec.mjs yazar). Hiç ilan yoksa not "henüz ilan yok" der.
+  fetch('veri/sahibinden.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (!j || !j.sehirler) return;
+    SAHIP = j.sehirler;
+    var not = document.getElementById('kn-not');
+    if (!Object.keys(SAHIP).length && not.dataset.bos) not.textContent = not.dataset.bos;
+    guncelle();
+  }).catch(function () {});
+  SIRA.unshift('kaynak'); HEDEF.kaynak = 'as-kaynak'; HEDEF.sehir = 'as-liman';
+  var SY = { eksik: 'kiralama şeklini seçin', dug: 'Kiralama şekli', ipucu: 'Önce sahibinden mi, şirket güvencesiyle mi kiralayacağınızı seçin.', deneyim: 'Sahibinden yat kiralama', rez: 'Yat sahibiyle · mesajla', gor: 'Sahibinden yatları gör', not: 'Seçtiğiniz gün için sahibinden yatlar listelenir; yatı seçip sahibine sitemiz üzerinden yazarsınız.', etiket: 'Sahibinden' };
+  EKSIK.kaynak = SY.eksik; EKSIK_DUG.kaynak = SY.dug; IPUCU.kaynak = SY.ipucu;
+  function kaynakSec(k) {
+    d.kaynak = k;
+    if (k !== 'sahip') return;
+    d.mod = 'yat';
+    if (d.sehir && !SAHIP[d.sehir.id]) d.sehir = null;
+    if (d.sehir && d.tekne && d.tekne !== 'hepsi' && SAHIP[d.sehir.id].indexOf(d.tekne) < 0) d.tekne = null;
+  }
   function eksikler() {
     var tur = d.mod === 'tur';
     return SIRA.filter(function (k) {
@@ -428,6 +459,7 @@
   function adres() {
     var s = d.sehir, z = zaman();
     if (!s || !z || eksikler().length) return null;
+    if (d.kaynak === 'sahip') return param('sahibinden-yat.html', { liman: s.id, tur: d.tekne !== 'hepsi' ? d.tekne : null, tarih: z.bas, bitis: z.bit !== z.bas ? z.bit : null, donem: z.donem }) + '#tekneler';
     if (d.mod === 'tur') return s.t ? param('https://www.getyourguide.com/' + s.t, { date_from: z.bas, date_to: z.bit, partner_id: 'WZGEWXC', utm_medium: 'online_publisher', cmp: etiket('tur-' + s.id) }) : null;
     var k = s.k, et = etiket('yat-' + d.tekne + '-' + d.sure + '-' + s.id);
     if (!k) return null;
@@ -453,8 +485,10 @@
     document.getElementById('sh-baslik').textContent = u.ad;
     document.getElementById('sh-acik').textContent = u.acik;
     var l = V.s.filter(function (s) { return s.u === kod; });
+    if (d.kaynak === 'sahip') l = l.filter(function (s) { return SAHIP[s.id]; });
     document.getElementById('sh-izgara').innerHTML = l.map(function (s) {
       var e = [s.k ? 'Yat' : null, s.t ? 'Tur' : null].filter(Boolean).join(' · ');
+      if (d.kaynak === 'sahip') e = SY.etiket;
       var secili = d.sehir && d.sehir.id === s.id;
       return '<button type="button" class="sh-sehir' + (secili ? ' secili' : '') + '" data-id="' + s.id + '"><span class="sh-ad">' + s.a + '</span><span class="sh-etiket">' + e + '</span><span class="ok-halka"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>';
     }).join('');
@@ -472,6 +506,7 @@
     d.sehir = sehir(b.dataset.id);
     // Limanda yalnızca biri varsa deneyim kendiliğinden o olur.
     if (!d.sehir.k) d.mod = 'tur'; else if (!d.sehir.t) d.mod = 'yat';
+    if (d.kaynak === 'sahip') kaynakSec('sahip');
     pencereKapat(); guncelle();
     setTimeout(function () { var e = eksikler(); if (e.length) git(HEDEF[e[0]]); else git('oz-dug', 'center'); }, 280);
   });
@@ -482,6 +517,17 @@
     e.preventDefault(); git(a.dataset.git);
   });
 
+  // ------------------------------------------------ kiralama şekli
+  document.querySelectorAll('.kn-kart').forEach(function (b) { b.addEventListener('click', function () {
+    var ilk = !d.kaynak; kaynakSec(b.dataset.kaynak); guncelle();
+    if (ilk) ilerle('kaynak');
+  }); });
+  // Girişteki "Sahibinden kiralayın" düğmesi sahibinden seçili olarak liman adımına götürür.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-kaynak-sec]'); if (!a) return;
+    e.preventDefault(); kaynakSec(a.dataset.kaynakSec); guncelle(); git(HEDEF[eksikler()[0]] || 'oz-dug');
+  });
+
   // ------------------------------------------------ adım 2
   document.querySelectorAll('.mod-kart').forEach(function (b) { b.addEventListener('click', function () {
     if (d.sehir && b.dataset.mod === 'yat' && !d.sehir.k) return;
@@ -490,6 +536,7 @@
     if (ilk) ilerle('mod');
   }); });
   document.querySelectorAll('.tn-kart').forEach(function (b) { b.addEventListener('click', function () {
+    if (b.disabled) return;
     var ilk = !d.tekne; d.tekne = b.dataset.tekne; if (!d.mod) d.mod = 'yat'; guncelle();
     if (ilk) ilerle('tekne');
   }); });
@@ -650,17 +697,34 @@
     var ilr = document.getElementById('ilr-dug');
     if (link) { ilr.href = link; ilr.target = '_blank'; ilr.rel = 'noopener sponsored'; ilr.removeAttribute('data-git'); document.getElementById('ilr-dug-yazi').textContent = 'Rezervasyona geç'; ilr.classList.add('hazir'); }
     else { ilr.href = '#' + HEDEF[e[0]]; ilr.dataset.git = HEDEF[e[0]]; ilr.removeAttribute('target'); document.getElementById('ilr-dug-yazi').textContent = EKSIK_DUG[e[0]]; ilr.classList.remove('hazir'); }
+    // Sahibinden kiralama: yalnız sahibinden yatı olan ülke, şehir ve yat tipleri; sonunda yat seçme sayfası açılır.
+    var sahip = d.kaynak === 'sahip';
+    document.body.classList.toggle('kaynak-sahip', sahip);
+    document.querySelectorAll('.kn-kart').forEach(function (b) { b.setAttribute('aria-pressed', String(d.kaynak === b.dataset.kaynak)); });
+    document.querySelectorAll('.ul-kart').forEach(function (b) { b.hidden = sahip && !V.s.some(function (x) { return x.u === b.dataset.ulke && SAHIP[x.id]; }); });
+    document.getElementById('kn-not').hidden = !sahip;
+    document.querySelectorAll('.tn-kart').forEach(function (b) { var olmaz = !!(sahip && s && SAHIP[s.id] && b.dataset.tekne !== 'hepsi' && SAHIP[s.id].indexOf(b.dataset.tekne) < 0); b.disabled = olmaz; b.classList.toggle('olmaz', olmaz); });
+    [['as-kaynak', 'kaynak'], ['as-liman', 'sehir']].forEach(function (b) { var el = document.getElementById(b[0]); el.classList.toggle('sira', e[0] === b[1]); el.classList.toggle('tamam', e.indexOf(b[1]) < 0); });
+    var satirlar = document.querySelectorAll('#oz-liste dd');
+    if (sahip) {
+      if (satirlar[1]) satirlar[1].textContent = SY.deneyim;
+      satirlar[satirlar.length - 1].textContent = SY.rez;
+      if (!e2.length) document.getElementById('zm-not').textContent = SY.not;
+      if (link) { oz.target = '_self'; oz.rel = 'noopener'; document.getElementById('oz-dug-yazi').textContent = SY.gor; ilr.removeAttribute('target'); ilr.rel = 'noopener'; }
+    } else { oz.target = '_blank'; oz.rel = 'noopener sponsored'; }
   }
   // Ana sayfadan gelişler: ?mod=tur tur seçili açar, #ulke-xx o ülkenin şehir penceresini açar.
   if (/[?&]mod=tur(&|$)/.test(location.search)) d.mod = 'tur';
   // Liman sayfalarından ve QR kartlarından gelişler: ?liman=bodrum seçili limanla, ?tekne=gulet
   // seçili yat tipiyle açar; sayfa ilk boş adıma kayar. Bilinmeyen değerler yok sayılır.
   var arama = new URLSearchParams(location.search), onSecim = false;
+  if (/^(sahip|sirket)$/.test(arama.get('kaynak') || '')) { kaynakSec(arama.get('kaynak')); onSecim = true; }
   var gelenLiman = sehir(arama.get('liman') || '');
   if (gelenLiman) {
     d.sehir = gelenLiman; onSecim = true;
     if (!gelenLiman.k) d.mod = 'tur'; else if (!gelenLiman.t) d.mod = 'yat';
   }
+  if (d.kaynak === 'sahip') kaynakSec('sahip');
   if (TEKNE[arama.get('tekne')] && d.mod !== 'tur' && (!d.sehir || d.sehir.k)) { d.tekne = arama.get('tekne'); d.mod = 'yat'; onSecim = true; }
   guncelle();
   if (onSecim) setTimeout(function () { var e = eksikler(); git(e.length ? HEDEF[e[0]] : 'oz-dug', e.length ? 'start' : 'center'); }, 350);

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-V+D5VstHpi+JB1NT6Whq2CDd9nb7YuaY07hfWTmr4yY=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-wwaqqXiEmQqOfedDMa7uGCOG7QDqrSfzFD2f74TUpnk=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KAwK6wj9lx8rpqdCABlvwKPQK6JhWd3ul7kvlCflewo=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-wwaqqXiEmQqOfedDMa7uGCOG7QDqrSfzFD2f74TUpnk=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ViraCheck — Yacht Charter, Boat Tours and Sailing Assistant</title>
@@ -20,6 +20,8 @@
     try {
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
       var t = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language;
+      // Hesap sitesinden gelen bağlantı dili taşır (?dil=tr|en): o dil seçilmiş sayılır, sayfa ona uyar.
+      var q = new URLSearchParams(location.search).get('dil'); if (q === 'tr' || q === 'en') { yaz(q); t = q; }
       var d = t === 'tr' || t === 'en' ? t : (/^tr/i.test(navigator.language || '') ? 'tr' : 'en');
       if (d === document.documentElement.lang) return;
       var l = document.querySelector('link[rel="alternate"][hreflang="' + d + '"]');
@@ -48,7 +50,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=37e6d1a5b6">
+<link rel="stylesheet" href="vip.css?v=acad2f9068">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is ViraCheck free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Charter and tour destinations, wind and sea state, the go/no-go call and the distress screen are all free. Pro lifts the limits: a 7-day forecast, every nearby cove, an unlimited logbook and PDF export. You can try Pro free for one week, and the yearly plan is 72% cheaper than monthly."}}, {"@type": "Question", "name": "Does ViraCheck charter the boat?", "acceptedAnswer": {"@type": "Answer", "text": "No. ViraCheck helps you choose the harbour, the yacht and the date, then opens our partner’s booking page (SamBoat, SkipperCity, Viravira, GetYourGuide). Price, payment, contract and cancellation are with the partner. We may earn a commission; your price does not change."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. ViraCheck never asks for an account, an email or a name. Your checklists, logbook and boat details stay on your own device."}}, {"@type": "Question", "name": "Can I use it on Android or a computer?", "acceptedAnswer": {"@type": "Answer", "text": "The app is on the App Store for iPhone and iPad. On Android or a computer, use the browser version at viracheck.com.tr — the same features are there."}}, {"@type": "Question", "name": "Where does the weather data come from?", "acceptedAnswer": {"@type": "Answer", "text": "Wind, waves and sea state come from Open-Meteo, coves and beaches from OpenStreetMap, Blue Flag data from FEE. ViraCheck is an aid; it does not replace official maritime warnings or the skipper’s judgement."}}, {"@type": "Question", "name": "Which countries have charters?", "acceptedAnswer": {"@type": "Answer", "text": "Türkiye, Greece, Croatia, Italy, Spain, France, Portugal, Montenegro, Malta, Monaco, the USA and Dubai — 93 destinations in 12 countries, ranked by how far they are from you."}}]}</script>
 <style>
 html.cercevede .btn-ghost[href="/"]{display:none}
@@ -65,10 +67,11 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
 <header class="ust" id="ust">
   <div class="ic">
     <a class="marka" href="#"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</a>
-    <nav class="menu" aria-label="Menu"><a href="yacht-charter.html">Charter &amp; Tours</a><a href="weather.html">Weather</a><a href="coves.html">Coves</a><a href="#fiyat">Pricing</a><a href="#sss">FAQ</a></nav>
+    <nav class="menu" aria-label="Menu"><a href="yacht-charter.html">Charter &amp; Tours</a><a href="boat-events-istanbul.html">Events</a><a href="weather.html">Weather</a><a href="coves.html">Coves</a><a href="#fiyat">Pricing</a><a href="#sss">FAQ</a></nav>
+    <a class="hesap" href="https://rezervasyon.viracheck.com.tr/?dil=en" title="My account" aria-label="My account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></a>
     <a class="dil" href="index.html" hreflang="tr">TR</a>
     <a class="dug dug-cizgi" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Get the app</a>
-    <details class="mmenu"><summary aria-label="Menu"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="yacht-charter.html">Charter &amp; Tours</a><a class="mm-a" href="weather.html">Weather</a><a class="mm-a" href="coves.html">Coves</a><a class="mm-a" href="#fiyat">Pricing</a><a class="mm-a" href="#sss">FAQ</a><a class="mm-btn" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Download on the App Store</a></div></details>
+    <details class="mmenu"><summary aria-label="Menu"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="yacht-charter.html">Charter &amp; Tours</a><a class="mm-a" href="boat-events-istanbul.html">Events</a><a class="mm-a" href="weather.html">Weather</a><a class="mm-a" href="coves.html">Coves</a><a class="mm-a" href="#fiyat">Pricing</a><a class="mm-a" href="#sss">FAQ</a><a class="mm-a" data-hesap href="https://rezervasyon.viracheck.com.tr/?dil=en">My account</a><a class="mm-btn" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Download on the App Store</a></div></details>
   </div>
 </header>
 
@@ -82,7 +85,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </video>
   <script>if (matchMedia('(orientation: portrait)').matches) document.currentScript.previousElementSibling.poster = 'img/yat-poster-dikey.webp';</script>
   <div class="ic">
-    <span class="etiket">Yacht charter · Boat tours · Sailing</span>
+    <span class="etiket">Yacht charter · Events · Sailing</span>
     <h1>The most <em>elegant</em><br>way to the sea.</h1>
     <p class="alt">Find the boat, read the wind, plan your route. Twelve countries, one app — no account.</p>
     <div class="dugmeler">
@@ -90,18 +93,32 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
       <a class="dug dug-cizgi" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Download on the App Store</a>
     </div>
   </div>
-  <a class="kaydir" href="#giris" aria-label="Scroll down"><span>Explore</span><i></i></a>
-  <div class="serit"><div class="ic"><div><b>12</b><span>Countries</span></div><div><b>93</b><span>Charter and<br>tour destinations</span></div><div><b>9,310</b><span>Coves and beaches</span></div><div><b>0</b><span>Accounts<br>needed</span></div></div></div>
+  <a class="kaydir" href="#organizasyon" aria-label="Scroll down"><span>Explore</span><i></i></a>
+  <div class="serit"><div class="ic"><div><b>12</b><span>Countries</span></div><div><b>93</b><span>Charter and<br>tour destinations</span></div><div><b>9,310</b><span>Coves and beaches</span></div><div><i class="serit-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><span>No account<br>needed</span></div></div></div>
 </section>
 
-<section class="soz" id="giris">
-  <div class="ic bel">
-    <span class="etiket orta">ViraCheck</span>
-    <p>Booking takes a day; the passage takes a week. <em>Where you find the boat,</em> find the wind, the coves and every pre-departure check too.</p>
-    <div class="imza">From Bodrum to Santorini, from Hvar to Saint-Tropez</div>
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="org-vitrin" id="organizasyon">
+  <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="" loading="lazy" width="2400" height="1350" decoding="async"></picture>
+  <div class="ic">
+    <div class="org-bas bel">
+      <div><span class="etiket">Istanbul · Events</span><h2>An unforgettable day <em>on the Bosphorus.</em></h2></div>
+      <p>Twelve event packages, from marriage proposals to New Year’s Eve. Pick one and message our experienced organiser on our site; they prepare everything on your yacht, from decorations to music.</p>
+    </div>
+    <div class="org-kartlar bel">
+        <a class="org-kart" href="boat-events-istanbul.html#p-teklif"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6"/><path d="m9.5 4.5 2.5-2 2.5 2-2.5 3z"/></svg></span><b>Marriage proposal</b><small>The “yes” moment at sunset as the bridge lights come on.</small><span class="org-sure">3–4 hours</span><span class="org-ok">Get info <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul.html#p-dogum"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.8c-.9-.8-.9-2.1 0-3.3.9 1.2.9 2.5 0 3.3z"/></svg></span><b>Birthday</b><small>A Bosphorus celebration with decorations, cake and music.</small><span class="org-sure">4 hours</span><span class="org-ok">Get info <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul.html#p-kurumsal"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><b>Corporate event</b><small>Company dinners, launches and team gatherings.</small><span class="org-sure">4–6 hours</span><span class="org-ok">Get info <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul.html#p-yilbasi"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>New Year’s Eve</b><small>Count down on the Bosphorus, facing the fireworks.</small><span class="org-sure">6 hours</span><span class="org-ok">Get info <span>→</span></span></a>
+    </div>
+    <div class="org-alt bel">
+      <a class="dug dug-pirinc" href="boat-events-istanbul.html">See all 12 events <span>→</span></a>
+      <ul class="org-guven"><li>Direct with the organiser</li><li>Pay the organiser</li><li>No account needed</li></ul>
+    </div>
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="bolgeler" id="bolgeler">
   <div class="ic">
     <div class="bas bel">
@@ -113,17 +130,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
-<section class="hizmet" id="kiralama">
-  <div class="foto"><picture><source srcset="img/kiralama-yelken.webp" type="image/webp"><img src="img/kiralama-yelken.jpg" alt="A yacht under sail" loading="lazy" width="1400" height="929" decoding="async"></picture></div>
-  <div class="metin bel">
-    <span class="etiket">Yacht charter</span>
-    <h2>The whole boat<br><em>is yours.</em></h2>
-    <div class="sayi"><b>88</b><span>Charter<br>destinations</span></div>
-    <p>Bareboat or with a captain: sailing yachts, catamarans and motor yachts. Price, availability and payment are on our partner’s page; your price does not change.</p>
-    <a class="ok-link" href="yacht-charter.html#adim-1">Explore charter destinations <span>→</span></a>
-    <div class="ortaklar">SamBoat · SkipperCity · Viravira</div>
-  </div>
-</section>
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="keyif" id="keyif">
   <div class="ic bel">
     <span class="etiket orta">Service on board</span>
@@ -138,6 +145,18 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
     <a class="ok-link" href="yacht-charter.html">Book now <span>→</span></a>
   </div>
 </section>
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="hizmet" id="kiralama">
+  <div class="foto"><picture><source srcset="img/kira-kahraman.webp" type="image/webp"><img src="img/kira-kahraman.jpg" alt="A superyacht at a pier, seen from above" loading="lazy" width="2400" height="1350" decoding="async"></picture></div>
+  <div class="metin bel">
+    <span class="etiket">Yacht charter</span>
+    <h2>The whole boat<br><em>is yours.</em></h2>
+    <div class="sayi"><b>88</b><span>Charter<br>destinations</span></div>
+    <p>Bareboat or with a captain: sailing yachts, catamarans and motor yachts. Price, availability and payment are on our partner’s page; your price does not change.</p>
+    <a class="ok-link" href="yacht-charter.html#adim-1">Explore charter destinations <span>→</span></a>
+    <div class="ortaklar">SamBoat · SkipperCity · Viravira</div>
+  </div>
+</section>
 <section class="hizmet ters">
   <div class="foto"><picture><source srcset="img/kiralama-gulet.webp" type="image/webp"><img src="img/kiralama-gulet.jpg" alt="The deck of a gulet" loading="lazy" width="1200" height="900" decoding="async"></picture></div>
   <div class="metin bel">
@@ -150,6 +169,18 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<section class="hizmet sahip-bolum">
+  <div class="foto"><picture><source srcset="img/tur-motoryat.webp" type="image/webp"><img src="img/tur-motoryat.jpg" alt="A motor yacht anchored in a cove" loading="lazy" width="1200" height="900" decoding="async"></picture></div>
+  <div class="metin bel">
+    <span class="etiket">Direct from owners</span>
+    <h2>No middleman,<br><em>straight from the owner.</em></h2>
+    <p>Chat directly on our site with owners who charter their own yachts, and agree the date, duration and price together. Yachts whose licence and insurance we have checked carry a badge.</p>
+    <a class="ok-link" href="private-yachts-istanbul.html">See yachts from owners <span>→</span></a>
+    <div class="ortaklar">Istanbul for now · Motor yacht · Gulet · Catamaran · Sailing yacht · Speedboat</div>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="gece" id="ozellikler">
   <div class="ic">
     <div class="ust-yazi bel">
@@ -165,6 +196,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="fiyat" id="fiyat">
   <div class="ic">
     <div class="bas bel">
@@ -176,6 +208,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="sss" id="sss">
   <div class="ic izgara">
     <div class="bel"><span class="etiket">FAQ</span><h2 style="margin-top:18px">Questions<br><em>people ask</em></h2></div>
@@ -183,6 +216,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
   </div>
 </section>
 
+<div class="ayrac" aria-hidden="true"><i></i></div>
 <section class="kapanis">
   <picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="" loading="lazy" width="1000" height="750" decoding="async"></picture>
   <div class="ic bel">
@@ -203,7 +237,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Boat charter, boat tours and a sailing assistant. Twelve countries, one app.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="yacht-charter.html">Charter &amp; Tours</a></li><li><a href="yacht-charter-bodrum.html">Yacht charter Bodrum</a></li><li><a href="yacht-charter-istanbul.html">Yacht charter Istanbul</a></li><li><a href="weather.html">Weather</a></li><li><a href="coves.html">Coves</a></li><li><a href="#fiyat">Pricing</a></li><li><a href="#sss">FAQ</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-en.html">Partnerships</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-en.html">Photo credits</a></li><li><a href="index.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-en.html">Privacy Policy</a></li><li><a href="kvkk-tr.html">KVKK (Türkçe)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="yacht-charter.html">Charter &amp; Tours</a></li><li><a href="yacht-charter-bodrum.html">Yacht charter Bodrum</a></li><li><a href="yacht-charter-istanbul.html">Yacht charter Istanbul</a></li><li><a href="boat-events-istanbul.html">Istanbul boat events</a></li><li><a href="private-yachts-istanbul.html">Yachts from owners</a></li><li><a href="weather.html">Weather</a></li><li><a href="coves.html">Coves</a></li><li><a href="#fiyat">Pricing</a></li><li><a href="#sss">FAQ</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-en.html">Partnerships</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-en.html">Photo credits</a></li><li><a href="index.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-en.html">Privacy Policy</a></li><li><a href="kvkk-tr.html">KVKK (Türkçe)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></li></ul></div>
     </div>
     <p class="veri">Weather and marine data by <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · Cove and beach data © <a href="https://www.openstreetmap.org">OpenStreetMap</a> contributors · Blue Flag: <a href="https://www.blueflag.global">FEE</a>, 2026 season</p>
     <div class="dip"><span>© 2026 ViraCheck · Not a replacement for official maritime warnings or the skipper’s judgement.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>

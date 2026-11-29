@@ -587,3 +587,85 @@ html[data-tema="koyu"] .ss-arti::before, html[data-tema="koyu"] .ss-arti::after{
   .ilr{background:rgba(11,27,43,.9); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3)}
 }
 .sayfa-istanbul .kr-kahraman > picture img{object-position:70% 55%}
+
+/* Sahibinden tekneler şeridi (Kirala & Tur, İstanbul) */
+.sb-serit-bolum{padding:56px 0 0}
+.sb-serit{display:flex; align-items:center; gap:22px; padding:26px 30px; background:var(--gece); color:#fff !important; box-shadow:inset 0 0 0 1px rgba(217,190,140,.35); transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s}
+#yatlar .sb-serit{margin-top:22px}
+.sb-serit:hover{transform:translateY(-3px); box-shadow:inset 0 0 0 1px rgba(217,190,140,.7), 0 30px 60px -30px rgba(6,16,26,.6)}
+.sb-serit-ik{display:grid; place-items:center; flex:none; width:58px; height:58px; border-radius:50%; border:1px solid rgba(217,190,140,.55); color:var(--pirinc-acik)}
+.sb-serit-ik .ik{width:26px; height:26px}
+.sb-serit-yazi{flex:1; display:grid; gap:6px}
+.sb-serit .etiket{color:var(--pirinc-acik); font-size:.56rem}
+.sb-serit b{font:500 1.7rem/1.1 var(--serif); color:#fff}
+.sb-serit b em{color:var(--pirinc-acik)}
+.sb-serit small{font-size:.9rem; color:rgba(255,255,255,.72)}
+.sb-serit-ok{display:inline-flex; align-items:center; gap:10px; flex:none; padding-bottom:6px; border-bottom:1px solid var(--pirinc); font:600 .64rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--pirinc-acik)}
+.sb-serit-ok .ik{width:16px; height:16px; transition:transform .3s}
+.sb-serit:hover .sb-serit-ok .ik{transform:translateX(4px)}
+@media (max-width:640px){
+  .sb-serit-bolum{padding-top:40px}
+  .sb-serit{flex-wrap:wrap; gap:16px; padding:22px 20px}
+  .sb-serit-ik{width:48px; height:48px}
+  .sb-serit b{font-size:1.45rem}
+}
+
+/* Kirala & Tur girişi: sahibinden düğmesi */
+.kr-sahip{border-color:var(--pirinc-acik) !important; box-shadow:inset 0 0 0 1px rgba(217,190,140,.35)}
+.kr-sahip .ik{color:var(--pirinc-acik)}
+.kr-yeni{margin-left:2px; padding:4px 7px; background:var(--pirinc-acik); color:#0B1B2B; font:700 .5rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase}
+@media (max-width:640px){ .kr-dug .tk-ara{grid-column:1 / -1} .kr-yeni{display:none} }
+
+/* Kiralama şekli: şirket güvencesiyle / sahibinden */
+#as-kaynak, #as-liman{scroll-margin-top:96px}
+.kn-izgara{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:30px}
+.kn-kart{display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:24px 26px 22px; text-align:left; background:var(--kart); border:1px solid rgba(169,130,75,.25); color:var(--metin); cursor:pointer; transition:background .35s, border-color .35s, box-shadow .35s, transform .35s}
+.kn-kart:hover{border-color:rgba(169,130,75,.6); transform:translateY(-2px)}
+.kn-ust{display:flex; align-items:center; gap:14px; width:100%; margin-bottom:6px}
+.kn-etiket{font:600 .58rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--pirinc-koyu)}
+.kn-kart b{font:500 1.8rem/1.1 var(--serif)}
+.kn-kart small{font-size:.9rem; line-height:1.55; color:var(--soluk)}
+.kn-liste{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:6px}
+.kn-liste span{display:inline-flex; align-items:center; gap:7px; font:600 .58rem/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--pirinc-koyu)}
+.kn-liste span::before{content:""; width:6px; height:6px; background:var(--pirinc); transform:rotate(45deg)}
+.kn-kart[aria-pressed="true"]{background:var(--gece); border-color:var(--pirinc); color:#fff; box-shadow:0 24px 50px rgba(11,27,43,.22)}
+.kn-kart[aria-pressed="true"] small{color:rgba(243,238,228,.72)}
+.kn-kart[aria-pressed="true"] .kn-etiket, .kn-kart[aria-pressed="true"] .kn-liste span{color:var(--pirinc-acik)}
+.kn-kart[aria-pressed="true"] .mod-ik{border-color:rgba(217,190,140,.6); color:var(--pirinc-acik)}
+.kn-kart[aria-pressed="true"] .mod-isaret{background:var(--altin); border-color:transparent; color:#fff}
+html[data-tema="koyu"] .kn-kart:not([aria-pressed="true"]){background:var(--gece-2, #10263A)}
+.kn-not{margin:-4px 0 18px; padding:12px 16px; border-left:2px solid var(--pirinc); background:rgba(169,130,75,.08); font-size:.9rem; color:var(--metin)}
+.kn-not[hidden], .ul-kart[hidden]{display:none !important}
+.kaynak-sahip #as-mod, .kaynak-sahip .mod-izgara{display:none !important}
+.tn-kart.olmaz{opacity:.38; cursor:not-allowed}
+@media (max-width:640px){
+  .kn-izgara{grid-template-columns:1fr; gap:10px}
+  .kn-kart{padding:18px 18px 16px}
+  .kn-kart b{font-size:1.5rem}
+}
+#adim-1 .as-bas{color:var(--pirinc-acik)}
+#adim-1 .as-bas.sira{color:#fff}
+#adim-1 .kn-not{color:#F3EEE4; background:rgba(217,190,140,.1)}
+.oz-liste dd{min-width:0}
+@media (max-width:640px){ .oz-liste div{gap:14px} .oz-liste dd{font-size:1.15rem} }
+.oz-govde, .oz-gorsel{min-width:0}
+/* Lacivert liman bölümünde: seçili kart açık ve altın çerçeveli, seçilmeyen koyu ve soluk */
+#adim-1 .kn-kart{background:rgba(255,255,255,.04); border-color:rgba(217,190,140,.32); color:#F3EEE4; box-shadow:none}
+#adim-1 .kn-kart small{color:rgba(243,238,228,.68)}
+#adim-1 .kn-kart .kn-etiket, #adim-1 .kn-kart .kn-liste span{color:var(--pirinc-acik)}
+#adim-1 .kn-kart .mod-ik{border-color:rgba(217,190,140,.5); color:var(--pirinc-acik)}
+#adim-1 .kn-kart .mod-isaret{border-color:rgba(217,190,140,.55)}
+#adim-1 .kn-kart:hover{background:rgba(255,255,255,.08); border-color:rgba(217,190,140,.7)}
+#adim-1 .kn-kart[aria-pressed="true"]{background:#F7F3EC; border-color:var(--pirinc); color:#0B1B2B; box-shadow:0 0 0 2px var(--pirinc), 0 24px 60px rgba(0,0,0,.45); transform:translateY(-3px)}
+#adim-1 .kn-kart[aria-pressed="true"] small{color:#4A5866}
+#adim-1 .kn-kart[aria-pressed="true"] .kn-etiket, #adim-1 .kn-kart[aria-pressed="true"] .kn-liste span{color:#8A6936}
+#adim-1 .kn-kart[aria-pressed="true"] .mod-ik{background:#0B1B2B; border-color:#0B1B2B; color:var(--pirinc-acik)}
+#adim-1 .kn-kart[aria-pressed="true"] .mod-isaret{background:var(--altin); border-color:transparent; color:#fff}
+#adim-1 .kn-izgara:has([aria-pressed="true"]) .kn-kart:not([aria-pressed="true"]){opacity:.6}
+#adim-1 .kn-izgara:has([aria-pressed="true"]) .kn-kart:not([aria-pressed="true"]):hover{opacity:.9}
+/* Sahibinden seçilince güvence satırları ve açıklama sahibinden modeline göre değişir. */
+.sahip-guven, .sahip-yazi{display:none}
+.kaynak-sahip .oz-guven:not(.sahip-guven){display:none}
+.kaynak-sahip .sahip-guven{display:grid}
+.kaynak-sahip .sirket-yazi{display:none}
+.kaynak-sahip .sahip-yazi{display:inline}

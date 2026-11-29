@@ -1,0 +1,35 @@
+/* Sahibinden tekneler — organizasyon.css'in üstüne (kart, süzgeç, pencere oradan gelir). */
+.sb-izgara{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.og-kart.sb-kart{padding:0; overflow:hidden}
+.sb-foto{position:relative; aspect-ratio:4 / 3; overflow:hidden; background:var(--gece)}
+.sb-foto picture, .sb-foto img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.sb-foto img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.sb-foto::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,16,26,0) 55%, rgba(6,16,26,.75) 100%)}
+.sb-kart:hover .sb-foto img{transform:scale(1.05)}
+.sb-tip{position:absolute; left:18px; bottom:16px; z-index:1; font:600 .6rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:#fff}
+.sb-rozet{position:absolute; left:14px; top:14px; z-index:1; display:inline-flex; align-items:center; gap:7px; padding:8px 12px; background:rgba(6,16,26,.72); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); box-shadow:inset 0 0 0 1px rgba(217,190,140,.55); font:600 .56rem/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--pirinc-acik)}
+.sb-rozet .ik{width:14px; height:14px}
+.sb-govde{display:flex; flex-direction:column; flex:1; padding:24px 24px 22px}
+.sb-kart h3 small{margin-left:8px; font:500 .62rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--soluk); vertical-align:middle}
+.sb-sahip{display:flex; align-items:center; gap:18px; margin-top:26px; padding:22px 24px; background:var(--kart); border:1px dashed rgba(169,130,75,.55)}
+.sb-sahip .og-bilgi-ik{flex:none; color:var(--pirinc); border-color:rgba(169,130,75,.5)}
+.sb-sahip p{margin:0; flex:1; font-size:.92rem; color:var(--soluk)}
+.sb-sahip p b{display:block; font:500 1.3rem/1.2 var(--serif); color:var(--metin)}
+.sb-sahip .og-yat-link{margin-top:0; color:var(--pirinc-koyu) !important; white-space:nowrap}
+.sb-bos{margin:18px 0 0; padding:22px 24px; border:1px dashed rgba(169,130,75,.55); background:var(--kart); color:var(--soluk); font-size:.95rem}
+.sb-bos[hidden]{display:none}
+.sb-bos a{color:var(--pirinc-koyu); border-bottom:1px solid var(--pirinc)}
+.sb-secim{margin:0 0 22px; padding:14px 18px; background:var(--gece); color:#fff; box-shadow:inset 0 0 0 1px rgba(217,190,140,.4); font-size:.92rem}
+.sb-secim[hidden], .og-suz[hidden], .og-saat[hidden]{display:none !important}
+.sb-secim a + a{margin-left:18px}
+.sb-secim a{margin-left:6px; color:var(--pirinc-acik); border-bottom:1px solid var(--pirinc-acik)}
+.sb-not{margin:10px 0 0; font-size:.82rem; color:var(--soluk)}
+.sb-not.sb-uyari{color:#B3261E; font-weight:600}
+html[data-tema="koyu"] .sb-not.sb-uyari{color:#FF8A80}
+@media (max-width:1000px){ .sb-izgara{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){
+  .sb-izgara{grid-template-columns:1fr}
+  .sb-govde{padding:20px 20px 20px}
+  .sb-sahip{flex-direction:column; align-items:flex-start; gap:14px; padding:22px 20px}
+  .sb-sahip p{flex:none}
+}
