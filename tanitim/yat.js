@@ -6,9 +6,9 @@ const $ = (id) => document.getElementById(id);
 const YAT = JSON.parse($('yat-veri').textContent);
 const FOTOLAR = JSON.parse($('yat-fotolar').textContent);
 const YEREL = ['localhost', '127.0.0.1'].includes(location.hostname);
-// Rezervasyon sitesi ana siteyle aynı alan adında olmalı (rezervasyon.viracheck.com.tr): Hesabım'daki oturum
-// sohbet kutusuna ancak böyle sessizce aktarılır. Yerelde ikisi de localhost (8765 ve 5055).
-const REZ = YEREL ? 'http://localhost:5055' : 'https://rezervasyon.viracheck.com.tr';
+// Hesap sitesi (rezervasyon sistemi) ana siteyle aynı adreste: viracheck.com.tr/hesap/. Böylece Hesabım'daki
+// oturum sohbet kutusunda da geçerlidir. Yerel önizleme sunucusu da aynı yapıda (localhost:8765/hesap/).
+const REZ = '/hesap';
 // Sayfanın dili <html lang> ile belirlenir: yat-*.html Türkçe, yacht-*.html İngilizce.
 const EN = document.documentElement.lang === 'en';
 const M = EN
