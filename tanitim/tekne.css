@@ -647,6 +647,11 @@ html[data-tema="koyu"] .kn-kart:not([aria-pressed="true"]){background:var(--gece
 #adim-1 .as-bas{color:var(--pirinc-acik)}
 #adim-1 .as-bas.sira{color:#fff}
 #adim-1 .kn-not{color:#F3EEE4; background:rgba(217,190,140,.1)}
+/* Boş/şehir notunun altında yat sahiplerine iş ortaklığı bağlantısı */
+.kn-ortak{display:flex; align-items:center; gap:8px; width:fit-content; margin-top:10px; color:var(--pirinc-acik); font:600 .66rem/1.4 var(--sans); letter-spacing:.14em; text-transform:uppercase; text-decoration:none; border-bottom:1px solid rgba(217,190,140,.4); padding-bottom:3px}
+.kn-ortak .ik{width:15px; height:15px; flex:none; transition:transform .3s}
+.kn-ortak:hover{color:#fff; border-color:#fff}
+.kn-ortak:hover .ik{transform:translateX(4px)}
 .oz-liste dd{min-width:0}
 @media (max-width:640px){ .oz-liste div{gap:14px} .oz-liste dd{font-size:1.15rem} }
 .oz-govde, .oz-gorsel{min-width:0}

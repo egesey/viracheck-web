@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KAwK6wj9lx8rpqdCABlvwKPQK6JhWd3ul7kvlCflewo=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-88xvpr0SvavJgYkd/UTp+Otrb0GZsLYhV+2cZotDBH8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KAwK6wj9lx8rpqdCABlvwKPQK6JhWd3ul7kvlCflewo=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-ey4x0NiPrE+vblHhjqySWtQH/YxjUqN0txK4sA43MwM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yat Kiralama ve Tekne Kiralama — Gulet, Motoryat, Katamaran | ViraCheck</title>
@@ -43,7 +43,7 @@
 <meta property="og:image" content="https://viracheck.com.tr/tanitim/img/kira-kahraman.jpg">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vip.css?v=acad2f9068">
-<link rel="stylesheet" href="tekne.css?v=5ebcd352b0">
+<link rel="stylesheet" href="tekne.css?v=a604b13b98">
 </head>
 <body class="tekne-sayfa">
 <header class="ust" id="ust">
@@ -96,7 +96,7 @@
       <button type="button" class="kn-kart" data-kaynak="sahip" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="kn-etiket">Şimdilik İstanbul</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>Sahibinden</b><small>Aracı şirket yok. Yatını kendisi kiralatan sahiple sitemiz üzerinden doğrudan yazışın, fiyatı birlikte belirleyin.</small><span class="kn-liste"><span>Aracısız</span><span>Site üzerinden mesajlaşma</span><span>Ödeme yat sahibine</span></span></button>
     </div>
     <div class="as-bas bel" id="as-liman"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">Liman</span><span class="as-durum">Sıradaki</span></div>
-    <p class="kn-not" id="kn-not" hidden data-bos="Sahibinden yat ilanı şu an henüz yok; çok yakında burada. Şimdilik “Şirket güvencesiyle” seçeneğinden yatları inceleyip hemen kiralayabilirsiniz.">Sahibinden yatlar şimdilik yalnızca İstanbul’da. Yeni şehirler yakında.</p>
+    <p class="kn-not" id="kn-not" hidden data-bos="Sahibinden yat ilanı şu an henüz yok; çok yakında burada. Şimdilik “Şirket güvencesiyle” seçeneğinden yatları inceleyip hemen kiralayabilirsiniz."><span id="kn-not-metin">Sahibinden yatlar şimdilik yalnızca İstanbul’da. Yeni şehirler yakında.</span><a class="kn-ortak" href="is-ortakligi.html">Yatınızı sitemizde listelemek mi istiyorsunuz? İş ortaklığı için bize ulaşın<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
     <div class="ul-izgara">
       <button type="button" class="ul-kart bel ul-0" data-ulke="tr">
         <picture><source srcset="img/koy-oludeniz.webp" type="image/webp"><img src="img/koy-oludeniz.jpg" alt="" loading="eager" width="1200" height="900"></picture>
@@ -424,7 +424,7 @@
     if (!j || !j.sehirler) return;
     SAHIP = j.sehirler;
     var not = document.getElementById('kn-not');
-    if (!Object.keys(SAHIP).length && not.dataset.bos) not.textContent = not.dataset.bos;
+    if (!Object.keys(SAHIP).length && not.dataset.bos) document.getElementById('kn-not-metin').textContent = not.dataset.bos;
     guncelle();
   }).catch(function () {});
   SIRA.unshift('kaynak'); HEDEF.kaynak = 'as-kaynak'; HEDEF.sehir = 'as-liman';
