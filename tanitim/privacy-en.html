@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LjXAFb3ayw5dE6Blr1zMNzRDcwMX1YFhBhOtiPGOtAo=' 'sha256-UmZpQ2bHR6MIcqg2c3lcjZ4jcJox6icpU87DXCYlVfg=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LjXAFb3ayw5dE6Blr1zMNzRDcwMX1YFhBhOtiPGOtAo=' 'sha256-UmZpQ2bHR6MIcqg2c3lcjZ4jcJox6icpU87DXCYlVfg=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="ViraCheck privacy policy: no account in the app, your data stays on your device; details on location, notifications, subscriptions and anonymous statistics.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -103,6 +103,16 @@
   <li>The booking document itself is written in Turkish under Turkish law. The full Turkish notice is in the <a href="kvkk-tr.html">KVKK Aydınlatma Metni</a>.</li>
 </ul>
 
+<h3>Website visit measurement (with your consent)</h3>
+<p>If you allow it, we measure which pages of the website are visited so that we can improve it.</p>
+<ul>
+  <li><strong>When:</strong> only if you choose “Accept” in the bar at the bottom of the page. If you choose “No thanks”, nothing is sent.</li>
+  <li><strong>What is recorded:</strong> a random identifier for your browser; the address and title of the pages you open, the time you spend on them while the tab is open, device type (phone, tablet, computer), site language, the site you first came from (e.g. a search engine) and any campaign or referral code. Your IP address and location are not stored.</li>
+  <li><strong>Linking to your account:</strong> if you sign in with Google on the website, this record is linked to your account (name, email) so that we can improve our service and the listings we show. Only the ViraCheck administrator can see it, and every review is logged. It is not shared with third parties or advertising networks.</li>
+  <li><strong>Legal basis:</strong> KVKK art. 5/1 — <strong>explicit consent</strong>. You can withdraw it at any time: <a href="#" data-vc-izin>change your measurement choice</a> (the identifier in your browser is deleted too).</li>
+  <li><strong>Retention:</strong> the record is deleted automatically if you do not visit for 13 months; you can ask us to delete it earlier at any time.</li>
+</ul>
+
 <h2>5. Subscriptions and purchases</h2>
 <p>The ViraCheck Pro subscription is sold through the App Store on iPhone and iPad (there are no purchases in the web version) and managed with <a href="https://www.revenuecat.com">RevenueCat</a>.</p>
 <ul>
@@ -196,5 +206,6 @@ rights under Article 11:</p>
     }, true);
   })();
 </script>
+<script src="/tanitim/izleme.js" defer></script>
 </body>
 </html>

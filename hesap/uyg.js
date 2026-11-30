@@ -80,6 +80,20 @@ export const kullanici = () =>
 
 getRedirectResult(auth).catch(() => {});
 
+// Site ölçümü (izleme.js): ziyaretçi ölçüme izin verdiyse, tarayıcıdaki ziyaretçi kaydı girişli hesaba bağlanır.
+// Oturum başına bir kez; izin yoksa hiçbir şey gönderilmez.
+function ziyaretciBagla(k) {
+  try {
+    if (!k || localStorage.getItem('vc.izin') !== 'evet') return;
+    const z = localStorage.getItem('vc.z');
+    const isaret = `vc.bag.${k.uid}`;
+    if (!z || sessionStorage.getItem(isaret) === z) return;
+    cagir('ziyaretBagla', { z }).then(() => sessionStorage.setItem(isaret, z), () => {});
+  } catch { /* özel pencere */ }
+}
+onAuthStateChanged(auth, ziyaretciBagla);
+addEventListener('vc-ziyaretci', () => ziyaretciBagla(auth.currentUser));
+
 async function saglayiciIleGiris(saglayici, yenile = true) {
   try {
     await signInWithPopup(auth, saglayici);

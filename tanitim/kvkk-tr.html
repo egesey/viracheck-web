@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LjXAFb3ayw5dE6Blr1zMNzRDcwMX1YFhBhOtiPGOtAo=' 'sha256-UmZpQ2bHR6MIcqg2c3lcjZ4jcJox6icpU87DXCYlVfg=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LjXAFb3ayw5dE6Blr1zMNzRDcwMX1YFhBhOtiPGOtAo=' 'sha256-UmZpQ2bHR6MIcqg2c3lcjZ4jcJox6icpU87DXCYlVfg=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="ViraCheck KVKK aydınlatma metni: işlenen kişisel veriler, amaçları, aktarılan taraflar ve ilgili kişi olarak haklarınız.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -116,6 +116,14 @@ içerik (kontrol listeleri, seyir defteri, tekne bilgileri, ayarlar) tarafımız
     </td>
   </tr>
   <tr>
+    <th>Web sitesi ziyaret ölçümü<br><span style="font-weight:400;color:var(--muted)">yalnızca izin verirseniz</span></th>
+    <td>
+      Sitenin hangi sayfalarının ne kadar ziyaret edildiğini anlamak ve hizmeti geliştirmek için. Sitede Google ile giriş yaparsanız kayıt hesabınızla eşleşir.<br>
+      <strong>Hukuki sebep:</strong> KVKK m.5/1 — <strong>açık rıza</strong> (sayfaların altındaki şeritte “Kabul ediyorum”; vermezseniz hiçbir şey gönderilmez). İzninizi istediğiniz an geri alabilirsiniz: <a href="#" data-vc-izin>ölçüm iznini değiştir</a>.<br>
+      <strong>Kapsam:</strong> Tarayıcınız için rastgele bir kimlik; açtığınız sayfaların adresi ve başlığı, sayfada geçen süre, cihaz türü, site dili, siteye ilk gelinen site ve varsa kampanya/aracı kodu. IP adresi ve konum saklanmaz. Kayıtları yalnızca ViraCheck yöneticisi görür; her inceleme işlem kaydına yazılır.
+    </td>
+  </tr>
+  <tr>
     <th>İletişim verisi</th>
     <td>
       Yalnızca bize e-posta yazarsanız: ilettiğiniz e-posta adresi ve mesaj içeriği.<br>
@@ -154,6 +162,7 @@ toplanır. Fiziki ortamda veri toplanmaz; çağrı merkezi ya da kayıt formu bu
   <li><strong>Abonelik kayıtları:</strong> Apple ve RevenueCat'in kendi saklama süreleri boyunca.</li>
   <li><strong>Rezervasyon belgeleri:</strong> hizmet tarihinden sonra 3 yıl (olası uyuşmazlıklar için); süre dolunca belgedeki ad, e-posta, IBAN'lar ve telefon otomatik olarak silinir. İade belgeleri de aynı süreyle saklanır. Onaylanmayan teklifler 30 gün sonra silinir.</li>
   <li><strong>Mesajlar:</strong> sohbette son mesajdan 1 yıl sonra sohbet bütün mesajlarıyla otomatik olarak silinir.</li>
+  <li><strong>Web sitesi ziyaret ölçümü:</strong> siteye 13 ay boyunca gelinmezse kayıt otomatik olarak silinir; izni geri aldığınızda tarayıcınızdaki kimlik silinir, sunucudaki kaydın silinmesini talep edebilirsiniz.</li>
   <li><strong>E-posta yazışmaları:</strong> talebin sonuçlanmasından sonra makul süre içinde.</li>
 </ul>
 
@@ -225,5 +234,6 @@ bilgilendirme yapılır.</p>
     }, true);
   })();
 </script>
+<script src="/tanitim/izleme.js" defer></script>
 </body>
 </html>
