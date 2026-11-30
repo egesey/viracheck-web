@@ -64,16 +64,16 @@
   function serit() {
     var d = document.createElement('div');
     d.setAttribute('role', 'region');
-    d.setAttribute('aria-label', EN ? 'Analytics consent' : 'Ölçüm izni');
+    d.setAttribute('aria-label', EN ? 'Cookie consent' : 'Çerez izni');
     d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;background:#0b1b2b;color:#e8e1d3;border:1px solid rgba(217,190,140,.45);box-shadow:0 10px 30px rgba(0,0,0,.25);font:14px/1.45 Inter,system-ui,sans-serif';
     var m = document.createElement('p');
     m.style.cssText = 'margin:0;flex:1 1 320px';
     m.textContent = EN
-      ? 'We measure which pages are visited to improve the site. If you sign in, this is linked to your account. '
-      : 'Siteyi geliştirmek için hangi sayfaların ziyaret edildiğini ölçüyoruz. Hesabınızla giriş yaparsanız bu bilgi hesabınızla eşleşir. ';
+      ? 'We use cookies and similar technologies to improve your experience on our site. '
+      : 'Size daha iyi bir deneyim sunmak için sitemizde çerezler ve benzeri teknolojiler kullanıyoruz. ';
     var a = document.createElement('a');
     a.href = (location.pathname.indexOf('/hesap') === 0 ? '/tanitim/' : '') + (EN ? 'privacy-en.html' : 'kvkk-tr.html');
-    a.textContent = EN ? 'Details' : 'Ayrıntılar';
+    a.textContent = EN ? 'Cookie policy' : 'Çerez politikası';
     a.style.cssText = 'color:#d9be8c;text-decoration:underline';
     m.appendChild(a);
     function dugme(yazi, ana, deger) {
@@ -89,8 +89,8 @@
       return b;
     }
     d.appendChild(m);
-    d.appendChild(dugme(EN ? 'No thanks' : 'Hayır', false, 'hayir'));
-    d.appendChild(dugme(EN ? 'Accept' : 'Kabul ediyorum', true, 'evet'));
+    d.appendChild(dugme(EN ? 'Decline' : 'Reddet', false, 'hayir'));
+    d.appendChild(dugme(EN ? 'Accept cookies' : 'Çerezlere izin ver', true, 'evet'));
     document.body.appendChild(d);
   }
 
