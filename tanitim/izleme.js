@@ -1,6 +1,6 @@
 /*
  * ViraCheck site ölçümü (birinci taraf; reklam ya da üçüncü taraf izleme yok).
- * Ziyaretçi izin verirse: hangi sayfaların ne kadar süre görüntülendiği, cihaz türü, dil ve siteye ilk
+ * Herkes için: kimliksiz açılış sayımı (yalnızca günlük toplam; aşağıda). Ziyaretçi izin verirse ayrıca: hangi sayfaların ne kadar süre görüntülendiği, cihaz türü, dil ve siteye ilk
  * nereden gelindiği kaydedilir (europe-west1'deki `ziyaret` fonksiyonuna). Ziyaretçi sitede hesabıyla
  * (Google) giriş yaparsa bu kayıt hesabıyla eşleşir (bkz. hesap/uyg.js). İzin verilmezse hiçbir şey
  * gönderilmez. İzin tarayıcıda saklanır (localStorage "vc.izin"); gizlilik sayfasından değiştirilebilir.
@@ -102,6 +102,21 @@
     var a = e.target.closest && e.target.closest('[data-vc-izin]');
     if (a) { e.preventDefault(); window.vcIzinSifirla(); }
   });
+
+  /*
+   * Kimliksiz açılış sayımı (izin gerekmez): tarayıcıya hiçbir şey yazılmaz, kimlik gönderilmez; sunucu yalnızca
+   * o günün toplamını bir artırır (kaç kez açıldı, kaç kez siteye girildi, hangi sayfa, cihaz türü, dil, gelinen site).
+   */
+  (function () {
+    var giris = 0, kaynak = '';
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var yenile = nav && nav.type === 'reload';
+      var r = document.referrer ? new URL(document.referrer) : null;
+      if (!yenile && (!r || r.hostname !== location.hostname)) { giris = 1; kaynak = r ? r.hostname : ''; }
+    } catch (e) { /* yok */ }
+    gonder({ e: 'a', p: location.pathname.slice(0, 160), d: EN ? 'en' : 'tr', c: cihaz(), gr: giris, r: kaynak.slice(0, 60) });
+  })();
 
   var izin = oku(localStorage, IZIN);
   if (izin === 'evet') basla();
