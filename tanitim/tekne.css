@@ -484,7 +484,7 @@ html[data-tema="koyu"] .ss-arti::before, html[data-tema="koyu"] .ss-arti::after{
   .kr-kahraman h1{font-size:2.9rem; margin:20px 0 18px}
   .kr-kahraman p.alt{margin-bottom:28px; font-size:1rem}
   .kr-dug{display:grid; grid-template-columns:1fr 1fr; gap:10px}
-  .kr-dug .tk-ara, .kr-dug .dug-cerceve{width:100%; min-height:48px; padding:0 10px; gap:8px; font-size:.6rem; letter-spacing:.12em}
+  .kr-dug .tk-ara, .kr-dug .dug-cerceve{width:100%; min-height:48px; padding:6px 10px; gap:8px; font-size:.6rem; letter-spacing:.12em; white-space:normal; text-align:center; line-height:1.35}
   .kr-dug .ik{width:15px; height:15px}
   .tk-ara{min-height:52px; padding:0 22px; font-size:.68rem; letter-spacing:.16em}
   .dug-cerceve{min-height:48px; padding:0 20px; font-size:.64rem; letter-spacing:.16em}
@@ -614,7 +614,8 @@ html[data-tema="koyu"] .ss-arti::before, html[data-tema="koyu"] .ss-arti::after{
 .kr-sahip{border-color:var(--pirinc-acik) !important; box-shadow:inset 0 0 0 1px rgba(217,190,140,.35)}
 .kr-sahip .ik{color:var(--pirinc-acik)}
 .kr-yeni{margin-left:2px; padding:4px 7px; background:var(--pirinc-acik); color:#0B1B2B; font:700 .5rem/1 var(--sans); letter-spacing:.14em; text-transform:uppercase}
-@media (max-width:640px){ .kr-dug .tk-ara{grid-column:1 / -1} .kr-yeni{display:none} }
+/* Üç düğmeli girişte ana eylem tam satır; iki düğmede ikisi yan yana eşit. */
+@media (max-width:640px){ .kr-dug:has(> :nth-child(3)) .tk-ara{grid-column:1 / -1} .kr-yeni{display:none} }
 
 /* Kiralama şekli: şirket güvencesiyle / sahibinden */
 #as-kaynak, #as-liman{scroll-margin-top:96px}
