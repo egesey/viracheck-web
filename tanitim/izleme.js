@@ -14,16 +14,25 @@
   var DILLER = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
   var DIL = (document.documentElement.lang || 'tr').slice(0, 2).toLowerCase();
   if (DILLER.indexOf(DIL) < 0) DIL = 'en';
+  // Hesap sayfaları Türkçe gelir, dili sonradan ceviri.js seçer: aynı kural (?dil= → vc.dil → tarayıcı dili → en).
+  // İş ortağı/yönetim/davet sayfaları yalnızca Türkçe.
+  if (/^\/hesap\//.test(location.pathname) && !/^\/hesap\/(yonetim|ortak|davet)/.test(location.pathname)) {
+    var hd = null;
+    try { hd = new URLSearchParams(location.search).get('dil'); } catch (e) { /* eski tarayıcı */ }
+    if (DILLER.indexOf(hd) < 0) { try { hd = localStorage.getItem('vc.dil'); } catch (e) { hd = null; } }
+    if (DILLER.indexOf(hd) < 0) hd = (navigator.language || '').slice(0, 2).toLowerCase();
+    DIL = DILLER.indexOf(hd) < 0 ? 'en' : hd;
+  }
   // İzin şeridi metinleri: [bölge adı, açıklama, bağlantı, reddet, izin ver]
   var SERIT = {
     tr: ['Çerez izni', 'Size daha iyi bir deneyim sunmak için sitemizde çerezler ve benzeri teknolojiler kullanıyoruz. ', 'Çerez politikası', 'Reddet', 'Çerezlere izin ver'],
     en: ['Cookie consent', 'We use cookies and similar technologies to improve your experience on our site. ', 'Cookie policy', 'Decline', 'Accept cookies'],
-    de: ['Cookie-Einwilligung', 'Wir verwenden Cookies und ähnliche Technologien, um Ihr Erlebnis auf unserer Website zu verbessern. ', 'Cookie-Richtlinie (Englisch)', 'Ablehnen', 'Cookies akzeptieren'],
-    ru: ['Согласие на cookie', 'Мы используем файлы cookie и похожие технологии, чтобы сделать сайт удобнее. ', 'Политика cookie (на английском)', 'Отклонить', 'Принять cookie'],
-    ar: ['الموافقة على ملفات تعريف الارتباط', 'نستخدم ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربتك على موقعنا. ', 'سياسة ملفات تعريف الارتباط (بالإنجليزية)', 'رفض', 'قبول ملفات تعريف الارتباط'],
-    fa: ['رضایت کوکی', 'برای بهتر کردن تجربهٔ شما در سایت از کوکی و فناوری‌های مشابه استفاده می‌کنیم. ', 'سیاست کوکی (به انگلیسی)', 'رد کردن', 'پذیرش کوکی‌ها'],
-    fr: ['Consentement aux cookies', 'Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience sur notre site. ', 'Politique de cookies (en anglais)', 'Refuser', 'Accepter les cookies'],
-    es: ['Consentimiento de cookies', 'Usamos cookies y tecnologías similares para mejorar tu experiencia en nuestra web. ', 'Política de cookies (en inglés)', 'Rechazar', 'Aceptar cookies']
+    de: ['Cookie-Einwilligung', 'Wir verwenden Cookies und ähnliche Technologien, um Ihr Erlebnis auf unserer Website zu verbessern. ', 'Cookie-Richtlinie', 'Ablehnen', 'Cookies akzeptieren'],
+    ru: ['Согласие на cookie', 'Мы используем файлы cookie и похожие технологии, чтобы сделать сайт удобнее. ', 'Политика cookie', 'Отклонить', 'Принять cookie'],
+    ar: ['الموافقة على ملفات تعريف الارتباط', 'نستخدم ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربتك على موقعنا. ', 'سياسة ملفات تعريف الارتباط', 'رفض', 'قبول ملفات تعريف الارتباط'],
+    fa: ['رضایت کوکی', 'برای بهتر کردن تجربهٔ شما در سایت از کوکی و فناوری‌های مشابه استفاده می‌کنیم. ', 'سیاست کوکی', 'رد کردن', 'پذیرش کوکی‌ها'],
+    fr: ['Consentement aux cookies', 'Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience sur notre site. ', 'Politique de cookies', 'Refuser', 'Accepter les cookies'],
+    es: ['Consentimiento de cookies', 'Usamos cookies y tecnologías similares para mejorar tu experiencia en nuestra web. ', 'Política de cookies', 'Rechazar', 'Aceptar cookies']
   }[DIL];
   function oku(d, k) { try { return d.getItem(k); } catch (e) { return null; } }
   function yaz(d, k, v) { try { d.setItem(k, v); } catch (e) { /* özel pencere */ } }
@@ -84,7 +93,7 @@
     m.style.cssText = 'margin:0;flex:1 1 320px';
     m.textContent = SERIT[1];
     var a = document.createElement('a');
-    a.href = (location.pathname.indexOf('/hesap') === 0 ? '/tanitim/' : '') + (DIL === 'tr' ? 'kvkk-tr.html' : 'privacy-en.html');
+    a.href = (location.pathname.indexOf('/hesap') === 0 ? '/tanitim/' : '') + (DIL === 'tr' ? 'kvkk-tr.html' : 'privacy-' + DIL + '.html');
     a.textContent = SERIT[2];
     a.style.cssText = 'color:#d9be8c;text-decoration:underline';
     m.appendChild(a);

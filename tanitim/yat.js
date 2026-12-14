@@ -9,9 +9,117 @@ const YEREL = ['localhost', '127.0.0.1'].includes(location.hostname);
 // Hesap sitesi (rezervasyon sistemi) ana siteyle aynı adreste: viracheck.com.tr/hesap/. Böylece Hesabım'daki
 // oturum sohbet kutusunda da geçerlidir. Yerel önizleme sunucusu da aynı yapıda (localhost:8765/hesap/).
 const REZ = '/hesap';
-// Sayfanın dili <html lang> ile belirlenir: yat-*.html Türkçe, yacht-*.html İngilizce.
-const EN = document.documentElement.lang === 'en';
-const M = EN
+// Sayfanın dili <html lang> ile belirlenir: yat-*.html Türkçe, yacht-*.html İngilizce, yacht-*-de.html Almanca …
+const DIL = ['en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'].includes(document.documentElement.lang) ? document.documentElement.lang : 'tr';
+const EN = DIL !== 'tr';
+// Ek dillerde sayı/fiyat yazımı (rakamlar Latin).
+const sayi = (n, yer) => Math.round(n).toLocaleString(yer, { numberingSystem: 'latn' });
+const tum = (bir, cok) => (n) => (n === 1 ? bir : cok.replace('{}', n));
+const EK_M = {
+  de: {
+    aylar: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+    gunler: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+    tl: (n) => `${sayi(n, 'de-DE')}\u00a0₺`,
+    uzun: (d, A, G) => `${G[d.getDay()]}, ${d.getDate()}. ${A[d.getMonth()]} ${d.getFullYear()}`,
+    kisa: (d, A) => `${d.getDate()}. ${A[d.getMonth()]}`,
+    gece: (n) => ` · ${tum('1 Nacht', '{} Nächte')(n)}`, geceP: (n) => ` (${tum('1 Nacht', '{} Nächte')(n)})`,
+    binisIlk: 'Wählen Sie den Tag des Einschiffens.', binisSon: 'Wählen Sie jetzt den Tag der Ausschiffung.',
+    binisInis: 'Ein- und Ausschiffung', tarihSec: 'Datum wählen', binisAd: 'Einschiffen – Ausschiffen', tarihAd: 'Datum',
+    saat: tum('1 Stunde', '{} Stunden'), kisi: tum('1 Gast', '{} Gäste'),
+    geceB: '/ Nacht', saatB: '/ Stunde', saattenB: '/ Stunde', xGece: (n) => `× ${tum('1 Nacht', '{} Nächte')(n)}`,
+    toplam: 'Geschätzter Gesamtpreis', kaptan: 'Kapitän und Treibstoff', dahil: 'inklusive', bos: 'Wählen Sie oben Datum, Uhrzeit und Gästezahl.',
+    kalkis: 'Abfahrt', onceTarih: 'Wählen Sie zuerst ein Datum.', inis: 'Wählen Sie den Tag der Ausschiffung.', saatSec: 'Wählen Sie eine Abfahrtszeit.',
+    paket: 'Eventpaket (ca.)', yatKira: 'Yachtcharter', haric: 'nicht inbegriffen', oneri: 'Empfohlene Charter', kurulum: ' + 1 Stunde Aufbau', den: 'ab ',
+    ornekB: 'Dies ist ein Beispielinserat', ornekM: 'Sobald der Eigner dem System beitritt, können Sie hier direkt chatten und Angebot und Vertrag in diesem Chat erhalten.', ornekMOrg: 'Sobald der Veranstalter dem System beitritt, können Sie hier direkt chatten und Angebot und Vertrag in diesem Chat erhalten.',
+    yaz: 'Nachricht schreiben…', gonder: 'Senden', yanit: 'Antworten erscheinen hier', yuklenmedi: 'Der Chat konnte nicht geladen werden. Laden Sie die Seite neu oder versuchen Sie es gleich noch einmal.',
+  },
+  ru: {
+    aylar: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+    gunler: ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'],
+    tl: (n) => `${sayi(n, 'ru-RU')}\u00a0₺`,
+    uzun: (d, A, G) => `${d.getDate()} ${A[d.getMonth()]} ${d.getFullYear()}, ${G[d.getDay()]}`,
+    kisa: (d, A) => `${d.getDate()} ${A[d.getMonth()]}`,
+    gece: (n) => ` · ночей: ${n}`, geceP: (n) => ` (ночей: ${n})`,
+    binisIlk: 'Выберите день посадки.', binisSon: 'Теперь выберите день высадки.',
+    binisInis: 'Дни посадки и высадки', tarihSec: 'Выберите дату', binisAd: 'Посадка – высадка', tarihAd: 'Дата',
+    saat: (n) => `${n} ч`, kisi: (n) => `${n} чел.`,
+    geceB: '/ ночь', saatB: '/ час', saattenB: '/ час', xGece: (n) => `× ${n} ноч.`,
+    toplam: 'Ориентировочно итого', kaptan: 'Капитан и топливо', dahil: 'включены', bos: 'Выберите выше дату, время и число гостей.',
+    kalkis: 'отправление', onceTarih: 'Сначала выберите дату.', inis: 'Выберите день высадки.', saatSec: 'Выберите время отправления.',
+    paket: 'Пакет мероприятия (прибл.)', yatKira: 'Аренда яхты', haric: 'не включена', oneri: 'Рекомендуемая аренда', kurulum: ' + 1 ч на подготовку', den: 'от ',
+    ornekB: 'Это пример объявления', ornekM: 'Когда владелец подключится к системе, здесь можно будет переписываться напрямую и получить предложение и договор в этом чате.', ornekMOrg: 'Когда организатор подключится к системе, здесь можно будет переписываться напрямую и получить предложение и договор в этом чате.',
+    yaz: 'Напишите сообщение…', gonder: 'Отправить', yanit: 'ответы появятся здесь', yuklenmedi: 'Не удалось загрузить чат. Обновите страницу или попробуйте чуть позже.',
+  },
+  ar: {
+    aylar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+    gunler: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    tl: (n) => `₺${sayi(n, 'en-GB')}`,
+    uzun: (d, A, G) => `${G[d.getDay()]}، ${d.getDate()} ${A[d.getMonth()]} ${d.getFullYear()}`,
+    kisa: (d, A) => `${d.getDate()} ${A[d.getMonth()]}`,
+    gece: (n) => ` · ${tum('ليلة واحدة', '{} ليالٍ')(n)}`, geceP: (n) => ` (${tum('ليلة واحدة', '{} ليالٍ')(n)})`,
+    binisIlk: 'اختر يوم الصعود.', binisSon: 'الآن اختر يوم النزول.',
+    binisInis: 'يوما الصعود والنزول', tarihSec: 'اختر تاريخًا', binisAd: 'الصعود – النزول', tarihAd: 'التاريخ',
+    saat: tum('ساعة واحدة', '{} ساعات'), kisi: (n) => `${n} أشخاص`,
+    geceB: '/ ليلة', saatB: '/ ساعة', saattenB: '/ ساعة', xGece: (n) => `× ${tum('ليلة واحدة', '{} ليالٍ')(n)}`,
+    toplam: 'الإجمالي التقديري', kaptan: 'القبطان والوقود', dahil: 'مشمولان', bos: 'اختر التاريخ والوقت وعدد الأشخاص في الأعلى.',
+    kalkis: 'انطلاق', onceTarih: 'اختر التاريخ أولًا.', inis: 'اختر يوم النزول.', saatSec: 'اختر وقت الانطلاق.',
+    paket: 'باقة الفعالية (تقريبًا)', yatKira: 'إيجار اليخت', haric: 'غير مشمول', oneri: 'مدة الإيجار المقترحة', kurulum: ' + ساعة للتجهيز', den: 'من ',
+    ornekB: 'هذا إعلان تجريبي', ornekM: 'عندما ينضم المالك إلى النظام ستتمكن من مراسلته هنا مباشرة واستلام العرض والعقد في هذه المحادثة.', ornekMOrg: 'عندما ينضم المنظّم إلى النظام ستتمكن من مراسلته هنا مباشرة واستلام العرض والعقد في هذه المحادثة.',
+    yaz: 'اكتب رسالتك…', gonder: 'إرسال', yanit: 'تظهر الردود هنا', yuklenmedi: 'تعذّر تحميل المحادثة. حدّث الصفحة أو حاول بعد قليل.',
+  },
+  fa: {
+    aylar: ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'],
+    gunler: ['یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'],
+    tl: (n) => `₺${sayi(n, 'en-GB')}`,
+    uzun: (d, A, G) => `${G[d.getDay()]}، ${d.getDate()} ${A[d.getMonth()]} ${d.getFullYear()}`,
+    kisa: (d, A) => `${d.getDate()} ${A[d.getMonth()]}`,
+    gece: (n) => ` · ${n} شب`, geceP: (n) => ` (${n} شب)`,
+    binisIlk: 'روز سوار شدن را انتخاب کنید.', binisSon: 'حالا روز پیاده شدن را انتخاب کنید.',
+    binisInis: 'روز سوار و پیاده شدن', tarihSec: 'تاریخ را انتخاب کنید', binisAd: 'سوار – پیاده', tarihAd: 'تاریخ',
+    saat: (n) => `${n} ساعت`, kisi: (n) => `${n} نفر`,
+    geceB: '/ شب', saatB: '/ ساعت', saattenB: '/ ساعت', xGece: (n) => `× ${n} شب`,
+    toplam: 'جمع تقریبی', kaptan: 'ناخدا و سوخت', dahil: 'در قیمت', bos: 'تاریخ، ساعت و تعداد نفرات را در بالا انتخاب کنید.',
+    kalkis: 'حرکت', onceTarih: 'اول تاریخ را انتخاب کنید.', inis: 'روز پیاده شدن را انتخاب کنید.', saatSec: 'ساعت حرکت را انتخاب کنید.',
+    paket: 'بستهٔ رویداد (تقریبی)', yatKira: 'اجارهٔ یات', haric: 'شامل نیست', oneri: 'مدت اجارهٔ پیشنهادی', kurulum: ' + 1 ساعت آماده‌سازی', den: 'از ',
+    ornekB: 'این آگهی نمونه است', ornekM: 'وقتی مالک به سامانه بپیوندد، می‌توانید همین‌جا مستقیم گفتگو کنید و پیشنهاد و قرارداد را در همین گفتگو بگیرید.', ornekMOrg: 'وقتی برگزارکننده به سامانه بپیوندد، می‌توانید همین‌جا مستقیم گفتگو کنید و پیشنهاد و قرارداد را در همین گفتگو بگیرید.',
+    yaz: 'پیام خود را بنویسید…', gonder: 'ارسال', yanit: 'پاسخ‌ها اینجا نمایش داده می‌شوند', yuklenmedi: 'گفتگو بارگیری نشد. صفحه را تازه کنید یا کمی بعد دوباره امتحان کنید.',
+  },
+  fr: {
+    aylar: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    gunler: ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'],
+    tl: (n) => `${sayi(n, 'fr-FR')}\u00a0₺`,
+    uzun: (d, A, G) => `${G[d.getDay()]} ${d.getDate()} ${A[d.getMonth()]} ${d.getFullYear()}`,
+    kisa: (d, A) => `${d.getDate()} ${A[d.getMonth()]}`,
+    gece: (n) => ` · ${tum('1 nuit', '{} nuits')(n)}`, geceP: (n) => ` (${tum('1 nuit', '{} nuits')(n)})`,
+    binisIlk: 'Choisissez le jour d’embarquement.', binisSon: 'Choisissez maintenant le jour de débarquement.',
+    binisInis: 'Embarquement et débarquement', tarihSec: 'Choisir une date', binisAd: 'Embarquement – débarquement', tarihAd: 'Date',
+    saat: tum('1 heure', '{} heures'), kisi: tum('1 personne', '{} personnes'),
+    geceB: '/ nuit', saatB: '/ heure', saattenB: '/ heure', xGece: (n) => `× ${tum('1 nuit', '{} nuits')(n)}`,
+    toplam: 'Total estimé', kaptan: 'Capitaine et carburant', dahil: 'inclus', bos: 'Choisissez ci-dessus la date, l’heure et le nombre de personnes.',
+    kalkis: 'départ', onceTarih: 'Choisissez d’abord une date.', inis: 'Choisissez le jour de débarquement.', saatSec: 'Choisissez une heure de départ.',
+    paket: 'Formule événement (env.)', yatKira: 'Location du yacht', haric: 'non incluse', oneri: 'Location conseillée', kurulum: ' + 1 heure d’installation', den: 'dès ',
+    ornekB: 'Ceci est une annonce exemple', ornekM: 'Dès que le propriétaire rejoindra le système, vous pourrez discuter ici directement et recevoir l’offre et le contrat dans cette discussion.', ornekMOrg: 'Dès que l’organisateur rejoindra le système, vous pourrez discuter ici directement et recevoir l’offre et le contrat dans cette discussion.',
+    yaz: 'Écrivez votre message…', gonder: 'Envoyer', yanit: 'les réponses s’affichent ici', yuklenmedi: 'La discussion n’a pas pu être chargée. Actualisez la page ou réessayez dans un instant.',
+  },
+  es: {
+    aylar: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    gunler: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+    tl: (n) => `${sayi(n, 'de-DE')}\u00a0₺`,
+    uzun: (d, A, G) => `${G[d.getDay()]}, ${d.getDate()} de ${A[d.getMonth()]} de ${d.getFullYear()}`,
+    kisa: (d, A) => `${d.getDate()} de ${A[d.getMonth()]}`,
+    gece: (n) => ` · ${tum('1 noche', '{} noches')(n)}`, geceP: (n) => ` (${tum('1 noche', '{} noches')(n)})`,
+    binisIlk: 'Elige el día de embarque.', binisSon: 'Ahora elige el día de desembarque.',
+    binisInis: 'Embarque y desembarque', tarihSec: 'Elige una fecha', binisAd: 'Embarque – desembarque', tarihAd: 'Fecha',
+    saat: tum('1 hora', '{} horas'), kisi: tum('1 persona', '{} personas'),
+    geceB: '/ noche', saatB: '/ hora', saattenB: '/ hora', xGece: (n) => `× ${tum('1 noche', '{} noches')(n)}`,
+    toplam: 'Total estimado', kaptan: 'Capitán y combustible', dahil: 'incluidos', bos: 'Elige arriba la fecha, la hora y el número de personas.',
+    kalkis: 'salida', onceTarih: 'Elige primero una fecha.', inis: 'Elige el día de desembarque.', saatSec: 'Elige una hora de salida.',
+    paket: 'Paquete del evento (aprox.)', yatKira: 'Alquiler del yate', haric: 'no incluido', oneri: 'Alquiler recomendado', kurulum: ' + 1 hora de montaje', den: 'desde ',
+    ornekB: 'Este es un anuncio de ejemplo', ornekM: 'Cuando el propietario se una al sistema, podrás escribirle aquí directamente y recibir la oferta y el contrato en este chat.', ornekMOrg: 'Cuando el organizador se una al sistema, podrás escribirle aquí directamente y recibir la oferta y el contrato en este chat.',
+    yaz: 'Escribe tu mensaje…', gonder: 'Enviar', yanit: 'las respuestas aparecen aquí', yuklenmedi: 'No se pudo cargar el chat. Recarga la página o inténtalo de nuevo en un momento.',
+  },
+};
+const M = EK_M[DIL] ?? (EN
   ? {
       aylar: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       gunler: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -43,7 +151,7 @@ const M = EN
       paket: 'Organizasyon (yaklaşık)', yatKira: 'Yat kirası', haric: 'dahil değil', oneri: 'Önerilen kiralama', kurulum: ' + 1 saat kurulum', den: '',
       ornekB: 'Bu ilan örnektir', ornekM: 'Yat sahibi sisteme eklendiğinde buradan doğrudan yazışabilecek, teklifi ve sözleşmeyi bu sohbette alabileceksiniz.', ornekMOrg: 'Organizatör sisteme eklendiğinde buradan doğrudan yazışabilecek, teklifi ve sözleşmeyi bu sohbette alabileceksiniz.',
       yaz: 'Mesajınızı yazın…', gonder: 'Gönder', yanit: 'yanıtlar burada görünür', yuklenmedi: 'Sohbet şu an yüklenemedi. Sayfayı yenileyin ya da biraz sonra yeniden deneyin.',
-    };
+    });
 const AYLAR = M.aylar;
 const GUNLER = M.gunler;
 const tl = M.tl;
@@ -52,7 +160,7 @@ const iso = (d) => `${d.getFullYear()}-${iki(d.getMonth() + 1)}-${iki(d.getDate(
 const tarihDen = (s) => { const [y, a, g] = s.split('-').map(Number); return new Date(y, a - 1, g); };
 const bugun = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
 const uzunTarih = (s) => M.uzun(tarihDen(s), AYLAR, GUNLER);
-const kisaTarih = (s) => { const d = tarihDen(s); return `${d.getDate()} ${AYLAR[d.getMonth()]}`; };
+const kisaTarih = (s) => { const d = tarihDen(s); return M.kisa ? M.kisa(d, AYLAR) : `${d.getDate()} ${AYLAR[d.getMonth()]}`; };
 const geceSay = (a, b) => Math.round((tarihDen(b) - tarihDen(a)) / 864e5);
 
 // ---------------------------------------------------------------- genel: menü, görünme, aracı kodu
@@ -375,7 +483,7 @@ function onizleme(el) {
       talep,
       talepDegisti,
       ref: araciKodu(),
-      dil: EN ? 'en' : 'tr',
+      dil: DIL,
       karsi: ORG ? 'organizator' : 'yat',
     });
   } catch (e) {

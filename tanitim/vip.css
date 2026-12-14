@@ -816,3 +816,4 @@ html.cercevede .dil-sec{display:none}
 html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu a{letter-spacing:.1em; white-space:nowrap}
 @media (max-width:1480px){ html:is([lang="ru"],[lang="fr"],[lang="es"]) .ust .dug{display:none} }
 @media (max-width:1240px){ html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu{gap:16px; padding-left:16px} html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu a{letter-spacing:.06em} }
+.dil-panel .dil-not{display:block; padding:8px 12px 6px; margin-top:4px; border-top:1px solid var(--cizgi); font:400 .76rem/1.4 var(--sans); letter-spacing:0; text-transform:none; color:var(--soluk); max-width:220px}

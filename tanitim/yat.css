@@ -365,3 +365,6 @@ html:not([data-tema="koyu"]) .sayfa-yat .ust:not(.kayik) .mmenu summary{border-c
   .yd-baslik-sag{flex:none}
   .yd-baslik h1{font-size:clamp(3rem, 5.4vw, 5.6rem)}
 }
+
+/* Sağdan sola sayfalar (ar, fa): ilan içeriği İngilizce; her paragraf kendi yazı yönünü içeriğinden alır (nokta doğru uçta). */
+[dir="rtl"] .sayfa-yat main :is(p, li, h1, h2, h3, td, th, small, figcaption){unicode-bidi:plaintext}

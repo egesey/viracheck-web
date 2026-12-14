@@ -1,15 +1,16 @@
 // Yat sayfasındaki sohbet kutusu (ana sitede, viracheck.com.tr/tanitim/yat-*.html).
 // Kutu kendi gölge DOM'unda çizilir: ana sitenin stilleri buraya, buradakiler ana siteye karışmaz.
 //
-//   kur(el, { ortakId, hizmetId, yatAd, sahip:{ad,bas}, talep(): talep|null, talepDegisti(f), ref, dil:'tr'|'en' })
+//   kur(el, { ortakId, hizmetId, yatAd, sahip:{ad,bas}, talep(): talep|null, talepDegisti(f), ref, dil:'tr'|'en'|'de'|… })
 //
-// dil:'en' (yacht-*.html) kutunun bütün yazılarını İngilizce yapar. Sözleşmenin kendisi (teklif-gorunum.js)
+// dil:'en' (yacht-*.html) kutunun bütün yazılarını İngilizce yapar; de/ru/ar/fa/fr/es için sohbet-dil.js. Sözleşmenin kendisi (teklif-gorunum.js)
 // hukuki metin olduğu için Türkçe kalır; bunu İngilizce kutu açıkça söyler.
 //
 // Hâller: giriş/ilk mesaj (talep + mesaj → s.baslat) · sohbet (mesajlar, teklif kartları, ödeme adımları)
 // · sözleşme (teklifin tamamı ve onay; kutunun içinde tam görünüm, açılır pencere yok) · kendi ilanı.
 import { adres, auth, bosalt, cagir, durumRozeti, googleGiris, h, hizmetZamani, kullanici, hesapIleGiris, onayIste, sessizOturum, telefonKarti, tl } from '../uyg.js';
 import { onayKarti, teklifKartlari } from '../teklif-gorunum.js';
+import { EK_ORG_YAZI, EK_YAZI } from './sohbet-dil.js';
 
 const ARALIK = 4000;
 const YAZI = {
@@ -120,16 +121,20 @@ const ORG_YAZI = {
     buSizinM: 'You will find your guests’ messages and your offers for this event on the Messages page.',
   },
 };
+// Ek diller: İngilizcenin üstüne (eksik anahtar İngilizce görünür).
+for (const [d, y] of Object.entries(EK_YAZI)) YAZI[d] = { ...YAZI.en, ...y, odediniz: { ...YAZI.en.odediniz, ...y.odediniz } };
+for (const [d, y] of Object.entries(EK_ORG_YAZI)) ORG_YAZI[d] = y;
 let L = YAZI.tr;
+let DIL = 'tr';
 /** Rezervasyon sitesine bağlantı: kutunun diliyle açılır (?dil=). */
-const git = (yol) => { const u = new URL(adres(yol)); u.searchParams.set('dil', L.yerel === 'en-GB' ? 'en' : 'tr'); return u.href; };
+const git = (yol) => { const u = new URL(adres(yol)); u.searchParams.set('dil', DIL); return u.href; };
 const hataYazi = (e) => {
   const m = String(e?.message ?? e ?? '');
   if (L.yerel === 'tr-TR') return m;
   if (m.startsWith('Güvenliğiniz için mesajlarda')) return L.engel;
   return L.hata[m] ?? m;
 };
-const tutar = (kurus) => (L.yerel === 'tr-TR' ? tl(kurus) : `₺${((kurus ?? 0) / 100).toLocaleString('en-GB', { maximumFractionDigits: 2 })}`);
+const tutar = (kurus) => (L.yerel === 'tr-TR' ? tl(kurus) : `₺${((kurus ?? 0) / 100).toLocaleString(L.yerel, { maximumFractionDigits: 2, numberingSystem: 'latn' })}`);
 const saat = (ms) => new Date(ms).toLocaleTimeString(L.yerel, { timeZone: 'Europe/Istanbul', hour: '2-digit', minute: '2-digit' });
 const gunAdi = (ms) => {
   const d = new Date(ms), b = new Date();
@@ -172,7 +177,8 @@ function talepCipleri(t) {
 }
 
 export async function kur(el, s) {
-  const dil = s.dil === 'en' ? 'en' : 'tr';
+  const dil = YAZI[s.dil] ? s.dil : 'tr';
+  DIL = dil;
   L = s.karsi === 'organizator' ? { ...YAZI[dil], ...ORG_YAZI[dil] } : YAZI[dil];
   const kok = el.shadowRoot ?? el.attachShadow({ mode: 'open' });
   bosalt(kok);

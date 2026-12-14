@@ -2,7 +2,7 @@
 // Giriş: Google ya da Apple (Firebase Authentication). Şifre yok, kullanıcıdan başka bilgi istenmez.
 // Sunucu: tek callable fonksiyon `rezervasyon` (europe-west1). Veritabanına tarayıcıdan erişim yok.
 // Güvenlik: sayfaya hiçbir zaman innerHTML ile kullanıcı ya da sunucu metni basılmaz; her şey `h()` ile.
-import { EN, dilDegistir } from './ceviri.js'; // önce: sayfa metinleri seçili dile çevrilir
+import { DIL, DILLER, DIL_ADI, EN, dilDegistir } from './ceviri.js'; // önce: sayfa metinleri seçili dile çevrilir
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {
   GoogleAuthProvider,
@@ -40,14 +40,29 @@ export const adres = (yol) => new URL(String(yol).replace(/^\/+/, '') || './', i
 export const KOK_YOL = new URL('./', import.meta.url).pathname;
 /** Tanıtım sitesi: viracheck.com.tr/tanitim (yerelde de aynı yapı: önizleme sunucusu 8765). */
 export const SITE = '/tanitim'; // hesap sitesi ana siteyle aynı alan adında (viracheck.com.tr/hesap/)
-// Ana sitedeki sayfanın seçili dildeki karşılığı (İngilizcede EN sayfalar).
+// Ana sitedeki sayfanın seçili dildeki karşılığı: İngilizcede EN sayfalar, ek dillerde onların karşılığı
+// (index-en → index-de; diğerleri X.html → X-de.html; bkz. scripts/site-dil/diller.py).
 const EN_SAYFA = { '': 'index-en.html', 'tekne-kirala.html': 'yacht-charter.html', 'istanbul-organizasyon.html': 'boat-events-istanbul.html', 'sahibinden-yat.html': 'private-yachts-istanbul.html', 'hava.html': 'weather.html', 'koylar.html': 'coves.html', 'kvkk-tr.html': 'privacy-en.html' };
+const ekDilSayfa = (en) => (en.endsWith('-en.html') ? en.slice(0, -8) : en.slice(0, -5)) + `-${DIL}.html`;
 export const siteSayfa = (dosya = '') => {
   const [ad, isaret] = dosya.split('#');
-  const hedef = EN ? EN_SAYFA[ad] ?? ad : ad;
+  const en = EN_SAYFA[ad];
+  const hedef = !EN || !en ? ad : DIL === 'en' ? en : ekDilSayfa(en);
   // ?dil= ana sitenin dil seçimini de bu dile çeker (yoksa daha önce seçilen dile yönlenebilir).
-  return `${SITE}/${hedef}?dil=${EN ? 'en' : 'tr'}${isaret ? `#${isaret}` : ''}`;
+  return `${SITE}/${hedef}?dil=${DIL}${isaret ? `#${isaret}` : ''}`;
 };
+/** Üst şeritteki dil seçici (ana sitedeki gibi açılır liste; dil adları çevrilmez). */
+function dilSecici() {
+  const sec = h('details', { sinif: 'ust-dil-sec', 'data-ceviri': 'yok' },
+    h('summary', { 'aria-label': 'Dil / Language' }, DIL.toUpperCase()),
+    h('div', { sinif: 'ust-dil-panel' }, ...DILLER.map((d) => h('a', {
+      href: '#', hreflang: d, lang: d, ...(d === DIL ? { 'aria-current': 'true' } : {}),
+      onclick: (e) => { e.preventDefault(); if (d !== DIL) dilDegistir(d); },
+    }, DIL_ADI[d]))));
+  // Dışarı tıklayınca kapanır.
+  document.addEventListener('click', (e) => { if (sec.open && !sec.contains(e.target)) sec.open = false; });
+  return sec;
+}
 export const auth = getAuth(app);
 const fonksiyonlar = getFunctions(app, 'europe-west1');
 if (YEREL) {
@@ -276,7 +291,7 @@ export function ustSerit(k, okunmamis) {
     sag.append(
       h('a', { sinif: 'ust-hesap-link', href: adres('/mesajlar'), ...simdi('/mesajlar') }, 'Mesajlar', rozet()),
       h('a', { sinif: 'ust-hesap-link rez', href: adres('/'), title: k.email || '', ...simdi('/') }, 'Hesabım'),
-      h('a', { sinif: 'ust-dil', href: '#', 'data-ceviri': 'yok', hreflang: EN ? 'tr' : 'en', onclick: (e) => { e.preventDefault(); dilDegistir(EN ? 'tr' : 'en'); } }, EN ? 'TR' : 'EN'),
+      dilSecici(),
       h('button', { type: 'button', metin: 'Çıkış', onclick: async (e) => {
         const d = e.currentTarget;
         if (await onayIste(d, { soru: 'Hesabınızdan çıkış yapılsın mı?', aciklama: 'Hesabım ve yat sayfalarındaki sohbetler bu cihazda kapanır. Mesajlarınız ve sözleşmeleriniz silinmez; yeniden giriş yapınca hepsi yerinde olur.', evet: 'Evet, çıkış yap' })) {
@@ -286,7 +301,7 @@ export function ustSerit(k, okunmamis) {
       } }),
     );
   } else {
-    sag.append(h('a', { sinif: 'ust-hesap-link', href: adres('/'), ...simdi('/') }, 'Giriş yap'), h('a', { sinif: 'ust-dil', href: '#', 'data-ceviri': 'yok', hreflang: EN ? 'tr' : 'en', onclick: (e) => { e.preventDefault(); dilDegistir(EN ? 'tr' : 'en'); } }, EN ? 'TR' : 'EN'));
+    sag.append(h('a', { sinif: 'ust-hesap-link', href: adres('/'), ...simdi('/') }, 'Giriş yap'), dilSecici());
   }
   const menu = h('nav', { sinif: 'ust-menu', 'aria-label': 'Site' }, ...SITE_MENU.map(([href, yazi]) => h('a', { href: siteSayfa(href), metin: yazi })));
   // Telefonda: ana sitedeki gibi açılır menü.
@@ -300,7 +315,10 @@ export function ustSerit(k, okunmamis) {
       ...SITE_MENU.map(([href, yazi]) => h('a', { href: siteSayfa(href), metin: yazi })),
       k ? h('a', { sinif: 'hesap', href: adres('/mesajlar') }, 'Mesajlar', rozet()) : null,
       h('a', { sinif: 'hesap', href: adres('/'), metin: k ? 'Hesabım' : 'Giriş yap' }),
-      h('a', { sinif: 'hesap', href: '#', onclick: (e) => { e.preventDefault(); dilDegistir(EN ? 'tr' : 'en'); }, metin: EN ? 'Türkçe' : 'English' }),
+      h('div', { sinif: 'ust-mmenu-dil', 'data-ceviri': 'yok' }, ...DILLER.map((d) => h('a', {
+        href: '#', hreflang: d, lang: d, ...(d === DIL ? { 'aria-current': 'true' } : {}),
+        onclick: (e) => { e.preventDefault(); if (d !== DIL) dilDegistir(d); },
+      }, d.toUpperCase()))),
       h('a', { sinif: 'site', href: siteSayfa(), metin: '← ViraCheck ana sayfa' }),
     ),
   );

@@ -1,4 +1,4 @@
-// Rezervasyon sitesinin dili (Türkçe / İngilizce).
+// Rezervasyon sitesinin dili (Türkçe, İngilizce ve ek diller: de, ru, ar, fa, fr, es).
 //
 // Dil: adresteki ?dil=tr|en (ana sitedeki Hesabım bağlantısı sayfanın diliyle gelir) → kayıtlı seçim →
 // tarayıcı dili. Yönetim ve iş ortağı panelleri her zaman Türkçedir.
@@ -8,6 +8,8 @@
 // (.gk-balon), sözleşme maddeleri (.belge .madde: hukuki metin Türkçe kalır), giriş alanları ve
 // [data-ceviri="yok"] işaretli yerler çevrilmez. Sunucudan gelen durum adları, sohbetteki sistem notları ve
 // bilinen hata mesajları da aynı sözlükle çevrilir.
+// Ek diller İngilizce üzerinden gider: Türkçe → İngilizce (bu dosya) → o dil (dil/<kod>.js: İngilizce metin → çeviri,
+// cümle kuralları için şablonlar, tarih/tutar/sayı yazımı). Ek dilde karşılığı olmayan metin İngilizce görünür.
 
 const ANAHTAR = 'vc.dil';
 // Hesap sitesinin kökü (yayında /hesap/). Ana siteyle aynı alan adında olduğu için köken değil, yol karşılaştırılır.
@@ -16,20 +18,27 @@ const TR_SAYFA = /^(yonetim|ortak|davet)/.test(location.pathname.slice(KOK_YOL.l
 // Modül ana sitedeki sohbet kutusuna da yüklenir; orada sayfaya dokunulmaz (kutunun kendi dili var).
 const KENDI_SITEMIZ = new URL(import.meta.url).origin === location.origin && location.pathname.startsWith(KOK_YOL);
 
+export const DILLER = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
+export const DIL_ADI = { tr: 'Türkçe', en: 'English', de: 'Deutsch', ru: 'Русский', ar: 'العربية', fa: 'فارسی', fr: 'Français', es: 'Español' };
+const EK_DILLER = DILLER.slice(2);
 function dilBul() {
   const p = new URLSearchParams(location.search).get('dil');
-  if (p === 'tr' || p === 'en') {
+  if (DILLER.includes(p)) {
     try { localStorage.setItem(ANAHTAR, p); } catch { /* özel pencere */ }
     return p;
   }
   try {
     const k = localStorage.getItem(ANAHTAR);
-    if (k === 'tr' || k === 'en') return k;
+    if (DILLER.includes(k)) return k;
   } catch { /* özel pencere */ }
-  return /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
+  const t = (navigator.language || '').slice(0, 2).toLowerCase();
+  return DILLER.includes(t) ? t : 'en';
 }
 export const DIL = TR_SAYFA || !KENDI_SITEMIZ ? 'tr' : dilBul();
-export const EN = DIL === 'en';
+/** Sayfa Türkçe değil (çeviri açık). Ek dillerde de doğru: "sözleşme Türkçe" notları vb. */
+export const EN = DIL !== 'tr';
+/** Ek dilin paketi (yoksa null): { S: İngilizce→çeviri, K: cümle şablonları, SAYI: tarih/tutar/sayı, BASLIK }. */
+const X = EK_DILLER.includes(DIL) ? await import(`./dil/${DIL}.js`) : null;
 
 /** Dili değiştirir ve sayfayı yeniden yükler (adresteki ?dil= de güncellenir). */
 export function dilDegistir(d) {
@@ -443,64 +452,87 @@ const TL = String.raw`(\d{1,3}(?:\.\d{3})*)(?:,(\d{1,2}))?\s?₺`;
 // Sıra önemlidir: önce bütün cümleler, sonra tarih/tutar/sayı parçaları.
 const K = [
   // cümleler
-  [/^(\d+) teklifiniz müşterinin onayını bekliyor\. Onaylanınca burada ve sözleşmelerde görünür\.$/, (m, n) => `${cogul(n, 'offer is', 'offers are')} awaiting the guest’s confirmation. Once confirmed, they appear here and under contracts.`],
-  [/^Ödeme alındı, rezervasyon kesin\. Hizmet (.+) tarihinde gerçekleştikten sonra buradan “Hizmet tamamlandı” olarak işaretleyebilirsiniz\.$/, (m, t) => `Payment received; the booking is final. After the service on ${t}, you can mark it here as “Service completed”.`],
-  [/^Bu belgenin değiştirilmediği, belge numarası ve doğrulama koduyla (\S+) adresinden kontrol edilebilir\.$/, (m, u) => `That this document has not been changed can be checked at ${u} with the document number and verification code.`],
-  [/^Parmak izi \(SHA-256\): /, 'Fingerprint (SHA-256): '],
-  [/^Müşteri rezervasyonu iptal etmek ve (.+) iade almak istiyor\. Hizmet veren (\d+) gün içinde talebi onaylamalı ya da sebebini yazarak reddetmeli\.$/, (m, t, g) => `The guest wants to cancel and receive a refund of ${t}. The provider should approve the request or decline it with a reason within ${g} days.`],
-  [/^Hizmet veren iade talebini onayladı; (.+) iade belgesi oluştu\. İade (\d+) gün içinde müşterinin bildirdiği hesaba yapılacak\.$/, (m, t, g) => `The provider approved the refund request; a refund document for ${t} was created. The refund will be sent to the guest’s account within ${g} days.`],
-  [/^Hizmet veren iade talebini (\d+) gün içinde yanıtlamadı\. Talep ViraCheck tarafından incelenecek\.$/, (m, g) => `The provider did not answer the refund request within ${g} days. ViraCheck will review it.`],
-  [/^İade (\d+) günlük süre içinde bildirilmedi\. Konu ViraCheck tarafından incelenecek\.$/, (m, g) => `The refund was not reported within ${g} days. ViraCheck will review it.`],
-  [/^ViraCheck hizmet verene iade için (\d+) gün ek süre verdi\./, (m, g) => `ViraCheck gave the provider ${g} more days for the refund.`],
-  [/ Sebep: /, ' Reason: '],
-  [/ Not: /, ' Note: '],
-  [/^Müşterinin notu: /, 'Guest’s note: '],
-  [/^Hizmet veren reddetti: /, 'Provider declined: '],
-  [/^Müşteri: (.+)$/, (m, a) => `Guest: ${a}`],
-  [/^(.+) iade talebi gönderilsin mi\?$/, (m, t) => `Send a refund request for ${t}?`],
-  [/^(.+) iade edilsin mi\?$/, (m, t) => `Refund ${t}?`],
-  [/^Bu tutar iade edilsin mi\?$/, 'Refund this amount?'],
-  [/^(.+) tutarı iade belgesinde yazan hesaba gönderdiyseniz onaylayın\. Müşteri parayı alınca kapanır\.$/, (m, t) => `Confirm if you sent ${t} to the account in the refund document. It closes when the guest receives it.`],
-  [/^(.+) hesabınıza geldiyse onaylayın; iptal tamamlanır\.$/, (m, t) => `Confirm if ${t} reached your account; the cancellation will be completed.`],
-  [/^Hizmet veren (\d+) gün içinde yanıtlar\. Onaylarsa rezervasyon iptal olur ve iade belgesi oluşur\.$/, (m, g) => `The provider replies within ${g} days. If approved, the booking is cancelled and a refund document is created.`],
-  [/^Hizmet veren (\d+) gün içinde yanıtlar\.$/, (m, g) => `The provider replies within ${g} days.`],
-  [/^Hizmet veren (\d+) gün içinde hesabınıza gönderir\.$/, (m, g) => `The provider sends it to your account within ${g} days.`],
-  [/^Sözleşmedeki iptal kuralı · (\S+)$/, (m, k) => `Cancellation policy in the contract · ${S[k] ?? k}`],
-  [/^(Standart|Esnek|Katı) kural: hizmetten en az (.+?) önce iptal edilirse kaporanın (tamamı|yarısı) iade edilir\.(.*)$/, (m, k, sure, oran, ek) => `${S[k]} policy: if cancelled at least ${sure.replace(/(\d+) gün/, '$1 days').replace(/(\d+) saat/, '$1 hours')} before the service, ${oran === 'tamamı' ? 'the full deposit' : 'half of the deposit'} is refunded.${ek ? ' ' + ek.trim().replace(/^Hizmete (.+) kaldığı için iade hakkı doğmuyor\.$/, (x, k2) => `With ${k2.replace(/(\d+) gün/, '$1 days').replace(/(\d+) saat/, '$1 hours').replace('çok az süre', 'very little time')} left, no refund is due.`) : ''}`],
-  [/^Ödeme bildirilmediği için iade edilecek bir tutar yok\.$/, 'No payment has been reported, so there is nothing to refund.'],
-  [/^Bu rezervasyonda kapora alınmadı; iade edilecek bir tutar yok\.$/, 'No deposit was taken for this booking, so there is nothing to refund.'],
-  [/^İade tutarı (.+) · son tarih (.+)$/, (m, t, s) => `Refund ${t} · deadline ${s}`],
-  [/^en geç /, 'by '],
-  [/^Yat sahibi olarak · /, 'As yacht owner · '],
-  [/^(.+) ile yazışın$/, (m, a) => `Chat with ${a}`],
-  [/^(.+) için$/, (m, a) => `For ${a}`],
-  [/ · ViraCheck iş ortağı$/, ' · ViraCheck partner'],
-  [/ · müşteri$/, ' · guest'],
-  [/Belgeleri ViraCheck tarafından görüldü \((.+)\)/, (m, t) => `Documents seen by ViraCheck (${t})`],
-  [/^Ruhsatlı kapasite:? (\d+) kişi$/, (m, n) => `Licensed capacity: ${n} guests`],
-  [/^En fazla (\d+) kişi \(ruhsat\)\. Teknede kalacak organizasyon ekibi de sayılır\.$/, (m, n) => `Up to ${n} guests (licensed). Event team members staying on board also count.`],
-  [/^Doğrulanmış hesap /, 'Verified account '],
-  [/^Teklif (.+) tarihine kadar geçerli\. Hizmet tarihi: (.+)\.$/, (m, a, b) => `Offer valid until ${a}. Service date: ${b}.`],
-  [/’den beri üye$/, ' member since'],
-  [/^ · (\S+ \d{4}) member since$/, (m, t) => ` · member since ${t}`],
-  [/^Bu teknenin ruhsatlı kapasitesi (\d+) kişi\.$/, (m, n) => `This yacht’s licensed capacity is ${n} guests.`],
-  [/ \(konaklamalı\)/, ' (overnight)'],
-  [/\bonay (\d)/, 'confirmed $1'],
+  [/^(\d+) teklifiniz müşterinin onayını bekliyor\. Onaylanınca burada ve sözleşmelerde görünür\.$/, (m, n) => `${cogul(n, 'offer is', 'offers are')} awaiting the guest’s confirmation. Once confirmed, they appear here and under contracts.`, 'teklifBekliyor'],
+  [/^Ödeme alındı, rezervasyon kesin\. Hizmet (.+) tarihinde gerçekleştikten sonra buradan “Hizmet tamamlandı” olarak işaretleyebilirsiniz\.$/, (m, t) => `Payment received; the booking is final. After the service on ${t}, you can mark it here as “Service completed”.`, 'odemeAlindi'],
+  [/^Bu belgenin değiştirilmediği, belge numarası ve doğrulama koduyla (\S+) adresinden kontrol edilebilir\.$/, (m, u) => `That this document has not been changed can be checked at ${u} with the document number and verification code.`, 'belgeDogrula'],
+  [/^Parmak izi \(SHA-256\): /, 'Fingerprint (SHA-256): ', 'parmakIzi'],
+  [/^Müşteri rezervasyonu iptal etmek ve (.+) iade almak istiyor\. Hizmet veren (\d+) gün içinde talebi onaylamalı ya da sebebini yazarak reddetmeli\.$/, (m, t, g) => `The guest wants to cancel and receive a refund of ${t}. The provider should approve the request or decline it with a reason within ${g} days.`, 'iadeIstiyor'],
+  [/^Hizmet veren iade talebini onayladı; (.+) iade belgesi oluştu\. İade (\d+) gün içinde müşterinin bildirdiği hesaba yapılacak\.$/, (m, t, g) => `The provider approved the refund request; a refund document for ${t} was created. The refund will be sent to the guest’s account within ${g} days.`, 'iadeOnayladi'],
+  [/^Hizmet veren iade talebini (\d+) gün içinde yanıtlamadı\. Talep ViraCheck tarafından incelenecek\.$/, (m, g) => `The provider did not answer the refund request within ${g} days. ViraCheck will review it.`, 'iadeYanitsiz'],
+  [/^İade (\d+) günlük süre içinde bildirilmedi\. Konu ViraCheck tarafından incelenecek\.$/, (m, g) => `The refund was not reported within ${g} days. ViraCheck will review it.`, 'iadeBildirilmedi'],
+  [/^ViraCheck hizmet verene iade için (\d+) gün ek süre verdi\./, (m, g) => `ViraCheck gave the provider ${g} more days for the refund.`, 'ekSure'],
+  [/ Sebep: /, ' Reason: ', 'sebep'],
+  [/ Not: /, ' Note: ', 'not'],
+  [/^Müşterinin notu: /, 'Guest’s note: ', 'musteriNotu'],
+  [/^Hizmet veren reddetti: /, 'Provider declined: ', 'reddetti'],
+  [/^Müşteri: (.+)$/, (m, a) => `Guest: ${a}`, 'musteri'],
+  [/^(.+) iade talebi gönderilsin mi\?$/, (m, t) => `Send a refund request for ${t}?`, 'iadeTalepSoru'],
+  [/^(.+) iade edilsin mi\?$/, (m, t) => `Refund ${t}?`, 'iadeSoru'],
+  [/^Bu tutar iade edilsin mi\?$/, 'Refund this amount?', 'buTutarSoru'],
+  [/^(.+) tutarı iade belgesinde yazan hesaba gönderdiyseniz onaylayın\. Müşteri parayı alınca kapanır\.$/, (m, t) => `Confirm if you sent ${t} to the account in the refund document. It closes when the guest receives it.`, 'iadeGonderdiysen'],
+  [/^(.+) hesabınıza geldiyse onaylayın; iptal tamamlanır\.$/, (m, t) => `Confirm if ${t} reached your account; the cancellation will be completed.`, 'iadeGeldiyse'],
+  [/^Hizmet veren (\d+) gün içinde yanıtlar\. Onaylarsa rezervasyon iptal olur ve iade belgesi oluşur\.$/, (m, g) => `The provider replies within ${g} days. If approved, the booking is cancelled and a refund document is created.`, 'yanitIptal'],
+  [/^Hizmet veren (\d+) gün içinde yanıtlar\.$/, (m, g) => `The provider replies within ${g} days.`, 'yanitGun'],
+  [/^Hizmet veren (\d+) gün içinde hesabınıza gönderir\.$/, (m, g) => `The provider sends it to your account within ${g} days.`, 'gonderirGun'],
+  [/^Sözleşmedeki iptal kuralı · (\S+)$/, (m, k) => `Cancellation policy in the contract · ${S[k] ?? k}`, 'iptalKurali'],
+  [/^(Standart|Esnek|Katı) kural: hizmetten en az (.+?) önce iptal edilirse kaporanın (tamamı|yarısı) iade edilir\.(.*)$/, (m, k, sure, oran, ek) => `${S[k]} policy: if cancelled at least ${sure.replace(/(\d+) gün/, '$1 days').replace(/(\d+) saat/, '$1 hours')} before the service, ${oran === 'tamamı' ? 'the full deposit' : 'half of the deposit'} is refunded.${ek ? ' ' + ek.trim().replace(/^Hizmete (.+) kaldığı için iade hakkı doğmuyor\.$/, (x, k2) => `With ${k2.replace(/(\d+) gün/, '$1 days').replace(/(\d+) saat/, '$1 hours').replace('çok az süre', 'very little time')} left, no refund is due.`) : ''}`, 'kuralCumle'],
+  [/^Ödeme bildirilmediği için iade edilecek bir tutar yok\.$/, 'No payment has been reported, so there is nothing to refund.', 'odemeYok'],
+  [/^Bu rezervasyonda kapora alınmadı; iade edilecek bir tutar yok\.$/, 'No deposit was taken for this booking, so there is nothing to refund.', 'kaporaYok'],
+  [/^İade tutarı (.+) · son tarih (.+)$/, (m, t, s) => `Refund ${t} · deadline ${s}`, 'iadeTutari'],
+  [/^en geç /, 'by ', 'enGec'],
+  [/^Yat sahibi olarak · /, 'As yacht owner · ', 'yatSahibiOlarak'],
+  [/^(.+) ile yazışın$/, (m, a) => `Chat with ${a}`, 'yazisin'],
+  [/^(.+) için$/, (m, a) => `For ${a}`, 'icin'],
+  [/ · ViraCheck iş ortağı$/, ' · ViraCheck partner', 'isOrtagi'],
+  [/ · müşteri$/, ' · guest', 'musteriEk'],
+  [/Belgeleri ViraCheck tarafından görüldü \((.+)\)/, (m, t) => `Documents seen by ViraCheck (${t})`, 'belgeGoruldu'],
+  [/^Ruhsatlı kapasite:? (\d+) kişi$/, (m, n) => `Licensed capacity: ${n} guests`, 'ruhsatli'],
+  [/^En fazla (\d+) kişi \(ruhsat\)\. Teknede kalacak organizasyon ekibi de sayılır\.$/, (m, n) => `Up to ${n} guests (licensed). Event team members staying on board also count.`, 'enFazla'],
+  [/^Doğrulanmış hesap /, 'Verified account ', 'dogrulanmis'],
+  [/^Teklif (.+) tarihine kadar geçerli\. Hizmet tarihi: (.+)\.$/, (m, a, b) => `Offer valid until ${a}. Service date: ${b}.`, 'teklifGecerli'],
+  [/’den beri üye$/, ' member since', 'uyeBeri'],
+  [/^(· )?(\S+ \d{4}) member since$/, (m, o, t) => `${o ?? ''}member since ${t}`, 'uyeBeri2'],
+  [/^Bu teknenin ruhsatlı kapasitesi (\d+) kişi\.$/, (m, n) => `This yacht’s licensed capacity is ${n} guests.`, 'kapasite'],
+  [/ \(konaklamalı\)/, ' (overnight)', 'konakli'],
+  [/\bonay (\d)/, 'confirmed $1', 'onay'],
   // tutarlar
-  [new RegExp(TL + '’den', 'g'), (m, a, b) => `from ${para(a, b)}`],
-  [new RegExp(TL, 'g'), (m, a, b) => para(a, b)],
+  [new RegExp(TL + '’den', 'g'), (m, a, b) => `from ${para(a, b)}`, 'paraDen'],
+  [new RegExp(TL, 'g'), (m, a, b) => para(a, b), 'para'],
   // tarih ve gün adları
-  [new RegExp(`(\\d{1,2}) (${Object.keys(AY).join('|')})`, 'g'), (m, g, a) => `${g} ${AY[a]}`],
-  [new RegExp(`(^|[\\s·(])(${Object.keys(AY).join('|')}) (\\d{4})`, 'g'), (m, o, a, y) => `${o}${AY[a]} ${y}`],
-  [new RegExp(`(\\d{1,2}) (${Object.keys(AY_KISA).join('|')})\\b`, 'g'), (m, g, a) => `${g} ${AY_KISA[a]}`],
-  [new RegExp(`\\b(${Object.keys(GUN).join('|')})\\b`, 'g'), (m, g) => GUN[g]],
+  [new RegExp(`(\\d{1,2}) (${Object.keys(AY).join('|')})`, 'g'), (m, g, a) => `${g} ${AY[a]}`, 'ay'],
+  [new RegExp(`(^|[\\s·(])(${Object.keys(AY).join('|')}) (\\d{4})`, 'g'), (m, o, a, y) => `${o}${AY[a]} ${y}`, 'ayYil'],
+  [new RegExp(`(\\d{1,2}) (${Object.keys(AY_KISA).join('|')})\\b`, 'g'), (m, g, a) => `${g} ${AY_KISA[a]}`, 'ayKisa'],
+  [new RegExp(`\\b(${Object.keys(GUN).join('|')})\\b`, 'g'), (m, g) => GUN[g], 'gunAdi'],
   // sayılar
-  [/(\d+) kişiye kadar/g, (m, n) => `up to ${n} guests`],
-  [/(\d+) kişi\b/g, (m, n) => cogul(n, 'guest', 'guests')],
-  [/(\d+) saat\b/g, (m, n) => cogul(n, 'hour', 'hours')],
-  [/(\d+) gün\b/g, (m, n) => cogul(n, 'day', 'days')],
-  [/(\d+) gece\b/g, (m, n) => cogul(n, 'night', 'nights')],
+  [/(\d+) kişiye kadar/g, (m, n) => `up to ${n} guests`, 'kadar'],
+  [/(\d+) kişi\b/g, (m, n) => cogul(n, 'guest', 'guests'), 'kisi'],
+  [/(\d+) saat\b/g, (m, n) => cogul(n, 'hour', 'hours'), 'saat'],
+  [/(\d+) gün\b/g, (m, n) => cogul(n, 'day', 'days'), 'gun'],
+  [/(\d+) gece\b/g, (m, n) => cogul(n, 'night', 'nights'), 'gece'],
 ];
+
+// Ek dilde kurallar: aynı Türkçe kalıp, o dilin şablonu (yoksa İngilizcesi). Tarih/tutar/sayı kuralları SAYI'dan.
+// Şablonlar fabrikayla kurulur (dil dosyası bu modülü içe aktarmaz: döngü olur); sözlük yardımcısı verilir.
+const XK = X ? X.K(sozluk) : null;
+const KX = !X ? K : K.map(([re, f, id]) => {
+  const N = X.SAYI;
+  const ozel = {
+    paraDen: (m, a, b) => N.den(N.para(a, b)),
+    para: (m, a, b) => N.para(a, b),
+    ay: (m, g, a) => N.gunAy(g, a),
+    ayYil: (m, o, a, y) => `${o}${(N.AY_YALIN ?? N.AY)[a]} ${y}`,
+    ayKisa: (m, g, a) => `${g} ${N.AY_KISA[a]}`,
+    gunAdi: (m, g) => N.GUN[g],
+    kadar: (m, n) => N.kadar(n),
+    kisi: (m, n) => N.kisi(n),
+    saat: (m, n) => N.saat(n),
+    gun: (m, n) => N.gun(n),
+    gece: (m, n) => N.gece(n),
+  }[id];
+  return [re, ozel ?? XK[id] ?? f, id];
+});
+/** İngilizce sözlük karşılığı → ek dilde o dilin karşılığı (yoksa İngilizce). */
+function sx(en) { return X ? X.S[en] ?? en : en; }
 
 /** Tek bir metni çevirir (tam eşleşme, " · " ile ayrılmış parçalar, sonra kurallar). */
 export function cevir(metin) {
@@ -509,12 +541,14 @@ export function cevir(metin) {
   const son = metin.match(/\s*$/)[0];
   const t = metin.trim();
   if (!t) return metin;
-  if (Object.hasOwn(S, t)) return bas + S[t] + son;
+  if (Object.hasOwn(S, t)) return bas + sx(S[t]) + son;
   let y = t;
-  if (t.includes(' · ')) y = t.split(' · ').map((p) => (Object.hasOwn(S, p) ? S[p] : p)).join(' · ');
-  for (const [re, f] of K) y = y.replace(re, f);
+  if (t.includes(' · ')) y = t.split(' · ').map((p) => (Object.hasOwn(S, p) ? sx(S[p]) : p)).join(' · ');
+  for (const [re, f] of KX) y = y.replace(re, f);
   return y === t ? metin : bas + y + son;
 }
+/** Türkçe sözlük anahtarının seçili dildeki karşılığı (dil paketlerindeki şablonlar için). */
+export function sozluk(tr) { return Object.hasOwn(S, tr) ? sx(S[tr]) : tr; }
 
 // ------------------------------------------------------------------ DOM
 // Metni çevrilmeyenler; giriş alanlarının yalnız ipucu/etiket nitelikleri çevrilir, yazılan değer değil.
@@ -534,7 +568,7 @@ function dugum(n) {
     const ust = n.parentElement;
     if (!ust || ust.closest(ATLA)) return;
     // Hesabım'daki tarih rozetindeki kısa ay adı ("Ara" = Aralık; başka yerde "Ara" = ara/çağır).
-    const kisa = ust.closest('.pf-tarih') ? AY_KISA[n.nodeValue.trim()] : null;
+    const kisa = ust.closest('.pf-tarih') ? (X?.SAYI.AY_KISA ?? AY_KISA)[n.nodeValue.trim()] : null;
     const y = kisa ?? cevir(n.nodeValue);
     if (y !== n.nodeValue) n.nodeValue = y;
     return;
@@ -550,8 +584,9 @@ function dugum(n) {
 }
 
 if (EN && typeof document !== 'undefined') {
-  document.documentElement.lang = 'en';
-  const basliklar = { 'Hesabım · ViraCheck': 'My account · ViraCheck', 'Mesajlarım · ViraCheck': 'My messages · ViraCheck', 'Mesaj gönder · ViraCheck': 'Send message · ViraCheck', 'Rezervasyon belgesi · ViraCheck': 'Booking document · ViraCheck', 'Hesabınızla devam edin · ViraCheck': 'Continue with your account · ViraCheck' };
+  document.documentElement.lang = DIL;
+  if (DIL === 'ar' || DIL === 'fa') document.documentElement.dir = 'rtl';
+  const basliklar = X?.BASLIK ?? { 'Hesabım · ViraCheck': 'My account · ViraCheck', 'Mesajlarım · ViraCheck': 'My messages · ViraCheck', 'Mesaj gönder · ViraCheck': 'Send message · ViraCheck', 'Rezervasyon belgesi · ViraCheck': 'Booking document · ViraCheck', 'Hesabınızla devam edin · ViraCheck': 'Continue with your account · ViraCheck' };
   if (basliklar[document.title]) document.title = basliklar[document.title];
   const basla = () => {
     dugum(document.body);
