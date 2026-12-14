@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LjXAFb3ayw5dE6Blr1zMNzRDcwMX1YFhBhOtiPGOtAo=' 'sha256-UmZpQ2bHR6MIcqg2c3lcjZ4jcJox6icpU87DXCYlVfg=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LjXAFb3ayw5dE6Blr1zMNzRDcwMX1YFhBhOtiPGOtAo=' 'sha256-UmZpQ2bHR6MIcqg2c3lcjZ4jcJox6icpU87DXCYlVfg=' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="ViraCheck gizlilik politikası: uygulamada hesap yok, verileriniz cihazınızda kalır; konum, bildirim, abonelik ve anonim istatistikler hakkında ayrıntılar.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://viracheck.com.tr/tanitim/privacy-tr.html">
 <style>html{background:#F7F3EC} html[data-tema="koyu"]{background:#0B1B2B}</style>
 <script>try { if (JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').theme === 'dark') document.documentElement.setAttribute('data-tema', 'koyu'); } catch (e) {}</script>
-<link rel="stylesheet" href="vip.css?v=acad2f9068">
+<link rel="stylesheet" href="vip.css?v=21a465cfb9">
 <link rel="stylesheet" href="belge.css?v=e3d898c5ab">
 </head>
 <body>
@@ -177,27 +177,34 @@ içinde sonuçlandırılır.</p>
 
 <script>document.querySelectorAll(".mmenu a").forEach(function (l) { l.addEventListener("click", function () { l.closest("details").removeAttribute("open"); }); });</script>
 <script>
-  // Dil: sitede seçilen ya da okunan dil uygulamaya da geçsin. Uygulama ekranları
-  // (Kirala & Tur, Hava…) kendi dil ayarını kullanıyor; yazılmazsa siteden
-  // uygulamaya geçince ve ana sayfaya dönünce eski dile dönülüyordu.
+  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
-    function dilYaz(l) {
-      if (l !== 'tr' && l !== 'en') return;
+    var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
+    function var_(l) { return D.indexOf(l) >= 0; }
+    function yaz(l) {
       try {
-        var a = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}');
-        if (a.language !== l) { a.language = l; localStorage.setItem('vira.settings.v1', JSON.stringify(a)); }
+        localStorage.setItem('vc.dil', l);
+        if (l === 'tr' || l === 'en') { var a = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}'); if (a.language !== l) { a.language = l; localStorage.setItem('vira.settings.v1', JSON.stringify(a)); } }
       } catch (e) {}
     }
-    var sayfaDili = document.documentElement.lang === 'en' ? 'en' : 'tr';
-    document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a');
-      if (!a) return;
-      var h = a.getAttribute('href') || '';
-      if (/(^|\/)(index-en|privacy-en|credits-en|partners-en)\.html/.test(h)) dilYaz('en');
-      else if (/(^|\/)(index|privacy-tr|kvkk-tr|kaynaklar|is-ortakligi)\.html/.test(h) && a.classList.contains('dil')) dilYaz('tr');
-      else if (/(^|\/)index\.html$/.test(h) && /T[üu]rk/.test(a.textContent)) dilYaz('tr');
-      else if (a.hasAttribute('data-app')) dilYaz(sayfaDili);
-    }, true);
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[hreflang]'); if (a && var_(a.getAttribute('hreflang'))) yaz(a.getAttribute('hreflang')); }, true);
+    try {
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
+      var t = null, q = new URLSearchParams(location.search).get('dil');
+      // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
+      if (var_(q)) { yaz(q); t = q; }
+      if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
+      if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
+      if (!t) {
+        var L = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < L.length && !t; i++) { var k = String(L[i]).slice(0, 2).toLowerCase(); if (var_(k)) t = k; }
+      }
+      t = t || 'en';
+      if (t === document.documentElement.lang) return;
+      var l = document.querySelector('link[rel="alternate"][hreflang="' + t + '"]') || (t !== 'tr' && document.querySelector('link[rel="alternate"][hreflang="en"]'));
+      if (l && new URL(l.href).pathname !== location.pathname) location.replace(new URL(l.href).pathname + location.search + location.hash);
+    } catch (e) {}
   })();
 </script>
 <script src="/tanitim/izleme.js" defer></script>

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KAwK6wj9lx8rpqdCABlvwKPQK6JhWd3ul7kvlCflewo=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-wwaqqXiEmQqOfedDMa7uGCOG7QDqrSfzFD2f74TUpnk=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-wwaqqXiEmQqOfedDMa7uGCOG7QDqrSfzFD2f74TUpnk=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-SNswq+EnutB3AKnNtfiHxe+1WWX2j3gYiugubZEAAcM=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ViraCheck — Tekne Kiralama, Tekne Turu ve Seyir Asistanı</title>
@@ -10,22 +10,41 @@
 <link rel="canonical" href="https://viracheck.com.tr/tanitim/">
 <link rel="alternate" hreflang="tr" href="https://viracheck.com.tr/tanitim/">
 <link rel="alternate" hreflang="en" href="https://viracheck.com.tr/tanitim/index-en.html">
+<link rel="alternate" hreflang="de" href="https://viracheck.com.tr/tanitim/index-de.html">
+<link rel="alternate" hreflang="ru" href="https://viracheck.com.tr/tanitim/index-ru.html">
+<link rel="alternate" hreflang="ar" href="https://viracheck.com.tr/tanitim/index-ar.html">
+<link rel="alternate" hreflang="fa" href="https://viracheck.com.tr/tanitim/index-fa.html">
+<link rel="alternate" hreflang="fr" href="https://viracheck.com.tr/tanitim/index-fr.html">
+<link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/index-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/">
 <script>
-  // Dil: seçilen dil (uygulamayla ortak ayar), yoksa tarayıcı dili; sayfa öbür dildeyse karşılığına geçilir.
+  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
-    function yaz(l) { try { var a = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}'); if (a.language !== l) { a.language = l; localStorage.setItem('vira.settings.v1', JSON.stringify(a)); } } catch (e) {} }
-    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[hreflang]'); if (a && /^(tr|en)$/.test(a.getAttribute('hreflang'))) yaz(a.getAttribute('hreflang')); }, true);
+    var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
+    function var_(l) { return D.indexOf(l) >= 0; }
+    function yaz(l) {
+      try {
+        localStorage.setItem('vc.dil', l);
+        if (l === 'tr' || l === 'en') { var a = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}'); if (a.language !== l) { a.language = l; localStorage.setItem('vira.settings.v1', JSON.stringify(a)); } }
+      } catch (e) {}
+    }
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[hreflang]'); if (a && var_(a.getAttribute('hreflang'))) yaz(a.getAttribute('hreflang')); }, true);
     try {
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
-      var t = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language;
-      // Hesap sitesinden gelen bağlantı dili taşır (?dil=tr|en): o dil seçilmiş sayılır, sayfa ona uyar.
-      var q = new URLSearchParams(location.search).get('dil'); if (q === 'tr' || q === 'en') { yaz(q); t = q; }
-      var d = t === 'tr' || t === 'en' ? t : (/^tr/i.test(navigator.language || '') ? 'tr' : 'en');
-      if (d === document.documentElement.lang) return;
-      var l = document.querySelector('link[rel="alternate"][hreflang="' + d + '"]');
-      if (l) location.replace(new URL(l.href).pathname + location.search + location.hash);
+      var t = null, q = new URLSearchParams(location.search).get('dil');
+      // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
+      if (var_(q)) { yaz(q); t = q; }
+      if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
+      if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
+      if (!t) {
+        var L = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < L.length && !t; i++) { var k = String(L[i]).slice(0, 2).toLowerCase(); if (var_(k)) t = k; }
+      }
+      t = t || 'en';
+      if (t === document.documentElement.lang) return;
+      var l = document.querySelector('link[rel="alternate"][hreflang="' + t + '"]') || (t !== 'tr' && document.querySelector('link[rel="alternate"][hreflang="en"]'));
+      if (l && new URL(l.href).pathname !== location.pathname) location.replace(new URL(l.href).pathname + location.search + location.hash);
     } catch (e) {}
   })();
 </script>
@@ -49,7 +68,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=acad2f9068">
+<link rel="stylesheet" href="vip.css?v=21a465cfb9">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ViraCheck ücretli mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, uygulama ücretsiz. Kiralama ve tur bölgeleri, rüzgâr ve deniz durumu, seyre uygunluk tavsiyesi ve imdat ekranı ücretsiz sürümde açık. Pro abonelik sınırları kaldırır: 7 günlük tahmin, tüm koylar, sınırsız seyir defteri ve PDF dışa aktarma. Pro’yu 1 hafta ücretsiz deneyebilirsiniz; yıllık plan aylığa göre %69 daha ucuzdur."}}, {"@type": "Question", "name": "Tekne kiralamayı ViraCheck mi yapıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. ViraCheck bölgeleri listeler; dokunduğunuzda iş ortağımızın (SamBoat, SkipperCity, Viravira, GetYourGuide) rezervasyon sayfası açılır. Fiyat, ödeme, sözleşme ve iptal iş ortağıyla yürür. Bu bağlantılardan komisyon alabiliriz; ödediğiniz fiyat değişmez."}}, {"@type": "Question", "name": "Hesap açmam gerekiyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. ViraCheck hesap, e-posta ya da ad istemez. Kontrol listeleriniz, seyir defteriniz ve tekne bilgileriniz yalnızca kendi cihazınızda saklanır."}}, {"@type": "Question", "name": "Android ya da bilgisayarda kullanabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Uygulama iPhone ve iPad için App Store’da. Android ve bilgisayarda viracheck.com.tr adresinden tarayıcı sürümünü kullanabilirsiniz; aynı özellikler orada da var."}}, {"@type": "Question", "name": "Hava ve deniz verisi nereden geliyor?", "acceptedAnswer": {"@type": "Answer", "text": "Rüzgâr, dalga ve deniz durumu Open-Meteo’dan, koy ve plajlar OpenStreetMap’ten, Mavi Bayrak bilgisi FEE’den gelir. ViraCheck yardımcı bir araçtır; resmî denizcilik uyarılarının ve kaptanın kararının yerine geçmez."}}, {"@type": "Question", "name": "Hangi ülkelerde kiralama var?", "acceptedAnswer": {"@type": "Answer", "text": "Türkiye, Yunanistan, Hırvatistan, İtalya, İspanya, Fransa, Portekiz, Karadağ, Malta, Monako, ABD ve Dubai — toplam 12 ülkede 93 bölge. Bölgeler bulunduğunuz yere uzaklığına göre sıralanır."}}]}</script>
 <style>
 html.cercevede .btn-ghost[href="/"]{display:none}
@@ -68,7 +87,7 @@ html.cercevede a[href="https://viracheck.com.tr/"]{display:none}
     <a class="marka" href="#"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</a>
     <nav class="menu" aria-label="Menü"><a href="tekne-kirala.html">Kirala &amp; Tur</a><a href="istanbul-organizasyon.html">Organizasyon</a><a href="hava.html">Hava</a><a href="koylar.html">Koylar</a><a href="#fiyat">Fiyat</a><a href="#sss">SSS</a></nav>
     <a class="hesap" href="/hesap/?dil=tr" title="Hesabım" aria-label="Hesabım"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></a>
-    <a class="dil" href="index-en.html" hreflang="en">EN</a>
+    <details class="dil-sec"><summary class="dil" aria-label="Dil: Türkçe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3"/></svg><span>TR</span></summary><div class="dil-panel"><a href="index.html" hreflang="tr" lang="tr" aria-current="true"><b>TR</b>Türkçe</a><a href="index-en.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="index-de.html" hreflang="de" lang="de"><b>DE</b>Deutsch</a><a href="index-ru.html" hreflang="ru" lang="ru"><b>RU</b>Русский</a><a href="index-ar.html" hreflang="ar" lang="ar"><b>AR</b>العربية</a><a href="index-fa.html" hreflang="fa" lang="fa"><b>FA</b>فارسی</a><a href="index-fr.html" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="index-es.html" hreflang="es" lang="es"><b>ES</b>Español</a></div></details>
     <a class="dug dug-cizgi" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">Uygulamayı indir</a>
     <details class="mmenu"><summary aria-label="Menü"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="tekne-kirala.html">Kirala &amp; Tur</a><a class="mm-a" href="istanbul-organizasyon.html">Organizasyon</a><a class="mm-a" href="hava.html">Hava</a><a class="mm-a" href="koylar.html">Koylar</a><a class="mm-a" href="#fiyat">Fiyat</a><a class="mm-a" href="#sss">SSS</a><a class="mm-a" data-hesap href="/hesap/?dil=tr">Hesabım</a><a class="mm-btn" href="https://apps.apple.com/tr/app/viracheck/id6806044930" target="_blank" rel="noopener">App Store'dan indir</a></div></details>
   </div>

@@ -10,6 +10,11 @@
 @font-face{font-family:"Cormorant";font-weight:600;font-style:normal;font-display:swap;src:url(yazi/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Cormorant";font-weight:500;font-style:italic;font-display:swap;src:url(yazi/cormorant-garamond-latin-ext-500-italic.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Cormorant";font-weight:500;font-style:italic;font-display:swap;src:url(yazi/cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant";font-weight:400;font-style:normal;font-display:swap;src:url(yazi/cormorant-garamond-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";font-weight:400;font-style:italic;font-display:swap;src:url(yazi/cormorant-garamond-cyrillic-400-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";font-weight:500;font-style:normal;font-display:swap;src:url(yazi/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";font-weight:500;font-style:italic;font-display:swap;src:url(yazi/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";font-weight:600;font-style:normal;font-display:swap;src:url(yazi/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(yazi/Inter_400Regular.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(yazi/Inter_500Medium.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(yazi/Inter_600SemiBold.woff2) format("woff2")}
@@ -780,3 +785,34 @@ html[data-tema="koyu"] .yapiskan-cta{color:#0B1B2B}
 .ust .menu{gap:30px; padding-left:64px}
 .ust .menu a{letter-spacing:.16em}
 @media (max-width:1240px){ .ust .ic{gap:22px} .ust .menu{gap:20px; padding-left:24px} .ust .menu a{letter-spacing:.12em} }
+
+/* ------------------------------------------------ dil seçici (8 dil; açılır liste, betiksiz) */
+.dil-sec{position:relative; flex:none}
+.dil-sec summary{list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:7px; height:38px; padding:0 4px; font:600 .72rem/1 var(--sans); letter-spacing:.16em; opacity:.85; transition:opacity .2s}
+.dil-sec summary::-webkit-details-marker{display:none}
+.dil-sec summary:hover, .dil-sec[open] summary{opacity:1}
+.dil-sec summary svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.4}
+.dil-panel{position:absolute; top:calc(100% + 10px); inset-inline-end:-8px; min-width:190px; padding:6px; background:var(--kart); color:var(--metin); border:1px solid var(--cizgi); box-shadow:0 18px 40px rgba(6,16,26,.18); z-index:60; display:grid}
+.dil-panel a{display:flex; align-items:center; gap:12px; padding:10px 12px; font:400 .92rem/1.2 var(--sans); letter-spacing:0; text-transform:none; color:var(--metin); opacity:1}
+.dil-panel a b{font:600 .66rem/1 var(--sans); letter-spacing:.14em; color:var(--pirinc); min-width:22px}
+.dil-panel a:hover{background:var(--kum); text-decoration:none}
+.dil-panel a[aria-current]{background:var(--kum)}
+.dil-panel a[aria-current]::after{content:""; margin-inline-start:auto; width:6px; height:6px; border-radius:50%; background:var(--pirinc)}
+.ust .dil-sec{margin-left:0}
+@media (max-width:980px){ .dil-panel{inset-inline-end:-60px} }
+html.cercevede .dil-sec{display:none}
+
+/* ------------------------------------------------ sağdan sola yazılan diller (Arapça, Farsça) */
+[dir="rtl"]{--serif:"Geeza Pro", "Noto Naskh Arabic", "Segoe UI", Tahoma, serif; --sans:"Inter", "Geeza Pro", "Noto Sans Arabic", -apple-system, "Segoe UI", Tahoma, sans-serif}
+/* Harf aralığı Arap harflerinin birleşmesini bozar; büyük harf dönüşümü zaten yok. */
+[dir="rtl"] *, [dir="rtl"] *::before, [dir="rtl"] *::after{letter-spacing:0 !important}
+[dir="rtl"] .ust .hesap{margin-left:0; margin-right:auto}
+[dir="rtl"] .ust .menu{padding-left:0; padding-right:64px}
+[dir="rtl"] .ok-link:hover span{transform:translateX(-4px)}
+[dir="rtl"] svg:has(> path[d^="M5 12h13"]){transform:scaleX(-1)}
+[dir="rtl"] .mmenu-panel{right:auto; left:0}
+
+/* Uzun menü adlı diller (de, ru, fr, es): üst menü 980–1480 px arasında sığsın */
+html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu a{letter-spacing:.1em; white-space:nowrap}
+@media (max-width:1480px){ html:is([lang="ru"],[lang="fr"],[lang="es"]) .ust .dug{display:none} }
+@media (max-width:1240px){ html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu{gap:16px; padding-left:16px} html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu a{letter-spacing:.06em} }

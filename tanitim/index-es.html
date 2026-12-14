@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-creQzD45kou0V6AxWP/N+D2+vCqxlosGzkBYQ9xg5QE=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ViraCheck — Alquiler de yates, excursiones en barco y asistente de navegación</title>
+<meta name="description" content="Alquiler de yates y barcos y excursiones de un día en 93 destinos de 12 países, ordenados por distancia. Además, viento, estado del mar, 9.310 calas, planificación de rutas y listas de comprobación. Sin cuenta.">
+<link rel="canonical" href="https://viracheck.com.tr/tanitim/index-es.html">
+<link rel="alternate" hreflang="tr" href="https://viracheck.com.tr/tanitim/">
+<link rel="alternate" hreflang="en" href="https://viracheck.com.tr/tanitim/index-en.html">
+<link rel="alternate" hreflang="de" href="https://viracheck.com.tr/tanitim/index-de.html">
+<link rel="alternate" hreflang="ru" href="https://viracheck.com.tr/tanitim/index-ru.html">
+<link rel="alternate" hreflang="ar" href="https://viracheck.com.tr/tanitim/index-ar.html">
+<link rel="alternate" hreflang="fa" href="https://viracheck.com.tr/tanitim/index-fa.html">
+<link rel="alternate" hreflang="fr" href="https://viracheck.com.tr/tanitim/index-fr.html">
+<link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/index-es.html">
+<link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/">
+<script>
+  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
+  (function () {
+    var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
+    function var_(l) { return D.indexOf(l) >= 0; }
+    function yaz(l) {
+      try {
+        localStorage.setItem('vc.dil', l);
+        if (l === 'tr' || l === 'en') { var a = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}'); if (a.language !== l) { a.language = l; localStorage.setItem('vira.settings.v1', JSON.stringify(a)); } }
+      } catch (e) {}
+    }
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[hreflang]'); if (a && var_(a.getAttribute('hreflang'))) yaz(a.getAttribute('hreflang')); }, true);
+    try {
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.userAgent)) return;
+      var t = null, q = new URLSearchParams(location.search).get('dil');
+      // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
+      if (var_(q)) { yaz(q); t = q; }
+      if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
+      if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
+      if (!t) {
+        var L = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+        for (var i = 0; i < L.length && !t; i++) { var k = String(L[i]).slice(0, 2).toLowerCase(); if (var_(k)) t = k; }
+      }
+      t = t || 'en';
+      if (t === document.documentElement.lang) return;
+      var l = document.querySelector('link[rel="alternate"][hreflang="' + t + '"]') || (t !== 'tr' && document.querySelector('link[rel="alternate"][hreflang="en"]'));
+      if (l && new URL(l.href).pathname !== location.pathname) location.replace(new URL(l.href).pathname + location.search + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="favicon.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="icon.png?v=2">
+<meta name="theme-color" content="#0B1B2B">
+<style>html{background:#F7F3EC} html[data-tema="koyu"]{background:#0B1B2B}</style>
+<script>
+  // Gece modu: uygulamada seçildiyse sayfa ilk çizimden lacivert açılsın (beyaz parlama olmasın).
+  try { if (JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').theme === 'dark') document.documentElement.setAttribute('data-tema', 'koyu'); } catch (e) {}
+</script>
+<!-- Impact iş ortağı ağı site doğrulaması. -->
+<meta name='impact-site-verification' value='7d20c3fe-10fc-4278-ba26-3518eeddc6a9'>
+<meta property="og:title" content="ViraCheck — Alquiler de yates, excursiones en barco y asistente de navegación">
+<meta property="og:description" content="Alquila un barco o únete a una excursión de un día; planifica la ruta, el tiempo y las calas en la misma app.">
+<meta property="og:locale" content="es_ES">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viracheck.com.tr/tanitim/index-es.html">
+<meta property="og:image" content="https://viracheck.com.tr/tanitim/img/paylasim-2.jpg">
+<meta name="twitter:image" content="https://viracheck.com.tr/tanitim/img/paylasim-2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vip.css?v=21a465cfb9">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿ViraCheck es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los destinos de alquiler y excursiones, el viento y el estado del mar, la recomendación de navegación y la pantalla de socorro son gratis. Pro amplía los límites: previsión a 7 días, todas las calas cercanas, cuaderno de bitácora ilimitado y exportación a PDF. Puedes probar Pro gratis una semana; el plan anual cuesta un 72 % menos que el mensual."}}, {"@type": "Question", "name": "¿ViraCheck alquila el barco?", "acceptedAnswer": {"@type": "Answer", "text": "No. ViraCheck te ayuda a elegir puerto, yate y fecha, y luego abre la página de reserva de nuestro socio (SamBoat, SkipperCity, Viravira, GetYourGuide). Precio, pago, contrato y cancelación son con el socio. Podemos recibir una comisión; tu precio no cambia."}}, {"@type": "Question", "name": "¿Necesito una cuenta?", "acceptedAnswer": {"@type": "Answer", "text": "No. ViraCheck nunca pide cuenta, correo ni nombre. Las listas, la bitácora y los datos del barco se quedan en tu dispositivo."}}, {"@type": "Question", "name": "¿Puedo usarlo en Android o en el ordenador?", "acceptedAnswer": {"@type": "Answer", "text": "La app está en el App Store para iPhone y iPad. En Android o en el ordenador, usa la versión web en viracheck.com.tr, con las mismas funciones."}}, {"@type": "Question", "name": "¿De dónde salen los datos meteorológicos?", "acceptedAnswer": {"@type": "Answer", "text": "Viento, olas y estado del mar de Open-Meteo, calas y playas de OpenStreetMap, y los datos de Bandera Azul de la FEE. ViraCheck es una ayuda; no sustituye los avisos marítimos oficiales ni el criterio del patrón."}}, {"@type": "Question", "name": "¿En qué países se puede alquilar?", "acceptedAnswer": {"@type": "Answer", "text": "Turquía, Grecia, Croacia, Italia, España, Francia, Portugal, Montenegro, Malta, Mónaco, Estados Unidos y Dubái: 93 destinos en 12 países, ordenados por distancia."}}]}</script>
+</head>
+<body class="anasayfa">
+
+<header class="ust" id="ust">
+  <div class="ic">
+    <a class="marka" href="#"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</a>
+    <nav class="menu" aria-label="Menú"><a href="yacht-charter-es.html">Alquiler y excursiones</a><a href="boat-events-istanbul-es.html">Eventos</a><a href="weather-es.html">Tiempo</a><a href="coves-es.html">Calas</a><a href="#fiyat">Precios</a><a href="#sss">Preguntas frecuentes</a></nav>
+    <a class="hesap" href="/hesap/?dil=en" title="Mi cuenta" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></a>
+    <details class="dil-sec"><summary class="dil" aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3"/></svg><span>ES</span></summary><div class="dil-panel"><a href="index.html" hreflang="tr" lang="tr"><b>TR</b>Türkçe</a><a href="index-en.html" hreflang="en" lang="en"><b>EN</b>English</a><a href="index-de.html" hreflang="de" lang="de"><b>DE</b>Deutsch</a><a href="index-ru.html" hreflang="ru" lang="ru"><b>RU</b>Русский</a><a href="index-ar.html" hreflang="ar" lang="ar"><b>AR</b>العربية</a><a href="index-fa.html" hreflang="fa" lang="fa"><b>FA</b>فارسی</a><a href="index-fr.html" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="index-es.html" hreflang="es" lang="es" aria-current="true"><b>ES</b>Español</a></div></details>
+    <a class="dug dug-cizgi" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Descargar la app</a>
+    <details class="mmenu"><summary aria-label="Menú"><span></span></summary><div class="mmenu-panel"><a class="mm-a" href="yacht-charter-es.html">Alquiler y excursiones</a><a class="mm-a" href="boat-events-istanbul-es.html">Eventos</a><a class="mm-a" href="weather-es.html">Tiempo</a><a class="mm-a" href="coves-es.html">Calas</a><a class="mm-a" href="#fiyat">Precios</a><a class="mm-a" href="#sss">Preguntas frecuentes</a><a class="mm-a" data-hesap href="/hesap/?dil=en">Mi cuenta</a><a class="mm-btn" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Descargar en el App Store</a></div></details>
+  </div>
+</header>
+
+<section class="kahraman">
+  <!-- Dikey ekranda (telefon) teknenin olduğu bölümün tam çözünürlüklü dikey
+       kırpımı; yatay ekranda tam HD. Tek dosya her ikisini taşısaydı telefonda
+       görüntü ~5 kat büyütülüp pikselleniyordu. -->
+  <video autoplay muted loop playsinline preload="auto" poster="img/yat-poster.webp">
+    <source src="img/yat-dikey.mp4" type="video/mp4" media="(orientation: portrait)">
+    <source src="img/yat.mp4" type="video/mp4">
+  </video>
+  <script>if (matchMedia('(orientation: portrait)').matches) document.currentScript.previousElementSibling.poster = 'img/yat-poster-dikey.webp';</script>
+  <div class="ic">
+    <span class="etiket">Alquiler de yates · Eventos · Navegación</span>
+    <h1>El camino <em>más elegante</em><br>al mar.</h1>
+    <p class="alt">Encuentra el barco, lee el viento, traza tu ruta. Doce países, una sola app, sin cuenta.</p>
+    <div class="dugmeler">
+      <a class="dug dug-pirinc" href="yacht-charter-es.html">Reservar ahora <span>→</span></a>
+      <a class="dug dug-cizgi" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Descargar en el App Store</a>
+    </div>
+  </div>
+  <a class="kaydir" href="#organizasyon" aria-label="Desplázate"><span>Descubre</span><i></i></a>
+  <div class="serit"><div class="ic"><div><b>12</b><span>países</span></div><div><b>93</b><span>destinos<br>alquiler y excursiones</span></div><div><b>9.310</b><span>calas y playas</span></div><div><i class="serit-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></i><span>Sin<br>cuenta</span></div></div></div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="org-vitrin" id="organizasyon">
+  <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="" loading="lazy" width="2400" height="1350" decoding="async"></picture>
+  <div class="ic">
+    <div class="org-bas bel">
+      <div><span class="etiket">Estambul · Eventos</span><h2>Un día inolvidable <em>en el Bósforo.</em></h2></div>
+      <p>Doce paquetes de eventos, de la pedida de mano a Nochevieja. Elige uno y escribe en nuestra web a nuestro organizador experto; él lo prepara todo en tu yate, de la decoración a la música.</p>
+    </div>
+    <div class="org-kartlar bel">
+        <a class="org-kart" href="boat-events-istanbul-es.html#p-teklif"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6"/><path d="m9.5 4.5 2.5-2 2.5 2-2.5 3z"/></svg></span><b>Pedida de mano</b><small>El «sí, quiero» al atardecer, cuando se encienden las luces de los puentes.</small><span class="org-sure">3–4 h</span><span class="org-ok">Pedir información <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-es.html#p-dogum"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.8c-.9-.8-.9-2.1 0-3.3.9 1.2.9 2.5 0 3.3z"/></svg></span><b>Cumpleaños</b><small>Una fiesta en el Bósforo con decoración, tarta y música.</small><span class="org-sure">4 h</span><span class="org-ok">Pedir información <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-es.html#p-kurumsal"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><b>Evento de empresa</b><small>Cenas de empresa, presentaciones de producto y salidas de equipo.</small><span class="org-sure">4–6 h</span><span class="org-ok">Pedir información <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-es.html#p-yilbasi"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>Nochevieja</b><small>La cuenta atrás en el Bósforo, frente a los fuegos artificiales.</small><span class="org-sure">6 h</span><span class="org-ok">Pedir información <span>→</span></span></a>
+    </div>
+    <div class="org-alt bel">
+      <a class="dug dug-pirinc" href="boat-events-istanbul-es.html">Los 12 eventos <span>→</span></a>
+      <ul class="org-guven"><li>Directo con el organizador</li><li>Pago al organizador</li><li>Sin cuenta</li></ul>
+    </div>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="bolgeler" id="bolgeler">
+  <div class="ic">
+    <div class="bas bel">
+      <div><span class="etiket">Destinos destacados</span><h2>Los puertos más bonitos<br><em>del Mediterráneo</em></h2></div>
+      <p>Los destinos están ordenados por distancia. Toca uno para ver sus yates y excursiones.</p>
+    </div>
+    <div class="vitrin bel"><a class="vit v1" href="yacht-charter-es.html#ulke-tr"><span class="vit-no" aria-hidden="true">01</span><picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="Bósforo, Estambul" loading="lazy" width="1000" height="699" decoding="async"></picture><div class="yazi"><h3>Turquía</h3><small>17 alquileres<br>15 excursiones</small></div></a><a class="vit v2" href="yacht-charter-es.html#ulke-gr"><span class="vit-no" aria-hidden="true">02</span><picture><source srcset="img/bolge-yunanistan.webp" type="image/webp"><img src="img/bolge-yunanistan.jpg" alt="Puerto de Hidra" loading="lazy" width="1000" height="666" decoding="async"></picture><div class="yazi"><h3>Grecia</h3><small>11 alquileres · 13 excursiones</small></div></a><a class="vit v3" href="yacht-charter-es.html#ulke-it"><span class="vit-no" aria-hidden="true">03</span><picture><source srcset="img/bolge-italya.webp" type="image/webp"><img src="img/bolge-italya.jpg" alt="Costa Amalfitana" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Italia</h3><small>11 alquileres · 11 excursiones</small></div></a><a class="vit v4" href="yacht-charter-es.html#ulke-hr"><span class="vit-no" aria-hidden="true">04</span><picture><source srcset="img/bolge-hirvatistan.webp" type="image/webp"><img src="img/bolge-hirvatistan.jpg" alt="Hvar" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Croacia</h3><small>9 alquileres · 9 excursiones</small></div></a><a class="vit v5" href="yacht-charter-es.html#ulke-fr"><span class="vit-no" aria-hidden="true">05</span><picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="Saint-Tropez" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Francia</h3><small>8 alquileres · 8 excursiones</small></div></a><a class="vit v6" href="yacht-charter-es.html#ulke-mc"><span class="vit-no" aria-hidden="true">06</span><picture><source srcset="img/bolge-monako.webp" type="image/webp"><img src="img/bolge-monako.jpg" alt="Puerto de Mónaco" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Mónaco</h3><small>alquiler · excursión</small></div></a></div>
+    <div class="vitrin-alt bel"><span>Y además España, Malta, Portugal, Montenegro, Estados Unidos y Dubái.</span><a class="ok-link" href="yacht-charter-es.html#adim-1">Todos los destinos <span>→</span></a></div>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="keyif" id="keyif">
+  <div class="ic bel">
+    <span class="etiket orta">Servicio a bordo</span>
+    <h2>Tú solo <em>disfruta del mar.</em></h2>
+    <p>Según el yate que elijas, tu reserva puede incluir patrón, tripulación, comidas y bebidas. Cada anuncio indica qué incluye. La tripulación se encarga del resto; tú disfruta del lujo.</p>
+    <ul class="keyif-liste">
+      <li><span class="keyif-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/></svg></span>Patrón</li>
+      <li><span class="keyif-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.2A4.5 4.5 0 0 1 21 18.6"/></svg></span>Tripulación</li>
+      <li><span class="keyif-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3v18M4 3v5a2.5 2.5 0 0 0 5 0V3M17 21V3c-2 1.2-3 3.6-3 7v4h3"/></svg></span>Comidas</li>
+      <li><span class="keyif-ik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-.8 6.5a4.2 4.2 0 0 1-8.4 0zM12 14v7M8.5 21h7"/></svg></span>Bebidas</li>
+    </ul>
+    <a class="ok-link" href="yacht-charter-es.html">Reservar ahora <span>→</span></a>
+  </div>
+</section>
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="hizmet" id="kiralama">
+  <div class="foto"><picture><source srcset="img/kira-kahraman.webp" type="image/webp"><img src="img/kira-kahraman.jpg" alt="Yate de lujo amarrado visto desde arriba" loading="lazy" width="2400" height="1350" decoding="async"></picture></div>
+  <div class="metin bel">
+    <span class="etiket">Alquiler de yates</span>
+    <h2>Todo el barco<br><em>para ti.</em></h2>
+    <div class="sayi"><b>88</b><span>destinos<br>de alquiler</span></div>
+    <p>Sin tripulación o con patrón: veleros, catamaranes y yates a motor. Precio, disponibilidad y pago en la página de nuestro socio; tu precio no cambia.</p>
+    <a class="ok-link" href="yacht-charter-es.html#adim-1">Ver destinos de alquiler <span>→</span></a>
+    <div class="ortaklar">SamBoat · SkipperCity · Viravira</div>
+  </div>
+</section>
+<section class="hizmet ters">
+  <div class="foto"><picture><source srcset="img/kiralama-gulet.webp" type="image/webp"><img src="img/kiralama-gulet.jpg" alt="Cubierta de un gulet" loading="lazy" width="1200" height="900" decoding="async"></picture></div>
+  <div class="metin bel">
+    <span class="etiket">Excursiones en barco</span>
+    <h2>Un día<br><em>en el mar.</em></h2>
+    <div class="sayi"><b>84</b><span>destinos<br>de excursión</span></div>
+    <p>Recorrido por calas, paradas para bañarse y puesta de sol. Sube por la mañana y baja por la tarde: el barco no es tuyo, pero el mar sí.</p>
+    <a class="ok-link" href="yacht-charter-es.html?mod=tur#adim-1">Ver excursiones <span>→</span></a>
+    <div class="ortaklar">GetYourGuide</div>
+  </div>
+</section>
+
+<section class="hizmet sahip-bolum">
+  <div class="foto"><picture><source srcset="img/tur-motoryat.webp" type="image/webp"><img src="img/tur-motoryat.jpg" alt="Yate a motor fondeado en una cala" loading="lazy" width="1200" height="900" decoding="async"></picture></div>
+  <div class="metin bel">
+    <span class="etiket">Directo de los propietarios</span>
+    <h2>Sin intermediarios,<br><em>directo del propietario.</em></h2>
+    <p>Habla directamente en nuestra web con propietarios que alquilan su propio yate y acordad juntos fecha, duración y precio. Los yates cuya licencia y seguro hemos comprobado llevan una insignia.</p>
+    <a class="ok-link" href="private-yachts-istanbul-es.html">Yates de particulares <span>→</span></a>
+    <div class="ortaklar">De momento, Estambul · yate a motor · gulet · catamarán · velero · lancha rápida</div>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="gece" id="ozellikler">
+  <div class="ic">
+    <div class="ust-yazi bel">
+      <div><span class="etiket">La app</span><h2>El mar<br><em>en tu bolsillo.</em></h2></div>
+      <p>Una vez reservado el barco, empieza lo importante. El tiempo, dónde fondear y qué revisar antes de zarpar, todo en un mismo lugar.</p>
+    </div>
+    <div class="sahne bel">
+      <div class="tel y sol"><picture><source srcset="screens/en/hava.webp?v=4" type="image/webp"><img src="screens/en/hava.png?v=4" alt="" loading="lazy" width="720" height="1565" decoding="async"></picture></div>
+      <div class="tel orta"><picture><source srcset="screens/en/kiralama.webp?v=4" type="image/webp"><img src="screens/en/kiralama.png?v=4" alt="" loading="lazy" width="720" height="1565" decoding="async"></picture></div>
+      <div class="tel y sag"><picture><source srcset="screens/en/koylar.webp?v=4" type="image/webp"><img src="screens/en/koylar.png?v=4" alt="" loading="lazy" width="720" height="1565" decoding="async"></picture></div>
+    </div>
+    <div class="ozellikler bel"><div class="oz"><i>i.</i><h3>Antes de zarpar</h3><p>Listas listas para usar; la preparación sube con cada punto marcado.</p><a class="ok-link" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">En la app <span>→</span></a></div><div class="oz"><i>ii.</i><h3>Viento y mar</h3><p>Viento, rachas, olas y temperatura del agua; hora a hora y día a día.</p><a class="ok-link" href="weather-es.html">Parte meteorológico <span>→</span></a></div><div class="oz"><i>iii.</i><h3>¿Se puede navegar?</h3><p>Una recomendación clara en lugar de cifras sueltas: adelante, con precaución o hoy no.</p><a class="ok-link" href="weather-es.html#rapor">Informe de navegación <span>→</span></a></div><div class="oz"><i>iv.</i><h3>Calas y rutas</h3><p>9.310 calas y playas de Bandera Azul; elige algunas, se traza la ruta y la compartes.</p><a class="ok-link" href="coves-es.html">Guía de calas <span>→</span></a></div><div class="oz"><i>v.</i><h3>Cuaderno de bitácora</h3><p>Cada salida: puertos, horas, distancia, motor y combustible. Compártela en PDF.</p><a class="ok-link" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">En la app <span>→</span></a></div><div class="oz"><i>vi.</i><h3>Preparado para lo peor</h3><p>Los números de emergencia del país donde estás y un texto MAYDAY con los datos de tu barco.</p><a class="ok-link" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">En la app <span>→</span></a></div></div>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="fiyat" id="fiyat">
+  <div class="ic">
+    <div class="bas bel">
+      <div><span class="etiket">Precios</span><h2>Empieza gratis,<br><em>pásate a Pro</em> si quieres.</h2></div>
+      <p>Nada relacionado con la seguridad es de pago: la pantalla de socorro, el texto MAYDAY y la recomendación de navegación están siempre disponibles.</p>
+    </div>
+    <div class="planlar bel"><div class="plan"><span class="ad">Gratis</span><div class="tutar"><b>$0</b><span>para siempre</span></div><p class="not">Todo lo necesario para salir al mar.</p><ul><li>Destinos de alquiler y excursiones</li><li>Viento, olas y estado del mar en directo</li><li>Recomendación de navegación</li><li>Dos listas listas para usar</li><li>3 calas y rutas cercanas</li><li>Pantalla de socorro, sin límites</li></ul></div><div class="plan pro"><div class="pro-bas"><span class="ad">ViraCheck Pro</span><span class="deneme">Una semana gratis</span></div><div class="secenek one"><div class="sol"><span class="s-ad">Anual <em>Mejor opción</em></span><span class="s-alt">Unos $1.67 al mes · <b>Ahorra un 72 %</b></span></div><div class="sag"><b>$19.99</b><span>/ año</span></div></div><div class="secenek"><div class="sol"><span class="s-ad">Mensual</span><span class="s-alt">Cancela cuando quieras</span></div><div class="sag"><b>$5.99</b><span>/ mes</span></div></div><p class="not deneme-not">Prueba Pro gratis una semana: cancela antes de que acabe la prueba y no se te cobra nada.</p><ul><li>Las seis listas y tus propias listas</li><li>Franja de viento de 24 h y previsión a 7 días</li><li>Todas las calas y puntos de Bandera Azul cercanos</li><li>Bitácora ilimitada</li><li>Exportación de la bitácora a PDF</li></ul></div></div>
+    <p class="dipnot">Precios del App Store de EE. UU.; varían según el país. Prueba gratuita para nuevos suscriptores. Las suscripciones se gestionan en tu cuenta del App Store y se pueden cancelar en cualquier momento.</p>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="sss" id="sss">
+  <div class="ic izgara">
+    <div class="bel"><span class="etiket">Preguntas frecuentes</span><h2 style="margin-top:18px">Preguntas<br><em>frecuentes</em></h2></div>
+    <div class="bel"><details><summary>¿ViraCheck es gratis?</summary><p>Sí. Los destinos de alquiler y excursiones, el viento y el estado del mar, la recomendación de navegación y la pantalla de socorro son gratis. Pro amplía los límites: previsión a 7 días, todas las calas cercanas, cuaderno de bitácora ilimitado y exportación a PDF. Puedes probar Pro gratis una semana; el plan anual cuesta un 72 % menos que el mensual.</p></details><details><summary>¿ViraCheck alquila el barco?</summary><p>No. ViraCheck te ayuda a elegir puerto, yate y fecha, y luego abre la página de reserva de nuestro socio (SamBoat, SkipperCity, Viravira, GetYourGuide). Precio, pago, contrato y cancelación son con el socio. Podemos recibir una comisión; tu precio no cambia.</p></details><details><summary>¿Necesito una cuenta?</summary><p>No. ViraCheck nunca pide cuenta, correo ni nombre. Las listas, la bitácora y los datos del barco se quedan en tu dispositivo.</p></details><details><summary>¿Puedo usarlo en Android o en el ordenador?</summary><p>La app está en el App Store para iPhone y iPad. En Android o en el ordenador, usa la versión web en viracheck.com.tr, con las mismas funciones.</p></details><details><summary>¿De dónde salen los datos meteorológicos?</summary><p>Viento, olas y estado del mar de Open-Meteo, calas y playas de OpenStreetMap, y los datos de Bandera Azul de la FEE. ViraCheck es una ayuda; no sustituye los avisos marítimos oficiales ni el criterio del patrón.</p></details><details><summary>¿En qué países se puede alquilar?</summary><p>Turquía, Grecia, Croacia, Italia, España, Francia, Portugal, Montenegro, Malta, Mónaco, Estados Unidos y Dubái: 93 destinos en 12 países, ordenados por distancia.</p></details></div>
+  </div>
+</section>
+
+<div class="ayrac" aria-hidden="true"><i></i></div>
+<section class="kapanis">
+  <picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="" loading="lazy" width="1000" height="750" decoding="async"></picture>
+  <div class="ic bel">
+    <span class="etiket">¿Listo?</span>
+    <h2>Sal al mar<br><em>con confianza.</em></h2>
+    <p>Encuentra el barco, lee el viento, traza tu ruta. Gratis y sin cuenta.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px">
+      <a class="dug dug-pirinc" href="https://apps.apple.com/us/app/viracheck/id6806044930" target="_blank" rel="noopener">Descargar en el App Store</a>
+      <a class="dug dug-cizgi" href="yacht-charter-es.html">Reservar ahora</a>
+    </div>
+  </div>
+</section>
+
+<footer class="alt-bilgi">
+  <div class="ic">
+    <div class="izgara">
+      <div>
+        <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
+        <p style="max-width:300px;margin:0">Alquiler de barcos, excursiones en barco y asistente de navegación. Doce países, una sola app.</p>
+      </div>
+      <div><h4>Descubre</h4><ul><li><a href="yacht-charter-es.html">Alquiler y excursiones</a></li><li><a href="yacht-charter-bodrum-es.html">Alquiler de yates en Bodrum</a></li><li><a href="yacht-charter-istanbul-es.html">Alquiler de yates en Estambul</a></li><li><a href="boat-events-istanbul-es.html">Eventos en barco en Estambul</a></li><li><a href="private-yachts-istanbul-es.html">Yates de particulares</a></li><li><a href="weather-es.html">Tiempo</a></li><li><a href="coves-es.html">Calas</a></li><li><a href="#fiyat">Precios</a></li><li><a href="#sss">Preguntas frecuentes</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-en.html">Colaboraciones</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contacto</a></li><li><a href="credits-en.html">Créditos de las fotos</a></li><li><a href="index.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-en.html">Privacidad</a></li><li><a href="kvkk-tr.html">KVKK (turco)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones de uso</a></li></ul></div>
+    </div>
+    <p class="veri">Datos de tiempo y mar <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · Datos de calas y playas © colaboradores de <a href="https://www.openstreetmap.org">OpenStreetMap</a> · Bandera Azul: <a href="https://www.blueflag.global">FEE</a>, temporada 2026</p>
+    <div class="dip"><span>© 2026 ViraCheck · No sustituye los avisos marítimos oficiales ni el criterio del patrón.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
+  </div>
+</footer>
+
+<script>
+  // Menü: video üzerinde saydam, kaydırınca fildişi zemin.
+  var ust = document.getElementById('ust');
+  // Kaydırma başına en fazla bir kez, bir sonraki karede çalışır.
+  var menuBekliyor = false;
+  function menu() { menuBekliyor = false; ust.classList.toggle('kayik', window.scrollY > 40); }
+  addEventListener('scroll', function () { if (!menuBekliyor) { menuBekliyor = true; requestAnimationFrame(menu); } }, { passive: true }); menu();
+  // Bölümler ekrana girerken yumuşakça belirir.
+  if ('IntersectionObserver' in window) {
+    var g = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('gor'); g.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
+    document.querySelectorAll('.bel').forEach(function (el) { g.observe(el); });
+  } else document.querySelectorAll('.bel').forEach(function (el) { el.classList.add('gor'); });
+  // Hareket azaltma açıksa video durur.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.kahraman video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  }
+  // Video yalnızca açılış ekrandayken oynar; aşağıda işlemciyi ve pili yormasın.
+  var video = document.querySelector('.kahraman video');
+  if (video && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var o = video.play(); if (o && o.catch) o.catch(function () {}); } else video.pause(); });
+    }).observe(video.closest('.kahraman'));
+  }
+  // Telefon menüsü: bir bağlantıya basınca kapansın.
+  document.querySelectorAll('.mmenu a').forEach(function (l) { l.addEventListener('click', function () { l.closest('details').removeAttribute('open'); }); });
+</script>
+<script>
+  // Dil: sitede seçilen ya da okunan dil uygulamaya da geçsin. Uygulama ekranları
+  // (Kirala & Tur, Hava…) kendi dil ayarını kullanıyor; yazılmazsa siteden
+  // uygulamaya geçince ve ana sayfaya dönünce eski dile dönülüyordu.
+  (function () {
+    function dilYaz(l) {
+      if (l !== 'tr' && l !== 'en') return;
+      try {
+        var a = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}');
+        if (a.language !== l) { a.language = l; localStorage.setItem('vira.settings.v1', JSON.stringify(a)); }
+      } catch (e) {}
+    }
+    var sayfaDili = 'en';
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/(^|\/)(index-en|privacy-en|credits-en|partners-en)\.html/.test(h)) dilYaz('en');
+      else if (/(^|\/)(index|privacy-tr|kvkk-tr|kaynaklar|is-ortakligi)\.html/.test(h) && a.classList.contains('dil')) dilYaz('tr');
+      else if (/(^|\/)index\.html$/.test(h) && /T[üu]rk/.test(a.textContent)) dilYaz('tr');
+      else if (a.hasAttribute('data-app')) dilYaz(sayfaDili);
+    }, true);
+  })();
+</script>
+<a class="yapiskan-cta" id="yapiskan-cta" href="yacht-charter-es.html" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M11 3 4.5 15H11zM13 6.5 18.5 15H13z"/><path d="M3 17.5h18l-2.2 3H5.2z"/></svg><span>Alquileres y excursiones</span><small>93 destinos</small><b>→</b></a>
+<script>
+(function () {
+  var cta = document.getElementById('yapiskan-cta'), kahraman = document.querySelector('.kahraman');
+  if (!cta || !kahraman || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (g) {
+    var goster = !g[0].isIntersecting;
+    cta.classList.toggle('acik', goster);
+    cta.setAttribute('aria-hidden', String(!goster));
+    cta.tabIndex = goster ? 0 : -1;
+  }, { threshold: 0.15 }).observe(kahraman);
+})();
+</script>
+<script src="/tanitim/izleme.js" defer></script>
+</body>
+</html>
