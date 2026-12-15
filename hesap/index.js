@@ -1,8 +1,8 @@
 // Profil (sitedeki kişi simgesi buraya açılır): müşterinin yaklaşan ve geçmiş yat kiralamaları,
-// organizasyonları, onayladığı sözleşmeler ve mesajları. Hizmet veren ve yönetici panellerine
+// organizasyonları, rezervasyon özetleri ve mesajları. Hizmet veren ve yönetici panellerine
 // yalnızca sayfanın altındaki küçük bağlantılarla gidilir; profil kimseyi panele yönlendirmez.
 import { adres, SITE, siteSayfa, bosalt, cagir, cikis, durumRozeti, girisKarti, h, kullanici, onayIste, tl, ustSerit, yukleniyor } from './uyg.js';
-import { iadeBilgisi, iptalEdilebilir } from './iade.js';
+import { iadeBilgisi, iptalEdilebilir, kabulBekliyor, kabulBilgisi } from './iade.js';
 
 const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const AYLAR_UZUN = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -16,6 +16,7 @@ const listeZamani = (ms) => (ms ? new Date(ms).toLocaleDateString('tr-TR', { ...
 const bitis = (t) => t.bitisTarih || t.tarih;
 const IPTAL = new Set(['iptal', 'geri_cekildi', 'suresi_doldu']);
 
+const DIL_ADI = { en: 'İngilizce', de: 'Almanca', ru: 'Rusça', ar: 'Arapça', fa: 'Farsça', fr: 'Fransızca', es: 'İspanyolca' };
 const SVG = {
   yat: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M12 4l6 9h-6M3 16h18l-2.5 4h-13z"/></svg>',
   org: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 4.7 5.2.8-3.8 3.7.9 5.2L12 15l-4.6 2.4.9-5.2-3.8-3.7 5.2-.8z"/><path d="M5 21h14"/></svg>',
@@ -27,6 +28,7 @@ const SVG = {
   konum: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>',
   ok: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
   kilit: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  dil: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3"/></svg>',
   zil: '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
 };
 function svg(ad) {
@@ -57,8 +59,11 @@ function rezKart(r, gecmis) {
         h('li', {}, svg('takvim'), zaman),
         h('li', {}, svg('kisi'), `${t.kisi} kişi`),
         t.iskele ? h('li', {}, svg('konum'), t.iskele) : null,
+        r.rol === 'ortak' && r.musteriDili && r.musteriDili !== 'tr' ? h('li', {}, svg('dil'), h('span', {}, h('span', { metin: 'Müşterinin dili' }), ': ', h('b', { metin: DIL_ADI[r.musteriDili] ?? r.musteriDili }))) : null,
       ),
-      r.iade ? iadeBilgisi(r, r.rol) : null,
+      kabulBekliyor(r) ? kabulBilgisi(r, r.rol) : null,
+      r.iade || r.odeme?.inceleme ? iadeBilgisi(r, r.rol) : null,
+      r.rol !== 'ortak' && r.odeme?.siradaki?.kisim === 'kalan' && !r.iade ? h('p', { sinif: 'bildirim uyari', metin: `Kalan ödeme ${tl(r.odeme.siradaki.tutar)} · son gün ${uzunTarih(r.odeme.kalanSonGun)}` }) : null,
       h(
         'div',
         { sinif: 'pf-rez-alt' },
@@ -68,27 +73,14 @@ function rezKart(r, gecmis) {
           'div',
           { sinif: 'pf-rez-dug' },
           r.sohbetId ? h('a', { sinif: 'dug cizgi', href: adres(`/mesajlar#id=${encodeURIComponent(r.sohbetId)}`) }, svg('sohbet'), 'Mesajlar') : null,
-          r.belgeKodu ? h('a', { sinif: 'dug altin', href: adres(`/belge#id=${encodeURIComponent(r.id)}`) }, svg('belge'), 'Sözleşme') : null,
-          // İptal / iade: müşteri talep açar, hizmet veren bekleyen talebi yanıtlar (görünümler sözleşme sayfasında).
-          r.rol !== 'ortak' && iptalEdilebilir(r) ? h('a', { sinif: 'dug cizgi', href: adres(`/belge#id=${encodeURIComponent(r.id)}`) }, 'İptal / iade') : null,
-          r.rol === 'ortak' && r.iade?.durum === 'talep' ? h('a', { sinif: 'dug altin', href: adres(`/belge#id=${encodeURIComponent(r.id)}`) }, 'İade talebini yanıtla') : null,
-          r.iade?.belgeKodu ? h('a', { sinif: 'dug cizgi', href: adres(`/belge#id=${encodeURIComponent(r.id)}&tur=iade`) }, 'İade belgesi') : null,
+          r.rol === 'ortak' && kabulBekliyor(r) ? h('a', { sinif: 'dug altin', href: adres('/ortak') }, 'Onayla / reddet') : null,
+          r.belgeKodu ? h('a', { sinif: 'dug altin', href: adres(`/belge#id=${encodeURIComponent(r.id)}`) }, svg('belge'), 'Özet') : null,
+          // Kalan ödeme, iptal ve iade özet sayfasında yürür (iade iyzico üzerinden otomatik).
+          r.rol !== 'ortak' && r.odeme?.siradaki?.kisim === 'kalan' && !r.iade ? h('a', { sinif: 'dug altin', href: adres(`/belge#id=${encodeURIComponent(r.id)}`) }, `Kalanı öde · ${tl(r.odeme.siradaki.tutar)}`) : null,
+          r.rol !== 'ortak' && iptalEdilebilir(r) ? h('a', { sinif: 'dug cizgi', href: adres(`/belge#id=${encodeURIComponent(r.id)}`) }, 'İptal et') : null,
         ),
       ),
     ),
-  );
-}
-
-function bekleyenKart(r) {
-  const t = r.teklif;
-  return h(
-    'article',
-    { sinif: 'pf-bekleyen' },
-    h('span', { sinif: 'pf-bekleyen-ik' }, svg('zil')),
-    h('div', {}, h('b', { metin: `${t.baslik} · ${tl(t.fiyat)}` }), h('small', { metin: `${r.ortakAd} · ${uzunTarih(t.tarih)} · ${t.kisi} kişi` })),
-    r.sohbetId
-      ? h('a', { sinif: 'dug altin', href: adres(`/mesajlar#id=${encodeURIComponent(r.sohbetId)}`) }, 'İncele ve onayla', svg('ok'))
-      : null,
   );
 }
 
@@ -98,7 +90,7 @@ function sozlesmeSatiri(r) {
     'a',
     { sinif: 'pf-sozlesme', href: adres(`/belge#id=${encodeURIComponent(r.id)}`) },
     h('span', { sinif: 'pf-sozlesme-ik' }, svg('belge')),
-    h('span', { sinif: 'pf-sozlesme-ic' }, h('b', { metin: t.baslik }), h('small', { metin: `${r.rol === 'ortak' ? `Müşteri: ${r.musteriAd || '—'}` : r.ortakAd} · ${uzunTarih(t.tarih)} · onay ${gunTarih(r.onay)}` })),
+    h('span', { sinif: 'pf-sozlesme-ic' }, h('b', { metin: t.baslik }), h('small', { metin: `${r.rol === 'ortak' ? `Müşteri: ${r.musteriAd || '—'}` : r.ortakAd} · ${uzunTarih(t.tarih)} · ödeme ${gunTarih(r.onay)}` })),
     h('code', { metin: r.belgeKodu }),
     h('span', { sinif: 'pf-sozlesme-ok' }, svg('ok')),
   );
@@ -125,7 +117,7 @@ async function ana() {
   const kap = bosalt(document.getElementById('ana'));
   if (!k) {
     kap.append(
-      h('section', { sinif: 'kart koyu pf-giris' }, h('span', { sinif: 'etiket', metin: 'Hesabım' }), h('h1', {}, 'Kiralamalarınız, ', h('em', { sinif: 'altin', metin: 'tek yerde.' })), h('p', { metin: 'Yaklaşan ve geçmiş yat kiralamalarınız, organizasyonlarınız, onayladığınız sözleşmeler ve yat sahipleriyle mesajlarınız burada. Şifre oluşturmanız gerekmez.' })),
+      h('section', { sinif: 'kart koyu pf-giris' }, h('span', { sinif: 'etiket', metin: 'Hesabım' }), h('h1', {}, 'Kiralamalarınız, ', h('em', { sinif: 'altin', metin: 'tek yerde.' })), h('p', { metin: 'Yaklaşan ve geçmiş yat kiralamalarınız, organizasyonlarınız, rezervasyon özetleriniz ve yat sahipleriyle mesajlarınız burada. Şifre oluşturmanız gerekmez.' })),
       girisKarti('Profilinizi görmek için giriş yapın.'),
     );
     return;
@@ -143,8 +135,8 @@ async function ana() {
 
   // Hesap bir yat sahibine bağlıysa iki taraf var: kiralayan olarak ve yat sahibi olarak.
   const TARAF = {
-    musteri: { rezervasyonlar: p.rezervasyonlar.map((x) => ({ ...x, rol: 'musteri' })), sohbetler: p.sohbetler, bekleyen: p.bekleyen },
-    ortak: p.ortak ? { rezervasyonlar: p.ortak.rezervasyonlar.map((x) => ({ ...x, rol: 'ortak' })), sohbetler: p.ortak.sohbetler, bekleyen: [], bekleyenSayi: p.ortak.bekleyen } : null,
+    musteri: { rezervasyonlar: p.rezervasyonlar.map((x) => ({ ...x, rol: 'musteri' })), sohbetler: p.sohbetler },
+    ortak: p.ortak ? { rezervasyonlar: p.ortak.rezervasyonlar.map((x) => ({ ...x, rol: 'ortak' })), sohbetler: p.ortak.sohbetler, onayBekleyen: p.ortak.onayBekleyen ?? 0 } : null,
   };
   const ROL_ANAHTARI = 'vc.profil.rol';
   let rol = 'musteri';
@@ -195,17 +187,14 @@ async function ana() {
         sayi(yaklasan.length, 'Yaklaşan', 'yaklasan'),
         sayi(gecmisYat.length, ortakMi ? 'Geçmiş kiralama' : 'Geçmiş kiralama', 'kiralamalar'),
         sayi(organizasyonlar.length, 'Organizasyon', 'organizasyonlar'),
-        sayi(sozlesmeler.length, 'Sözleşme', 'sozlesmeler'),
+        sayi(sozlesmeler.length, 'Belge', 'sozlesmeler'),
       ),
     ),
   );
 
-  // Onay bekleyen teklifler (varsa en üstte)
-  if (ortakMi && p.bekleyenSayi) {
-    kap.append(h('p', { sinif: 'pf-not' }, svg('zil'), `${p.bekleyenSayi} teklifiniz müşterinin onayını bekliyor. Onaylanınca burada ve sözleşmelerde görünür.`));
-  }
-  if (p.bekleyen.length) {
-    kap.append(h('section', { sinif: 'pf-bekleyenler' }, h('span', { sinif: 'etiket', metin: 'Onayınızı bekliyor' }), ...p.bekleyen.map(bekleyenKart)));
+  // Onayınızı bekleyen kiralamalar (yat sahibi tarafı, varsa en üstte)
+  if (ortakMi && p.onayBekleyen) {
+    kap.append(h('p', { sinif: 'pf-not' }, svg('zil'), `${p.onayBekleyen} kiralama onayınızı bekliyor. Süre içinde onaylamazsanız ödeme müşteriye iade edilir. `, h('a', { href: adres('/ortak'), metin: 'Onayla / reddet' })));
   }
 
   // Sekmeler
@@ -213,7 +202,7 @@ async function ana() {
     ['yaklasan', 'Yaklaşan', yaklasan.length],
     ['kiralamalar', 'Geçmiş kiralamalar', gecmisYat.length],
     ['organizasyonlar', 'Organizasyonlar', organizasyonlar.length],
-    ['sozlesmeler', 'Sözleşmeler', sozlesmeler.length],
+    ['sozlesmeler', 'Belgeler', sozlesmeler.length],
     ['mesajlar', 'Mesajlar', okunmamis],
   ];
   const sekmeEl = h('nav', { sinif: 'pf-sekmeler', role: 'tablist' }, ...SEKMELER.map(([id, yazi, n]) => h('a', { href: `#${id}`, role: 'tab', 'data-sekme': id }, yazi, n ? h('span', { sinif: id === 'mesajlar' ? 'gk-sayi' : 'pf-sekme-sayi', metin: String(n) }) : null)));
@@ -225,17 +214,17 @@ async function ana() {
     : h('a', { sinif: 'dug altin', href: siteSayfa('sahibinden-yat.html#tekneler') }, 'Yatlara göz at', svg('ok'));
   const B = ortakMi
     ? {
-        yaklasan: ['Yaklaşan rezervasyonunuz yok', 'Müşteri teklifinizi onayladığında rezervasyon burada görünür.'],
-        kiralamalar: ['Henüz geçmiş kiralama yok', 'Gerçekleşen kiralamalarınız sözleşmeleriyle birlikte burada saklanır.'],
+        yaklasan: ['Yaklaşan rezervasyonunuz yok', 'Müşteri ilanınızdan kiralayıp ödediğinde rezervasyon burada görünür.'],
+        kiralamalar: ['Henüz geçmiş kiralama yok', 'Gerçekleşen kiralamalarınız özetleriyle birlikte burada saklanır.'],
         organizasyonlar: ['Henüz organizasyon yok', 'Onaylanan organizasyon rezervasyonlarınız burada listelenir.'],
-        sozlesmeler: ['Onaylanmış sözleşme yok', 'Müşterinin onayladığı sözleşmeler burada saklanır; istediğiniz zaman açıp yazdırabilirsiniz.'],
+        sozlesmeler: ['Henüz belge yok', 'Ödenen her rezervasyonun numaralı özeti burada saklanır; istediğiniz zaman açıp yazdırabilirsiniz.'],
         mesajlar: ['Henüz mesaj yok', 'Müşteriler yatınızın sayfasından yazdığında mesajlar burada görünür.'],
       }
     : {
-        yaklasan: ['Yaklaşan rezervasyonunuz yok', 'Bir yat seçip tarihinizi yazın; yat sahibiyle anlaştığınızda sözleşmeyi onaylarsınız ve rezervasyonunuz burada görünür.'],
-        kiralamalar: ['Henüz geçmiş kiralamanız yok', 'Tamamlanan yat kiralamalarınız sözleşmeleriyle birlikte burada saklanır.'],
-        organizasyonlar: ['Henüz organizasyonunuz yok', 'Teknede doğum günü, evlilik teklifi gibi organizasyonlarınız burada listelenir.'],
-        sozlesmeler: ['Onaylanmış sözleşmeniz yok', 'Yat sahibinin teklifini onayladığınızda sözleşmeniz burada saklanır; istediğiniz zaman açıp yazdırabilirsiniz.'],
+        yaklasan: ['Yaklaşan rezervasyonunuz yok', 'Bir yat seçin, tarihinizi ve saatinizi belirleyip kiralayın; rezervasyonunuz burada görünür.'],
+        kiralamalar: ['Henüz geçmiş kiralamanız yok', 'Tamamlanan yat kiralamalarınız özetleriyle birlikte burada saklanır.'],
+        organizasyonlar: ['Henüz organizasyonunuz yok', 'Yatta doğum günü, evlilik teklifi gibi organizasyonlarınız burada listelenir.'],
+        sozlesmeler: ['Henüz belgeniz yok', 'Kiraladığınız her rezervasyonun numaralı özeti burada saklanır; istediğiniz zaman açıp yazdırabilirsiniz.'],
         mesajlar: ['Henüz mesajınız yok', 'Bir yatın sayfasında tarih seçip yat sahibine yazabilirsiniz.'],
       };
   const izgara = (liste, gecmisMi) => h('div', { sinif: 'pf-izgara' }, ...liste.map((r) => rezKart(r, gecmisMi)));
@@ -244,7 +233,7 @@ async function ana() {
     kiralamalar: () => (gecmisYat.length ? izgara(gecmisYat, true) : bos('yat', ...B.kiralamalar)),
     organizasyonlar: () => (organizasyonlar.length ? izgara(organizasyonlar, false) : bos('org', ...B.organizasyonlar, ortakMi ? null : h('a', { sinif: 'dug cizgi', href: siteSayfa('istanbul-organizasyon.html#paketler') }, 'Organizasyonlara bak', svg('ok')))),
     sozlesmeler: () => (sozlesmeler.length
-      ? h('div', { sinif: 'pf-liste' }, h('p', { sinif: 'pf-not' }, svg('kilit'), ortakMi ? 'Müşterinin onayladığı sözleşmeler numaralıdır ve değiştirilemez.' : 'Onayladığınız sözleşmeler numaralıdır ve değiştirilemez. Ödemeyi yalnızca sözleşmede yazan hesaba yapın.'), ...sozlesmeler.map(sozlesmeSatiri))
+      ? h('div', { sinif: 'pf-liste' }, h('p', { sinif: 'pf-not' }, svg('kilit'), ortakMi ? 'Rezervasyon özetleri numaralıdır ve değiştirilemez.' : 'Rezervasyon özetleri numaralıdır ve değiştirilemez. Ödeme yalnızca site üzerinden, iyzico ile yapılır; başka bir hesaba para göndermeyin.'), ...sozlesmeler.map(sozlesmeSatiri))
       : bos('belge', ...B.sozlesmeler)),
     mesajlar: () => (p.sohbetler.length
       ? h('div', { sinif: 'pf-liste' }, ...p.sohbetler.map(sohbetSatiri), h('a', { sinif: 'dug cizgi pf-tum', href: adres('/mesajlar') }, 'Bütün mesajlar', svg('ok')))
@@ -295,14 +284,14 @@ async function ana() {
     h(
       'footer',
       { sinif: 'pf-hesap' },
-      h('div', {}, h('b', { metin: 'Hesap' }), h('p', { metin: 'Google hesabınızla giriş yapıyorsunuz. Yat sahiplerine yalnızca adınız görünür; e-postanız yalnızca onayladığınız sözleşmede yer alır.' })),
+      h('div', {}, h('b', { metin: 'Hesap' }), h('p', { metin: 'Google hesabınızla giriş yapıyorsunuz. Yat sahiplerine yalnızca adınız görünür; e-postanız yalnızca kiraladığınız rezervasyonun özetinde yer alır.' })),
       h(
         'div',
         { sinif: 'pf-hesap-dug' },
         h('a', { href: siteSayfa('kvkk-tr.html'), metin: 'Kişisel veriler' }),
         ...paneller,
         h('button', { sinif: 'dug cizgi', type: 'button', metin: 'Çıkış yap', onclick: async (e) => {
-          if (await onayIste(e.currentTarget, { soru: 'Hesabınızdan çıkış yapılsın mı?', aciklama: 'Hesabım ve yat sayfalarındaki sohbetler bu cihazda kapanır. Mesajlarınız ve sözleşmeleriniz silinmez; yeniden giriş yapınca hepsi yerinde olur.', evet: 'Evet, çıkış yap' })) {
+          if (await onayIste(e.currentTarget, { soru: 'Hesabınızdan çıkış yapılsın mı?', aciklama: 'Hesabım ve yat sayfalarındaki sohbetler bu cihazda kapanır. Mesajlarınız ve rezervasyonlarınız silinmez; yeniden giriş yapınca hepsi yerinde olur.', evet: 'Evet, çıkış yap' })) {
             await cikis();
             location.reload();
           }

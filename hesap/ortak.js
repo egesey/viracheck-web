@@ -1,6 +1,8 @@
-// Hizmet veren paneli: ödenecek komisyon, mesajlar, bağlantıyla teklif, rezervasyonlar, rezervasyon bazında komisyonlar.
-import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, islemDugmesi, kullanici, onayIste, tl, ustSerit, yukleniyor, zaman } from './uyg.js';
-import { bugun, teklifFormu } from './teklif-formu.js';
+// Hizmet veren paneli: onay bekleyen kiralamalar, kazançlar (iyzico'da bekleyen / aktarılan), mesajlar, rezervasyonlar.
+// Müşteri ilandaki fiyatla doğrudan kiralar ve öder; hizmet veren 24 saat içinde onaylar ya da reddeder.
+// Ödemeler iyzico'dan alınır; komisyon aktarımda otomatik düşülür, hizmet verenin ayrıca ödeyeceği bir şey yoktur.
+import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, tl, ustSerit, yukleniyor, zaman } from './uyg.js';
+import { iadeBilgisi, iadeDugmeleri, kabulBekliyor, kabulBilgisi } from './iade.js';
 
 
 async function ana() {
@@ -29,16 +31,17 @@ async function ana() {
       h(
         'div',
         { sinif: 'izgara-3' },
-        h('div', {}, h('span', { sinif: 'etiket', metin: 'Ödenecek komisyon' }), h('p', { sinif: 'tutar', id: 'komisyon-borc', metin: tl(v.komisyonToplam?.odenecek ?? 0) })),
-        h('div', {}, h('span', { sinif: 'etiket', metin: 'Komisyon' }), h('p', { sinif: 'tutar', metin: `%${(o.komisyonBp / 100).toLocaleString('tr-TR')}` })),
-        h('div', {}, h('span', { sinif: 'etiket', metin: 'Ödeme hesabı' }), h('p', { sinif: 'tutar', metin: o.ibanSon4 ? `••••${o.ibanSon4}` : '—' })),
+        h('div', {}, h('span', { sinif: 'etiket', metin: 'iyzico’da bekleyen' }), h('p', { sinif: 'tutar', id: 'kazanc-bekleyen', metin: tl(v.kazancToplam?.bekleyen ?? 0) })),
+        h('div', {}, h('span', { sinif: 'etiket', metin: 'Hesabınıza aktarılan' }), h('p', { sinif: 'tutar', id: 'kazanc-aktarilan', metin: tl(v.kazancToplam?.aktarilan ?? 0) })),
+        h('div', {}, h('span', { sinif: 'etiket', metin: 'Ödeme hesabı' }), h('p', { sinif: 'tutar', metin: o.odemeHesabi ? `iyzico · ••••${o.ibanSon4 ?? ''}` : 'Tanımlı değil' })),
       ),
-      h('p', { sinif: 'kucuk', metin: `Komisyon, müşteri sözleşmeyi onayladığında o rezervasyon için yazılır. ViraCheck her rezervasyon için fatura keser; havalede açıklamaya iş ortağı numaranızı yazın: ${o.id}` }),
+      h('p', { sinif: 'kucuk', metin: `Müşteri ilandaki fiyatı kiralarken kartla, iyzico üzerinden öder. Para hizmet tamamlanana kadar iyzico’da güvencede bekler; hizmetten 24 saat sonra %${(o.komisyonBp / 100).toLocaleString('tr-TR')} ViraCheck komisyonu düşülerek hesabınıza aktarılır. Ayrıca komisyon ödemezsiniz.` }),
     ),
   );
-  if (!o.dogrulandi) kap.append(h('p', { sinif: 'bildirim uyari', metin: 'Hesabınız henüz doğrulanmadı. Doğrulama tamamlanınca teklif oluşturabilirsiniz.' }));
-  if (!o.aktif) kap.append(h('p', { sinif: 'bildirim uyari', metin: 'İlanınız şu an pasif; teklif oluşturamazsınız.' }));
-  if (!v.hizmetler.length) kap.append(h('p', { sinif: 'bildirim uyari', metin: 'Henüz tanımlı bir tekneniz ya da hizmetiniz yok. ViraCheck ruhsat bilgilerini görüp ekleyince buradan teklif oluşturabilirsiniz.' }));
+  if (!o.odemeHesabi) kap.append(h('p', { sinif: 'bildirim uyari', metin: 'Ödeme hesabınız (iyzico alt üye işyeri) henüz tanımlanmadı; tanımlanana kadar ilanlarınız kiralanamaz. Bilgilerinizi ViraCheck’e iletin; hesabınız panelden açılır.' }));
+  if (!o.dogrulandi) kap.append(h('p', { sinif: 'bildirim uyari', metin: 'Hesabınız henüz doğrulanmadı. Doğrulama tamamlanınca ilanlarınız kiralanabilir.' }));
+  if (!o.aktif) kap.append(h('p', { sinif: 'bildirim uyari', metin: 'İlanınız şu an pasif; kiralanamaz.' }));
+  if (!v.hizmetler.length) kap.append(h('p', { sinif: 'bildirim uyari', metin: 'Henüz tanımlı bir tekneniz ya da hizmetiniz yok. ViraCheck ruhsat bilgilerini görüp ekleyince ilanınız yayına alınır.' }));
 
   // ---------------------------------------------------------- mesajlar
   kap.append(
@@ -46,86 +49,92 @@ async function ana() {
       'section',
       { sinif: 'kart' },
       h('span', { sinif: 'etiket', metin: 'Müşteri mesajları' }),
-      h('p', { metin: 'Müşteriler ilanınızdan size site üzerinden yazar. Anlaştığınızda teklifi sohbetin içinden gönderin; müşteri belgeyi orada onaylar.' }),
+      h('p', { metin: 'Müşteriler ilanınızdaki soruları size site üzerinden yazar. Kiralama ilandaki fiyatla yapılır; yeni bir kiralama geldiğinde 24 saat içinde onaylamanız gerekir.' }),
       h('div', { sinif: 'dugmeler' }, h('a', { sinif: 'dug altin', href: adres('/mesajlar'), metin: 'Mesajlara git' })),
     ),
   );
 
-  // ---------------------------------------------------------- yeni teklif (bağlantıyla)
-  const sonuc = h('div');
-  const form = teklifFormu(o, v.hizmetler, {
-    async olustu(s, veri) {
-      bosalt(sonuc);
-      const link = `${adres('/teklif')}#k=${s.kod}`;
-      const kutu = h('input', { type: 'text', readonly: true, value: link });
-      sonuc.append(
-        h(
-          'section',
-          { sinif: 'kart' },
-          h('span', { sinif: 'etiket', metin: 'Teklif hazır' }),
-          h('p', { sinif: 'bildirim tamam', metin: `${veri.baslik} için teklif hazır (${s.gecerlilikSaat} saat geçerli). Bağlantı güvenlik için yalnızca şimdi gösterilir; kopyalayıp müşterinize iletin.` }),
-          h('div', { sinif: 'baglanti' }, kutu, h('button', { sinif: 'dug', type: 'button', metin: 'Kopyala', onclick: async (e) => { try { await navigator.clipboard.writeText(link); e.target.textContent = 'Kopyalandı'; } catch { kutu.select(); } } })),
-        ),
-      );
-      sonuc.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      listeYenile();
-    },
-  });
-  const formKart = h(
-    'details',
-    { sinif: 'kart acilir' },
-    h('summary', {}, h('span', { sinif: 'etiket', metin: 'Bağlantıyla teklif' }), h('h2', { metin: 'Site dışından gelen müşteriye teklif' })),
-    h('p', { sinif: 'soluk', metin: 'Müşteriniz sizinle site üzerinden yazışmıyorsa teklifi burada oluşturup bağlantısını iletebilirsiniz. Mümkünse sohbetten teklif gönderin; yazışma ve belge aynı yerde kayıtlı kalır.' }),
-    form.el,
-  );
-  kap.append(formKart, sonuc);
-
   // ---------------------------------------------------------- liste ve hareketler
+  const onayKap = h('div');
   const listeKap = h('section', { sinif: 'kart' });
   const hareketKap = h('section', { sinif: 'kart' });
-  kap.append(listeKap, hareketKap);
+  kap.append(onayKap, listeKap, hareketKap);
+
+  // İşlem görünümleri (red, iptal) ilgili kartın altında açılır.
+  function acici(yer) {
+    return (baslik) => {
+      const ic = h('div', {}, yukleniyor());
+      bosalt(yer).append(h('div', { sinif: 'iade-alan-bas' }, h('b', { metin: baslik }), h('button', { sinif: 'dug cizgi', type: 'button', metin: 'Kapat', onclick: () => bosalt(yer) })), ic);
+      yer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return ic;
+    };
+  }
+
+  function onayCiz(veri) {
+    bosalt(onayKap);
+    const bekleyen = veri.rezervasyonlar.filter(kabulBekliyor);
+    if (!bekleyen.length) return;
+    const kart = h('section', { sinif: 'kart onay-kart' }, h('span', { sinif: 'etiket', metin: `Onayınızı bekleyen kiralamalar (${bekleyen.length})` }), h('p', { sinif: 'soluk', metin: 'Müşteri ödemeyi yaptı. Süre içinde onaylamazsanız ödemenin tamamı müşteriye otomatik iade edilir.' }));
+    for (const r of bekleyen) {
+      const alan = h('div', { sinif: 'iade-alan' });
+      const t = r.teklif;
+      kart.append(
+        h(
+          'div',
+          { sinif: 'onay-bekleyen' },
+          h('b', { metin: t.baslik }),
+          h('p', { sinif: 'soluk kucuk', metin: `${hizmetZamani(t)}${t.kisi ? ` · ${t.kisi} kişi` : ''} · ${tl(t.fiyat)}` }),
+          kabulBilgisi(r, 'ortak'),
+          h('div', { sinif: 'dugmeler' }, ...iadeDugmeleri(r, 'ortak', { ac: acici(alan), yenile: listeYenile, hataKap: alan }), r.sohbetId ? h('a', { sinif: 'dug cizgi', href: adres(`/mesajlar#id=${encodeURIComponent(r.sohbetId)}`), metin: 'Müşteriye yaz' }) : null, h('a', { href: adres(`/belge#id=${encodeURIComponent(r.id)}`), metin: 'Rezervasyon özeti' })),
+          alan,
+        ),
+      );
+    }
+    onayKap.append(kart);
+  }
 
   function listeCiz(veri) {
-    bosalt(listeKap).append(h('span', { sinif: 'etiket', metin: 'Teklifler ve rezervasyonlar' }));
-    if (!veri.rezervasyonlar.length) return listeKap.append(h('p', { sinif: 'soluk', metin: 'Henüz teklif yok.' }));
+    onayCiz(veri);
+    bosalt(listeKap).append(h('span', { sinif: 'etiket', metin: 'Rezervasyonlar' }));
+    if (!veri.rezervasyonlar.length) return listeKap.append(h('p', { sinif: 'soluk', metin: 'Henüz rezervasyon yok.' }));
+    const alan = h('div', { sinif: 'iade-alan' });
     const govde = h('tbody');
     for (const r of veri.rezervasyonlar) {
       const islem = h('td', { sinif: 'sag' });
-      if (r.durum === 'teklif') islem.append(islemDugmesi('Geri çek', 'cizgi', async (d) => { if (await onayIste(d, { soru: 'Teklif geri çekilsin mi?', aciklama: 'Müşteri bu teklifi artık onaylayamaz.', evet: 'Evet, geri çek', tehlike: true })) { await cagir('o.geriCek', { id: r.id }); listeYenile(); } }, listeKap));
-      if (r.belgeKodu) islem.append(' ', h('a', { href: adres(`/belge#id=${encodeURIComponent(r.id)}`), metin: 'Belge' }));
-      if (r.iade?.durum === 'talep') islem.append(' ', h('a', { sinif: 'dug altin', href: adres(`/belge#id=${encodeURIComponent(r.id)}`), metin: 'İade talebini yanıtla' }));
-      if (r.iade?.durum === 'onaylandi') islem.append(' ', h('a', { href: adres(`/belge#id=${encodeURIComponent(r.id)}`), metin: 'İadeyi yaptım' }));
-      if (r.iade?.belgeKodu) islem.append(' ', h('a', { href: adres(`/belge#id=${encodeURIComponent(r.id)}&tur=iade`), metin: 'İade belgesi' }));
-      if ((r.durum === 'onaylandi' || r.durum === 'odeme_bildirildi') && !r.iade) islem.append(' ', islemDugmesi('Ödeme geldi', '', async () => { await cagir('o.odemeAlindi', { id: r.id }); listeYenile(); }, listeKap));
-      if (r.durum === 'odeme_alindi' && r.teklif.tarih <= bugun()) islem.append(' ', islemDugmesi('Tamamlandı', 'cizgi', async () => { await cagir('o.tamamla', { id: r.id }); listeYenile(); }, listeKap));
+      if (r.durum === 'teklif') continue;
+      if (r.belgeKodu || r.odeme?.odenen) islem.append(h('a', { href: adres(`/belge#id=${encodeURIComponent(r.id)}`), metin: 'Özet' }));
+      if (!kabulBekliyor(r)) islem.append(' ', ...iadeDugmeleri(r, 'ortak', { ac: acici(alan), yenile: listeYenile, hataKap: alan }));
       govde.append(
         h(
           'tr',
           {},
           h('td', {}, h('b', { metin: r.teklif.baslik }), h('br'), h('span', { sinif: 'soluk kucuk', metin: hizmetZamani(r.teklif) })),
-          h('td', {}, durumRozeti(r)),
+          h('td', {}, durumRozeti(r), r.iade ? iadeBilgisi(r, 'ortak') : ''),
           h('td', { sinif: 'sag', metin: tl(r.teklif.fiyat) }),
-          h('td', { sinif: 'sag', metin: tl(r.teklif.komisyon) }),
+          h('td', { sinif: 'sag', metin: r.odeme?.odenen ? tl(r.odeme.odenen) : '—' }),
           islem,
         ),
       );
     }
-    listeKap.append(h('div', { sinif: 'tablo-sar' }, h('table', { sinif: 'tablo' }, h('thead', {}, h('tr', {}, h('th', { metin: 'Hizmet' }), h('th', { metin: 'Durum' }), h('th', { sinif: 'sag', metin: 'Fiyat' }), h('th', { sinif: 'sag', metin: 'Komisyon' }), h('th'))), govde)));
+    listeKap.append(h('div', { sinif: 'tablo-sar' }, h('table', { sinif: 'tablo' }, h('thead', {}, h('tr', {}, h('th', { metin: 'Hizmet' }), h('th', { metin: 'Durum' }), h('th', { sinif: 'sag', metin: 'Fiyat' }), h('th', { sinif: 'sag', metin: 'Ödenen' }), h('th'))), govde)), alan);
   }
   function hareketCiz(veri) {
-    bosalt(hareketKap).append(h('span', { sinif: 'etiket', metin: 'Komisyonlar' }));
-    const liste = veri.komisyonlar ?? [];
-    if (!liste.length) return hareketKap.append(h('p', { sinif: 'soluk', metin: 'Henüz onaylanmış rezervasyon yok.' }));
+    bosalt(hareketKap).append(h('span', { sinif: 'etiket', metin: 'Kazançlar' }));
+    const liste = veri.kazanclar ?? [];
+    if (!liste.length) return hareketKap.append(h('p', { sinif: 'soluk', metin: 'Henüz ödemesi alınmış rezervasyon yok.' }));
     const govde = h('tbody');
     for (const x of liste) {
-      const durum = x.net === 0 ? 'İptal · komisyon yok' : x.odendi ? `Ödendi${x.faturaNo ? ` · fatura ${x.faturaNo}` : ''}` : 'Ödenecek';
-      govde.append(h('tr', {}, h('td', { metin: x.baslik }), h('td', { metin: x.tarih ?? '' }), h('td', { sinif: 'sag', metin: tl(x.net) + (x.iade ? ` (iade −${tl(x.iade)})` : '') }), h('td', { metin: durum })));
+      const durum = x.durum === 'iptal' && !x.pay ? 'İptal · tamamı müşteriye iade' : x.aktarildi ? (x.durum === 'iptal' ? 'İptal · kalan size aktarıldı' : 'Aktarıldı') : x.durum === 'iptal' ? 'İptal · iade' : x.aktarim ? `iyzico’da · ${zaman(x.aktarim)} aktarılır` : 'iyzico’da bekliyor';
+      govde.append(h('tr', {}, h('td', { metin: x.baslik }), h('td', { metin: x.tarih ?? '' }), h('td', { sinif: 'sag', metin: tl(x.odenen) }), h('td', { sinif: 'sag', metin: tl(x.komisyon) }), h('td', { sinif: 'sag' }, h('b', { metin: tl(x.pay) })), h('td', { metin: durum })));
     }
-    hareketKap.append(h('div', { sinif: 'tablo-sar' }, h('table', { sinif: 'tablo' }, h('thead', {}, h('tr', {}, h('th', { metin: 'Rezervasyon' }), h('th', { metin: 'Tarih' }), h('th', { sinif: 'sag', metin: 'Komisyon' }), h('th', { metin: 'Durum' }))), govde)));
+    hareketKap.append(
+      h('div', { sinif: 'tablo-sar' }, h('table', { sinif: 'tablo' }, h('thead', {}, h('tr', {}, h('th', { metin: 'Rezervasyon' }), h('th', { metin: 'Tarih' }), h('th', { sinif: 'sag', metin: 'Ödenen' }), h('th', { sinif: 'sag', metin: 'Komisyon' }), h('th', { sinif: 'sag', metin: 'Size' }), h('th', { metin: 'Durum' }))), govde)),
+    );
   }
   async function listeYenile() {
     const y = await cagir('o.benim');
-    document.getElementById('komisyon-borc').textContent = tl(y.komisyonToplam?.odenecek ?? 0);
+    document.getElementById('kazanc-bekleyen').textContent = tl(y.kazancToplam?.bekleyen ?? 0);
+    document.getElementById('kazanc-aktarilan').textContent = tl(y.kazancToplam?.aktarilan ?? 0);
     listeCiz(y);
     hareketCiz(y);
   }

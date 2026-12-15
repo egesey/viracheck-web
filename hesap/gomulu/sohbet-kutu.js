@@ -8,9 +8,8 @@
 //
 // Hâller: giriş/ilk mesaj (talep + mesaj → s.baslat) · sohbet (mesajlar, teklif kartları, ödeme adımları)
 // · sözleşme (teklifin tamamı ve onay; kutunun içinde tam görünüm, açılır pencere yok) · kendi ilanı.
-import { adres, auth, bosalt, cagir, durumRozeti, googleGiris, h, hizmetZamani, kullanici, hesapIleGiris, onayIste, sessizOturum, telefonKarti, tl } from '../uyg.js';
-import { onayKarti, teklifKartlari } from '../teklif-gorunum.js';
-import { EK_ORG_YAZI, EK_YAZI } from './sohbet-dil.js';
+import { adres, auth, bosalt, cagir, durumRozeti, googleGiris, h, hizmetZamani, kullanici, hesapIleGiris, sessizOturum, telefonKarti, tl } from '../uyg.js';
+import { EK_ORG_YAZI, EK_YAZI, KIRALA_ORG, KIRALA_YAZI } from './sohbet-dil.js';
 
 const ARALIK = 4000;
 const YAZI = {
@@ -32,12 +31,13 @@ const YAZI = {
     kuralGirisli: 'Yat sahibine yalnızca adınız görünür. Telefon, IBAN, e-posta ve bağlantı paylaşılamaz.',
     kuralGirissiz: 'Google ile tek dokunuşla giriş; şifre yok. Yat sahibine yalnızca adınız görünür, telefon ve e-postanız paylaşılmaz.',
     yazYer: 'Mesajınızı yazın…', mesaj: 'Mesaj', gonder: 'Gönder',
-    kuralSohbet: 'Telefon, IBAN, e-posta ve bağlantı paylaşılamaz. Ödeme bilgisi yalnızca onayladığınız sözleşmede yer alır.',
+    kuralSohbet: 'Telefon, IBAN, e-posta, bağlantı ve site dışı ödeme teklifi paylaşılamaz. Ödeme yalnızca ViraCheck üzerinden, iyzico güvencesiyle yapılır.',
     talep: 'Talep', gecersiz: 'Bu teklif artık geçerli değil.', incele: 'Sözleşmeyi incele ve onayla',
-    odedim: 'Ödemeyi yaptım', odediniz: { soru: 'Ödemeyi yaptınız mı?', aciklama: 'Yalnızca sözleşmede yazan, doğrulanmış hesaba yapılan ödemeyi bildirin.', evet: 'Evet, ödedim' }, sozlesmeAc: 'Sözleşmeyi aç',
+    kalanOde: 'Kalanı öde', sozlesmeAc: 'Sözleşmeyi aç',
     teklif: 'Rezervasyon teklifi', toplam: 'Toplam', kapora: 'Kapora', acik: 'Sohbet açık',
     hazirlaniyor: 'Sözleşme hazırlanıyor…', don: 'Sohbete dön', sozlesme: 'Rezervasyon sözleşmesi', sozlesmeDil: '',
     tel: {},
+    iadeDurum: { isleniyor: 'İptal edildi · iade işleniyor', tamamlandi: 'İptal edildi · iade kartınıza yapıldı', hata: 'İptal edildi · iade ViraCheck’te' },
     iptalIade: 'İptal / iade', iadeAyrinti: 'İptal ve iade ayrıntıları',
     sizin: 'Sizin ilanınız', buSizin: 'Bu ilan sizin',
     buSizinM: 'Müşterilerinizin bu yat için yazdığı mesajları ve tekliflerinizi Mesajlar sayfasında görürsünüz.', git: 'Mesajlara git',
@@ -62,19 +62,19 @@ const YAZI = {
     kuralGirisli: 'The owner sees only your name. Phone numbers, IBANs, email addresses and links cannot be shared.',
     kuralGirissiz: 'Sign in with Google in one tap; no password. The owner sees only your name; your phone number and email are not shared.',
     yazYer: 'Write your message…', mesaj: 'Message', gonder: 'Send',
-    kuralSohbet: 'Phone numbers, IBANs, email addresses and links cannot be shared. Payment details appear only in the contract you confirm.',
+    kuralSohbet: 'Phone numbers, IBANs, email addresses, links and off-site payment offers cannot be shared. You pay only through ViraCheck, secured by iyzico.',
     talep: 'Request', gecersiz: 'This offer is no longer valid.', incele: 'Review and confirm the contract',
-    odedim: 'I have paid', odediniz: { soru: 'Have you paid?', aciklama: 'Report only a payment made into the verified account written in the contract.', evet: 'Yes, I have paid', vazgec: 'Cancel' }, sozlesmeAc: 'Open the contract',
+    kalanOde: 'Pay the balance', sozlesmeAc: 'Open the contract',
     teklif: 'Booking offer', toplam: 'Total', kapora: 'Deposit', acik: 'Chat open',
     hazirlaniyor: 'Preparing the contract…', don: 'Back to chat', sozlesme: 'Booking contract',
     sozlesmeDil: 'The contract is a legal document in Turkish, under Turkish law. Please read it carefully, using a translation tool if needed, before you confirm.',
     tel: { baslik: 'Owner’s phone', not: 'The number in your contract. Call about the meeting point, route or weather.', ara: 'Call' },
-    iadeDurum: { talep: 'Refund requested', onaylandi: 'Cancelled · refund due', yapildi: 'Owner sent the refund', tamamlandi: 'Cancelled · refunded', iadesiz: 'Cancelled · no refund', uyusmazlik: 'Under review by ViraCheck', kapandi: 'Cancelled · closed by ViraCheck' },
+    iadeDurum: { isleniyor: 'Cancelled · refund in progress', tamamlandi: 'Cancelled · refunded to your card', hata: 'Cancelled · refund being handled by ViraCheck' },
     iptalIade: 'Cancel / refund', iadeAyrinti: 'Cancellation and refund details',
     sizin: 'Your listing', buSizin: 'This listing is yours',
     buSizinM: 'You will find your guests’ messages and your offers for this yacht on the Messages page.', git: 'Go to messages',
     durum: {
-      teklif: 'Awaiting confirmation', onaylandi: 'Confirmed · awaiting payment', odeme_bildirildi: 'Guest reported payment',
+      teklif: 'Awaiting confirmation', onaylandi: 'Deposit paid · balance due', odeme_bildirildi: 'Guest reported payment',
       odeme_alindi: 'Payment received', tamamlandi: 'Completed', iptal: 'Cancelled', geri_cekildi: 'Offer withdrawn', suresi_doldu: 'Offer expired',
     },
     // Sunucunun Türkçe hata yazıları; bilinmeyen bir yazı olduğu gibi gösterilir.
@@ -95,7 +95,7 @@ const YAZI = {
       'Süre 1 ile 24 saat arasında olmalı.': 'Duration must be between 1 and 24 hours.',
       'Kişi sayısı geçersiz.': 'Invalid number of guests.',
     },
-    engel: 'For your safety, phone numbers, IBANs, card numbers, email addresses and links cannot be shared in messages. Payment details appear only in the confirmed booking document.',
+    engel: 'For your safety, phone numbers, IBANs, card numbers, email addresses, links and off-site payment offers cannot be shared in messages. You pay only through ViraCheck, secured by iyzico.',
   },
 };
 // Organizasyon sayfalarında (karsi: 'organizator') karşı taraf yat sahibi değil, organizatördür.
@@ -107,7 +107,7 @@ const ORG_YAZI = {
     karsilama: (ad) => `Merhaba! ${ad} hakkında merak ettiğiniz her şeyi buradan sorabilirsiniz. Tarih ve kişi sayınızı seçip yazın; uygunluğu ve kesin fiyatı size teklif olarak göndereyim.`,
     kuralGirisli: 'Organizatöre yalnızca adınız görünür. Telefon, IBAN, e-posta ve bağlantı paylaşılamaz.',
     kuralGirissiz: 'Google ile tek dokunuşla giriş; şifre yok. Organizatöre yalnızca adınız görünür, telefon ve e-postanız paylaşılmaz.',
-    tel: { baslik: 'Organizatörün telefonu', not: 'Sözleşmedeki numara. Kurulum, tema ve saat için arayabilirsiniz.' },
+    tel: { baslik: 'Organizatörün telefonu', not: 'Rezervasyonunuz için kayıtlı numara. Kurulum, tema ve saat için arayabilirsiniz.' },
     buSizinM: 'Müşterilerinizin bu organizasyon için yazdığı mesajları ve tekliflerinizi Mesajlar sayfasında görürsünüz.',
   },
   en: {
@@ -122,9 +122,14 @@ const ORG_YAZI = {
   },
 };
 // Ek diller: İngilizcenin üstüne (eksik anahtar İngilizce görünür).
-for (const [d, y] of Object.entries(EK_YAZI)) YAZI[d] = { ...YAZI.en, ...y, odediniz: { ...YAZI.en.odediniz, ...y.odediniz } };
+for (const [d, y] of Object.entries(EK_YAZI)) YAZI[d] = { ...YAZI.en, ...y };
 for (const [d, y] of Object.entries(EK_ORG_YAZI)) ORG_YAZI[d] = y;
+// Doğrudan kiralama yazıları (teklif/sözleşme yok) en son uygulanır.
+for (const [d, y] of Object.entries(KIRALA_YAZI)) YAZI[d] = { ...YAZI[d], ...y };
+for (const [d, y] of Object.entries(KIRALA_ORG)) ORG_YAZI[d] = { ...ORG_YAZI[d], ...y };
 let L = YAZI.tr;
+/** Kartın durum yazısı bu dilde: iade > hizmet verenin onayı bekleniyor > durum. */
+const durumYazisi = (t) => (t.iade ? L.iadeDurum?.[t.iade.durum] ?? t.durumYazi : t.durum === 'odeme_alindi' && t.odeme?.kabul?.durum === 'bekliyor' ? L.onayBekliyor : L.durum[t.durum] ?? t.durumYazi);
 let DIL = 'tr';
 /** Rezervasyon sitesine bağlantı: kutunun diliyle açılır (?dil=). */
 const git = (yol) => { const u = new URL(adres(yol)); u.searchParams.set('dil', DIL); return u.href; };
@@ -326,44 +331,25 @@ export async function kur(el, s) {
       if (!t) return kart.append(h('p', { sinif: 'soluk', metin: L.gecersiz }));
       const tk = t.teklif;
       const dug = h('div', { sinif: 'kart-dug' });
-      if (t.durum === 'teklif') dug.append(h('button', { sinif: 'altin-dug', type: 'button', onclick: () => sozlesme(tid) }, svg('belge'), L.incele));
-      if (t.durum === 'onaylandi' && !t.iade) dug.append(adim(L.odedim, 'm.odemeBildir', tid, L.odediniz));
-      // İptal / iade adımları sözleşme sayfasında (rezervasyon sitesi) yürür; kutu durumu gösterir ve oraya götürür.
-      if (t.iade || (['onaylandi', 'odeme_bildirildi', 'odeme_alindi'].includes(t.durum) && t.belgeVar)) {
+      // İptal ve iade rezervasyon özeti sayfasında (Hesabım) yürür; kutu durumu gösterir ve oraya götürür.
+      if (t.iade || (['onaylandi', 'odeme_alindi'].includes(t.durum) && t.belgeVar && !t.odeme?.aktarildi)) {
         dug.append(h('a', { sinif: 'cizgi-dug', href: git(`/belge#id=${encodeURIComponent(tid)}`) }, t.iade ? L.iadeAyrinti : L.iptalIade));
       }
       if (t.belgeVar) dug.append(h('a', { sinif: 'cizgi-dug', href: git(`/belge#id=${encodeURIComponent(tid)}`) }, svg('belge'), L.sozlesmeAc));
       kart.append(
-        h('div', { sinif: 'teklif-bas' }, h('span', { sinif: 'etiket', metin: L.teklif }), durumRozeti({ durum: t.durum, iade: t.iade }, t.iade ? L.iadeDurum?.[t.iade.durum] ?? t.durumYazi : L.durum[t.durum] ?? t.durumYazi)),
+        h('div', { sinif: 'teklif-bas' }, h('span', { sinif: 'etiket', metin: L.teklif }), durumRozeti({ durum: t.durum, iade: t.iade }, durumYazisi(t))),
         h('h3', { metin: tk.baslik }),
         h('p', { sinif: 'teklif-zaman', metin: `${zaman(tk)} · ${L.kisi(tk.kisi)} · ${tk.iskele}` }),
         h(
           'div',
           { sinif: 'teklif-tutar' },
           h('div', {}, h('small', { metin: L.toplam }), h('b', { metin: tutar(tk.fiyat) })),
-          tk.kapora ? h('div', {}, h('small', { metin: L.kapora }), h('b', { metin: tutar(tk.kapora) })) : null,
+          tk.kalan ? h('div', {}, h('small', { metin: L.kapora }), h('b', { metin: tutar(tk.kapora) })) : null,
         ),
         ...(t.ortakTelefon ? [telefonKarti(t.ortakTelefon, L.tel)] : []),
         dug,
       );
     }
-    function adim(etiket, islem, tid, soru) {
-      const d = h('button', { sinif: 'koyu-dug', type: 'button' }, svg('tik'), etiket);
-      d.addEventListener('click', async () => {
-        if (!(await onayIste(d, soru))) return;
-        d.disabled = true;
-        try {
-          await cagir(islem, { id: tid });
-          await yenile();
-        } catch (e) {
-          hata.textContent = hataYazi(e);
-          hata.hidden = false;
-          d.disabled = false;
-        }
-      });
-      return d;
-    }
-
     function ekle(m) {
       if (gorulen.has(m.id)) return;
       gorulen.add(m.id);
@@ -412,7 +398,7 @@ export async function kur(el, s) {
         x.mesajlar.forEach(ekle);
         bosalt(ciplerKap).append(...talepCipleri(x.sohbet.talep));
         const son = Object.values(teklifler).sort((a, b) => (b.olusturma ?? 0) - (a.olusturma ?? 0))[0];
-        durumYazi.textContent = son ? (son.iade ? L.iadeDurum?.[son.iade.durum] ?? son.durumYazi : L.durum[son.durum] ?? son.durumYazi) : L.acik;
+        durumYazi.textContent = son ? durumYazisi(son) : L.acik;
         if (indir || gorulen.size !== once) asagi();
         ilk = false;
       } catch {
@@ -456,32 +442,6 @@ export async function kur(el, s) {
       }
     });
     api.odaklan = () => yazi.focus({ preventScroll: true });
-
-    // ---------------------------------------------------------- 3) sözleşme (kutunun içinde tam görünüm)
-    async function sozlesme(tid) {
-      const ic = h('div', { sinif: 'sozlesme-ic' }, h('p', { sinif: 'yukleniyor', metin: L.hazirlaniyor }));
-      const geri = h('button', { sinif: 'geri', type: 'button', onclick: () => { gorunum.hidden = false; sz.remove(); asagi(); } }, svg('geri'), L.don);
-      const sz = h('div', { sinif: 'sozlesme' }, h('div', { sinif: 'sozlesme-bas' }, geri, h('span', { metin: L.sozlesme })), ic);
-      gorunum.hidden = true;
-      govde.append(sz);
-      sz.scrollTop = 0;
-      try {
-        const t = await cagir('s.teklif', { sohbetId, teklifId: tid });
-        bosalt(ic).append(...(L.sozlesmeDil ? [h('p', { sinif: 'bildirim', metin: L.sozlesmeDil })] : []), teklifKartlari(t));
-        if (t.durum === 'teklif') {
-          ic.append(
-            onayKarti(t, k, (ad) => cagir('s.onayla', { sohbetId, teklifId: tid, kosullar: true, ad }), async () => {
-              sz.remove();
-              gorunum.hidden = false;
-              await yenile();
-              asagi();
-            }),
-          );
-        }
-      } catch (e) {
-        bosalt(ic).append(h('p', { sinif: 'bildirim hata', metin: hataYazi(e) }));
-      }
-    }
   }
 
   // ------------------------------------------------------------ kendi ilanı

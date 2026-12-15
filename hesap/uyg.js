@@ -21,7 +21,9 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import { connectFunctionsEmulator, getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js';
 
-const YEREL = ['localhost', '127.0.0.1'].includes(location.hostname);
+// Yerel test: bu bilgisayar ya da aynı ağdaki telefon (özel IP). Canlı alan adında hiçbir zaman doğru olmaz.
+const YEREL = ['localhost', '127.0.0.1'].includes(location.hostname) || /^(192\.168|10)\.\d+\.\d+(\.\d+)?$/.test(location.hostname);
+const EMU = ['localhost', '127.0.0.1'].includes(location.hostname) ? '127.0.0.1' : location.hostname;
 // Apple ile giriş: Apple Developer'da Services ID ve anahtar tanımlanıp Firebase'de açılınca true yapılır.
 const APPLE_ACIK = false;
 // Herkese açık web yapılandırması (gizli değil). Sabit yazılı: bu modül ana sitedeki yat sayfalarından
@@ -42,7 +44,7 @@ export const KOK_YOL = new URL('./', import.meta.url).pathname;
 export const SITE = '/tanitim'; // hesap sitesi ana siteyle aynı alan adında (viracheck.com.tr/hesap/)
 // Ana sitedeki sayfanın seçili dildeki karşılığı: İngilizcede EN sayfalar, ek dillerde onların karşılığı
 // (index-en → index-de; diğerleri X.html → X-de.html; bkz. scripts/site-dil/diller.py).
-const EN_SAYFA = { '': 'index-en.html', 'tekne-kirala.html': 'yacht-charter.html', 'istanbul-organizasyon.html': 'boat-events-istanbul.html', 'sahibinden-yat.html': 'private-yachts-istanbul.html', 'hava.html': 'weather.html', 'koylar.html': 'coves.html', 'kvkk-tr.html': 'privacy-en.html' };
+const EN_SAYFA = { '': 'index-en.html', 'tekne-kirala.html': 'yacht-charter.html', 'istanbul-organizasyon.html': 'boat-events-istanbul.html', 'sahibinden-yat.html': 'private-yachts-istanbul.html', 'hava.html': 'weather.html', 'koylar.html': 'coves.html', 'kvkk-tr.html': 'privacy-en.html', 'rezervasyon-kosullari.html': 'booking-terms-en.html' };
 const ekDilSayfa = (en) => (en.endsWith('-en.html') ? en.slice(0, -8) : en.slice(0, -5)) + `-${DIL}.html`;
 export const siteSayfa = (dosya = '') => {
   const [ad, isaret] = dosya.split('#');
@@ -66,8 +68,8 @@ function dilSecici() {
 export const auth = getAuth(app);
 const fonksiyonlar = getFunctions(app, 'europe-west1');
 if (YEREL) {
-  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
-  connectFunctionsEmulator(fonksiyonlar, '127.0.0.1', 5001);
+  connectAuthEmulator(auth, `http://${EMU}:9099`, { disableWarnings: true });
+  connectFunctionsEmulator(fonksiyonlar, EMU, 5001);
   // Yalnız yerel test ortamında: sahte Google kimliğiyle giriş (otomatik testler için).
   window.__testGiris = (eposta, ad) =>
     signInWithCredential(auth, GoogleAuthProvider.credential(JSON.stringify({ sub: eposta, email: eposta, email_verified: true, name: ad })));
@@ -294,7 +296,7 @@ export function ustSerit(k, okunmamis) {
       dilSecici(),
       h('button', { type: 'button', metin: 'Çıkış', onclick: async (e) => {
         const d = e.currentTarget;
-        if (await onayIste(d, { soru: 'Hesabınızdan çıkış yapılsın mı?', aciklama: 'Hesabım ve yat sayfalarındaki sohbetler bu cihazda kapanır. Mesajlarınız ve sözleşmeleriniz silinmez; yeniden giriş yapınca hepsi yerinde olur.', evet: 'Evet, çıkış yap' })) {
+        if (await onayIste(d, { soru: 'Hesabınızdan çıkış yapılsın mı?', aciklama: 'Hesabım ve yat sayfalarındaki sohbetler bu cihazda kapanır. Mesajlarınız ve rezervasyonlarınız silinmez; yeniden giriş yapınca hepsi yerinde olur.', evet: 'Evet, çıkış yap' })) {
           await cikis();
           location.href = siteSayfa();
         }
@@ -364,7 +366,7 @@ export function hizmetZamani(t) {
   return t.bitisTarih ? `${tarih(t.tarih)} – ${tarih(t.bitisTarih)} · ${t.saat}` : `${tarih(t.tarih)} · ${t.saat} · ${t.sureSaat} saat`;
 }
 const ROZET = { teklif: 'sari', onaylandi: 'sari', odeme_bildirildi: 'sari', odeme_alindi: 'yesil', tamamlandi: 'yesil', iptal: 'kirmizi', geri_cekildi: 'gri', suresi_doldu: 'gri' };
-const IADE_ROZET = { talep: 'sari', onaylandi: 'sari', yapildi: 'sari', tamamlandi: 'yesil', iadesiz: 'gri', uyusmazlik: 'kirmizi', kapandi: 'gri' };
+const IADE_ROZET = { isleniyor: 'sari', tamamlandi: 'gri', hata: 'kirmizi' };
 /** Durum rozeti. İkinci biçim: durumRozeti(rezervasyonÖzeti) — iptal/iade varsa rengi iade durumundan alır. */
 export const durumRozeti = (durum, yazi) => {
   if (durum && typeof durum === 'object') {
@@ -384,8 +386,8 @@ export function bildirim(kap, mesaj, tur = '') {
 }
 export const yukleniyor = (metin = 'Yükleniyor…') => h('p', { sinif: 'yukleniyor', metin });
 
-/** Sözleşme onaylandıktan sonra müşteriye gösterilen hizmet veren telefonu (tıklayınca arar). */
-export function telefonKarti(tel, { baslik = 'Yat sahibinin telefonu', not = 'Sözleşmedeki numara. Buluşma, rota ve hava durumu için arayabilirsiniz.', ara = 'Ara' } = {}) {
+/** Rezervasyon kesinleştikten sonra müşteriye gösterilen hizmet veren telefonu (tıklayınca arar). */
+export function telefonKarti(tel, { baslik = 'Yat sahibinin telefonu', not = 'Rezervasyonunuz için kayıtlı numara. Buluşma, rota ve hava durumu için arayabilirsiniz.', ara = 'Ara' } = {}) {
   const ns = 'http://www.w3.org/2000/svg';
   const ik = document.createElementNS(ns, 'svg');
   ik.setAttribute('viewBox', '0 0 24 24');

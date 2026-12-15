@@ -111,7 +111,7 @@ async function ana() {
       h('div', { sinif: 'izgara-3' }, alan('Tarih', f.tarih), alan('Saat (isteğe bağlı)', f.saat), alan('Zaman dilimi', f.donem)),
       yat ? h('label', { sinif: 'onay-kutu' }, f.konaklama, h('span', { metin: 'Konaklamalı (gece teknede kalınacak)' })) : null,
       h('div', { sinif: 'izgara-2' }, sureAlani, bitisAlani, alan('Kişi sayısı', f.kisi, hz.kapasite ? `En fazla ${hz.kapasite} kişi (ruhsat). Teknede kalacak organizasyon ekibi de sayılır.` : null)),
-      alan('Mesaj', f.mesaj, 'Telefon, e-posta, IBAN ve bağlantı paylaşılamaz; bütün yazışma burada kayıtlı kalır.'),
+      alan('Mesaj', f.mesaj, 'Telefon, e-posta, IBAN, bağlantı ve site dışı ödeme paylaşılamaz; bütün yazışma burada kayıtlı kalır. Ödeme yalnızca ViraCheck üzerinden, iyzico güvencesiyle yapılır.'),
       hataKap,
       dug,
     ),

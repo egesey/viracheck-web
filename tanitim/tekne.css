@@ -462,6 +462,8 @@ html[data-tema="koyu"] .ss-arti::before, html[data-tema="koyu"] .ss-arti::after{
   .yh-adim p{max-width:none; margin-bottom:16px}
   .yh-not{justify-self:start}
   .yh-no{left:auto; right:22px}
+  [dir="rtl"] .yh-adim{text-align:right}
+  [dir="rtl"] .yh-no{right:auto; left:22px}
   .ul-izgara{grid-template-columns:repeat(2,1fr); grid-auto-rows:220px}
   .ul-0{grid-column:span 2; grid-row:span 1}
   .ul-0 .ul-yazi{padding:28px 30px}
@@ -503,6 +505,8 @@ html[data-tema="koyu"] .ss-arti::before, html[data-tema="koyu"] .ss-arti::after{
   .yh-adim h3{font-size:1.4rem; padding-right:30px; margin-bottom:8px}
   .yh-adim p{font-size:.9rem; margin-bottom:14px}
   .yh-no{top:16px; right:16px; font-size:.8rem}
+  [dir="rtl"] .yh-no{right:auto; left:16px}
+  [dir="rtl"] .yh-adim h3{padding-right:0; padding-left:30px}
   .yh-not{padding:8px 12px; font-size:.56rem}
 
   .ad-bolum{padding:84px 0}

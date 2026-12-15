@@ -4,16 +4,10 @@
 import { bosalt, cagir, h, tl } from './uyg.js';
 import { saatSec, sayac, secim, tarihSec } from './secici.js';
 
-const IBAN_ANAHTARI = 'vc.rez.iban';
 const IPTAL = [
-  { value: 'standart', yazi: 'Standart', aciklama: '7 gün öncesine kadar iptal edilirse kapora iade edilir.' },
-  { value: 'esnek', yazi: 'Esnek', aciklama: '48 saat öncesine kadar iptal edilirse kapora iade edilir.' },
-  { value: 'kati', yazi: 'Katı', aciklama: '14 gün öncesine kadar iptal edilirse kaporanın yarısı iade edilir.' },
-];
-const KALAN = [
-  { value: 'kalkis_oncesi', yazi: 'Hizmet günü, kalkıştan önce', aciklama: 'Kalan tutar iskelede, yola çıkmadan ödenir.' },
-  { value: 'hizmet_sonrasi', yazi: 'Hizmetten sonra, aynı gün', aciklama: 'Kalan tutar tur bitince ödenir.' },
-  { value: 'pesin', yazi: 'Tamamı peşin', aciklama: 'Kapora toplam tutara eşittir; kalan ödeme yoktur.' },
+  { value: 'standart', yazi: 'Standart', aciklama: '7 gün öncesine kadar iptalde ödenen tutarın tamamı iade edilir.' },
+  { value: 'esnek', yazi: 'Esnek', aciklama: '48 saat öncesine kadar iptalde ödenen tutarın tamamı iade edilir.' },
+  { value: 'kati', yazi: 'Katı', aciklama: '14 gün öncesine kadar iptalde kaporanın yarısı ve kalan iade edilir.' },
 ];
 
 /** Sunucudaki kurusa() ile aynı kural (yalnızca canlı özet için; asıl hesap sunucuda). */
@@ -28,8 +22,6 @@ export function kurus(s) {
   return Number(a) * 100 + Number((b + '00').slice(0, 2));
 }
 export const bugun = () => new Date(Date.now() + 3 * 3600_000).toISOString().slice(0, 10);
-const yerelOku = (k) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } };
-const yerelYaz = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { /* özel pencere */ } };
 
 export function alan(etiket, girdi, not) {
   // Sitenin seçicileri (div.sc) etiketin içine konmaz: etikete tıklamak açılır paneli kapatıp açmasın.
@@ -41,7 +33,7 @@ export function alan(etiket, girdi, not) {
 }
 
 /**
- * @param o          hizmet verenin özeti (komisyonBp, ibanSon4)
+ * @param o          hizmet verenin özeti (komisyonBp, odemeHesabi)
  * @param hizmetler  etkin tekneler / hizmetler
  * @param secenek    { sohbetId?, hizmetId?, talep?, olustu(sonuc, veri) }
  * @returns { el }
@@ -62,11 +54,9 @@ export function teklifFormu(o, hizmetler, secenek = {}) {
     iskele: h('input', { type: 'text', maxlength: 80 }),
     fiyat: h('input', { type: 'text', inputmode: 'decimal', placeholder: 'Örn. 9.000', autocomplete: 'off' }),
     kapora: h('input', { type: 'text', inputmode: 'decimal', placeholder: 'Örn. 2.000', autocomplete: 'off' }),
-    kalanZaman: secim(KALAN),
+    kalanGun: sayac({ min: 1, max: 30, value: 7, birim: 'gün önce' }),
     iptalKurali: secim(IPTAL),
     not: h('textarea', { maxlength: 500, placeholder: 'Örn. doğum günü süslemesi müşteriden, pasta organizatörden' }),
-    iban: h('input', { type: 'text', inputmode: 'text', autocomplete: 'off', spellcheck: 'false', placeholder: 'TR00 0000 0000 0000 0000 0000 00', value: yerelOku(IBAN_ANAHTARI) }),
-    hatirla: h('input', { type: 'checkbox', checked: !!yerelOku(IBAN_ANAHTARI) }),
   };
   const sureAlani = alan('Süre (saat)', f.sureSaat);
   const bitisAlani = alan('Çıkış tarihi', f.bitisTarih);
@@ -81,19 +71,23 @@ export function teklifFormu(o, hizmetler, secenek = {}) {
 
   const ozetEl = h('p', { sinif: 'bildirim' });
   const gonder = h('button', { sinif: 'dug altin tam', type: 'button', metin: sohbetId ? 'Teklifi sohbete gönder' : 'Teklifi oluştur' });
+  const kalanAlani = alan('Kalan ödemenin son günü', f.kalanGun, 'Hizmetten kaç gün önce; müşteri kalan tutarı bu tarihe kadar kartla öder.');
   function ozetGuncelle() {
     const fiyat = kurus(f.fiyat.value);
-    const kapora = kurus(f.kapora.value) ?? 0;
+    const kaporaGirdi = kurus(f.kapora.value);
+    const kapora = kaporaGirdi == null || kaporaGirdi >= (fiyat ?? 0) ? fiyat : kaporaGirdi;
+    kalanAlani.hidden = fiyat != null && kapora === fiyat;
     if (fiyat == null) {
-      ozetEl.textContent = 'Toplam fiyatı girin; ViraCheck komisyonu burada hesaplanır.';
+      ozetEl.textContent = 'Toplam fiyatı girin; size aktarılacak tutar burada hesaplanır.';
       ozetEl.className = 'bildirim';
       return;
     }
     const kom = Math.floor((fiyat * o.komisyonBp + 5000) / 10000);
+    const plan = kapora === fiyat ? `Müşteri ${tl(fiyat)} tutarın tamamını onayda öder.` : `Müşteri onayda ${tl(kapora)} kapora, hizmetten ${f.kalanGun.value} gün önceye kadar ${tl(fiyat - kapora)} kalan öder.`;
     ozetEl.className = 'bildirim tamam';
-    ozetEl.textContent = `Toplam ${tl(fiyat)} · Kapora ${tl(kapora)} · Kalan ${tl(Math.max(fiyat - kapora, 0))}. Müşteri onaylayınca ${tl(kom)} ViraCheck komisyonu yazılır; ViraCheck bu rezervasyon için fatura keser.`;
+    ozetEl.textContent = `${plan} Ödeme iyzico’da güvencede bekler; hizmetten 24 saat sonra ${tl(kom)} ViraCheck komisyonu düşülerek ${tl(fiyat - kom)} hesabınıza aktarılır.`;
   }
-  ['input', 'change'].forEach((t) => [f.fiyat, f.kapora].forEach((x) => x.addEventListener(t, ozetGuncelle)));
+  ['input', 'change'].forEach((t) => [f.fiyat, f.kapora, f.kalanGun].forEach((x) => x.addEventListener(t, ozetGuncelle)));
 
   // Seçilen tekne / hizmete göre ad, kalkış yeri ve ruhsatlı kapasite sınırı.
   const baslikAlani = alan('Hizmet adı (belgede görünür)', f.baslik);
@@ -126,7 +120,7 @@ export function teklifFormu(o, hizmetler, secenek = {}) {
   konaklamaDegisti();
   ozetGuncelle();
   if (f.tarih.value) f.bitisTarih.min = ertesi(f.tarih.value);
-  if (!sabit.length) gonder.disabled = true;
+  if (!sabit.length || o.odemeHesabi === false) gonder.disabled = true;
 
   const hataKap = h('div');
   gonder.addEventListener('click', async () => {
@@ -147,14 +141,12 @@ export function teklifFormu(o, hizmetler, secenek = {}) {
         iskele: f.iskele.value,
         fiyat: f.fiyat.value,
         kapora: f.kapora.value,
-        kalanZaman: f.kalanZaman.value,
+        kalanGun: Number(f.kalanGun.value),
         iptalKurali: f.iptalKurali.value,
         not: f.not.value,
-        iban: f.iban.value,
       };
       if (sohbetId) veri.sohbetId = sohbetId;
       const s = await cagir('o.teklif', veri);
-      yerelYaz(IBAN_ANAHTARI, f.hatirla.checked ? f.iban.value : '');
       await secenek.olustu?.(s, veri);
     } catch (e) {
       hataKap.append(h('p', { sinif: 'bildirim hata', metin: e.message }));
@@ -172,11 +164,10 @@ export function teklifFormu(o, hizmetler, secenek = {}) {
     h('div', { sinif: 'izgara-3' }, alan('Tarih', f.tarih), alan('Kalkış / başlangıç saati', f.saat), kisiAlani),
     h('label', { sinif: 'onay-kutu' }, f.konaklama, h('span', { metin: 'Konaklamalı (birden fazla gün)' })),
     h('div', { sinif: 'izgara-2' }, sureAlani, bitisAlani, alan('Kalkış / buluşma yeri', f.iskele)),
-    h('div', { sinif: 'izgara-2' }, alan('Toplam fiyat (₺)', f.fiyat), alan('Kapora (₺)', f.kapora, 'Kapora yoksa boş bırakın.')),
-    h('div', { sinif: 'izgara-2' }, alan('Kalan ödeme', f.kalanZaman), alan('İptal kuralı', f.iptalKurali)),
+    h('div', { sinif: 'izgara-2' }, alan('Toplam fiyat (₺)', f.fiyat), alan('Kapora (₺)', f.kapora, 'En az %10. Boş bırakırsanız tamamı onayda ödenir.')),
+    h('div', { sinif: 'izgara-2' }, kalanAlani, alan('İptal kuralı', f.iptalKurali)),
     alan('Not (isteğe bağlı)', f.not),
-    alan('Ödeme alacağınız IBAN', f.iban, o.ibanSon4 ? `ViraCheck’in doğruladığı hesap ••••${o.ibanSon4} olmalı. IBAN sistemimizde saklanmaz; her teklifte doğrulanır.` : null),
-    h('label', { sinif: 'onay-kutu' }, f.hatirla, h('span', { metin: 'IBAN’ı yalnızca bu cihazda hatırla (paylaşılan bilgisayarda işaretlemeyin)' })),
+    o.odemeHesabi === false ? h('p', { sinif: 'bildirim uyari', metin: 'Ödeme hesabınız tanımlanmadan teklif gönderemezsiniz.' }) : null,
     ozetEl,
     hataKap,
     gonder,

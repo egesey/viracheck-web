@@ -1,10 +1,9 @@
 // Mesajlar: üç bölmeli gelen kutusu (sohbetler · yazışma · ayrıntılar). /mesajlar#id=<sohbet>
-// Teklif hazırlama (hizmet veren) ve sözleşme onayı (müşteri) açılır pencere değil, yazışma
-// bölmesinin içinde tam görünüm olarak açılır. Yeni mesajlar birkaç saniyede bir alınır.
-import { adres, SITE, siteSayfa, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, okunmamisYaz, onayIste, parametre, telefonKarti, tl, ustSerit, yukleniyor } from './uyg.js';
-import { onayKarti, teklifKartlari } from './teklif-gorunum.js';
-import { teklifFormu } from './teklif-formu.js';
-import { iadeBilgisi, iadeDugmeleri } from './iade.js';
+// Sohbet yalnızca sorular içindir: teklif ve sözleşme yok, müşteri ilandan doğrudan kiralar (kirala.html).
+// Kiralanan rezervasyonlar sohbete kart olarak düşer; hizmet veren buradan onaylar ya da reddeder.
+// İptal / sorun görünümleri açılır pencere değil, yazışma bölmesinin içinde açılır. Yeni mesajlar birkaç saniyede bir alınır.
+import { adres, SITE, siteSayfa, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, okunmamisYaz, parametre, telefonKarti, tl, ustSerit, yukleniyor } from './uyg.js';
+import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js';
 
 const ARALIK = 4000;
 const LISTE_ARALIK = 15000;
@@ -55,7 +54,7 @@ async function ana() {
     ustSerit(null);
     kap.className = 'ic';
     bosalt(kap).append(
-      h('section', { sinif: 'kart koyu' }, h('span', { sinif: 'etiket', metin: 'Mesajlar' }), h('h1', {}, 'Yazışmalarınız, ', h('em', { sinif: 'altin', metin: 'tek yerde.' })), h('p', { metin: 'Yat sahipleri ve organizatörlerle ViraCheck üzerinden yazışırsınız; teklif ve rezervasyon sözleşmesi de aynı sohbete gelir.' })),
+      h('section', { sinif: 'kart koyu' }, h('span', { sinif: 'etiket', metin: 'Mesajlar' }), h('h1', {}, 'Yazışmalarınız, ', h('em', { sinif: 'altin', metin: 'tek yerde.' })), h('p', { metin: 'Yat sahipleri ve organizatörlerle ViraCheck üzerinden yazışırsınız; kiraladığınız rezervasyonlar da aynı sohbette görünür.' })),
       girisKarti('Mesajlarınızı görmek için giriş yapın.'),
     );
     return;
@@ -76,7 +75,6 @@ async function ana() {
   let sohbetler = [];
   let yalnizYeni = false;
   let acik = null; // açık sohbet denetimi
-  let benimCache = null;
 
   // ------------------------------------------------------------ liste
   function listeCiz() {
@@ -132,7 +130,7 @@ async function ana() {
     acik?.durdur();
     acik = null;
     izgara.classList.remove('sohbette');
-    bosalt(orta).append(h('div', { sinif: 'gk-bos' }, svg('sohbet'), h('b', { metin: 'Bir sohbet seçin' }), h('p', { metin: 'Yat sahibiyle ya da müşterinizle yazışmalarınız, teklifler ve sözleşmeler burada.' })));
+    bosalt(orta).append(h('div', { sinif: 'gk-bos' }, svg('sohbet'), h('b', { metin: 'Bir sohbet seçin' }), h('p', { metin: 'Yat sahibiyle ya da müşterinizle yazışmalarınız ve rezervasyonlarınız burada.' })));
     bosalt(sag);
   }
 
@@ -173,7 +171,7 @@ async function ana() {
     const yazi = h('textarea', { rows: 1, maxlength: 1000, placeholder: 'Mesajınızı yazın…', 'aria-label': 'Mesaj' });
     const gonder = h('button', { sinif: 'gk-gonder', type: 'button', 'aria-label': 'Gönder' }, svg('gonder'));
     const hata = h('p', { sinif: 'gk-hata', hidden: true, role: 'alert' });
-    const yaz = h('div', { sinif: 'gk-yaz' }, h('div', { sinif: 'gk-yaz-satir' }, yazi, gonder), hata, h('p', { sinif: 'gk-kural' }, svg('kilit'), 'Telefon, IBAN, e-posta ve bağlantı paylaşılamaz. Ödeme bilgisi yalnızca onaylanan sözleşmede yer alır.'));
+    const yaz = h('div', { sinif: 'gk-yaz' }, h('div', { sinif: 'gk-yaz-satir' }, yazi, gonder), hata, h('p', { sinif: 'gk-kural' }, svg('kilit'), 'Telefon, IBAN, e-posta, bağlantı ve site dışı ödeme teklifi paylaşılamaz. Ödeme yalnızca ViraCheck üzerinden, iyzico güvencesiyle yapılır.'));
     const sohbetGorunum = h('div', { sinif: 'gk-sohbet' }, talepSerit, akis, yaz);
     const panel = h('div', { sinif: 'gk-panel', hidden: true });
     bosalt(orta).append(bas, sohbetGorunum, panel);
@@ -187,16 +185,15 @@ async function ana() {
     bosalt(sag).append(
       h('div', { sinif: 'gk-sag-kart koyu' }, h('span', { sinif: 'etiket', metin: rol === 'ortak' ? 'Müşteri talebi' : 'Yat' }), h('h2', { metin: s.hizmetAd }), h('p', { metin: rol === 'ortak' ? `${s.karsi} · müşteri` : `${s.ortakAd} · ViraCheck iş ortağı` })),
       h('div', { sinif: 'gk-sag-kart' }, h('span', { sinif: 'etiket', metin: 'Talep' }), sagTalep),
-      h('div', { sinif: 'gk-sag-kart' }, h('span', { sinif: 'etiket', metin: 'Teklifler' }), sagTeklif, sagIslem),
+      h('div', { sinif: 'gk-sag-kart' }, h('span', { sinif: 'etiket', metin: 'Rezervasyonlar' }), sagTeklif, sagIslem),
       h(
         'ul',
         { sinif: 'gk-guven' },
-        h('li', {}, svg('kilit'), h('span', {}, h('b', { metin: 'Kayıtlı yazışma' }), 'Mesajlar şifreli saklanır; telefon ve IBAN paylaşılamaz.')),
-        h('li', {}, svg('belge'), h('span', {}, h('b', { metin: 'Sözleşme' }), 'Teklif onaylanınca numaralı, değiştirilemez sözleşme oluşur.')),
-        h('li', {}, svg('odeme'), h('span', {}, h('b', { metin: 'Ödeme' }), 'ViraCheck ödeme almaz; ödeme sözleşmedeki doğrulanmış hesaba yapılır.')),
+        h('li', {}, svg('kilit'), h('span', {}, h('b', { metin: 'Kayıtlı yazışma' }), 'Mesajlar şifreli saklanır; telefon, IBAN ve site dışı ödeme paylaşılamaz.')),
+        h('li', {}, svg('belge'), h('span', {}, h('b', { metin: 'Onay' }), 'Kiralamadan sonra hizmet veren 24 saat içinde onaylar; onaylamazsa ödeme otomatik iade edilir.')),
+        h('li', {}, svg('odeme'), h('span', {}, h('b', { metin: 'Ödeme' }), 'Ödeme yalnızca ViraCheck üzerinden, iyzico güvencesiyle yapılır; para hizmetten sonrasına kadar bekler.')),
       ),
     );
-    if (rol === 'ortak') sagIslem.append(h('button', { sinif: 'dug altin tam', type: 'button', onclick: () => teklifHazirla() }, svg('belge'), 'Teklif hazırla'));
 
     const teklifler = {};
     const kartlar = new Map();
@@ -204,30 +201,9 @@ async function ana() {
     let sonAt = 0;
     let sonGun = '';
 
-    function adim(etiket, islem, tid, onay, sinif = '') {
-      const b = h('button', { sinif: `dug ${sinif}`, type: 'button' }, etiket);
-      b.addEventListener('click', async () => {
-        if (!(await onayIste(b, onay))) return;
-        b.disabled = true;
-        try {
-          await cagir(islem, { id: tid });
-          await yenile();
-        } catch (e) {
-          hata.textContent = e.message;
-          hata.hidden = false;
-          b.disabled = false;
-        }
-      });
-      return b;
-    }
     function teklifDugmeleri(t, tid) {
       const dug = h('div', { sinif: 'gk-kart-dug' });
-      if (rol === 'musteri' && t.durum === 'teklif') dug.append(h('button', { sinif: 'dug altin', type: 'button', onclick: () => sozlesme(tid) }, svg('belge'), 'Sözleşmeyi incele ve onayla'));
-      const odemeAdimi = !t.iade;
-      if (rol === 'musteri' && t.durum === 'onaylandi' && odemeAdimi) dug.append(adim('Ödemeyi yaptım', 'm.odemeBildir', tid, { soru: 'Ödemeyi yaptınız mı?', aciklama: 'Yalnızca sözleşmede yazan, doğrulanmış hesaba yapılan ödemeyi bildirin. Hizmet veren ödemenin geldiğini onaylar.', evet: 'Evet, ödedim' }));
-      if (rol === 'ortak' && t.durum === 'teklif') dug.append(adim('Geri çek', 'o.geriCek', tid, { soru: 'Teklif geri çekilsin mi?', aciklama: 'Müşteri bu teklifi artık onaylayamaz. İsterseniz sonra yeni bir teklif hazırlayabilirsiniz.', evet: 'Evet, geri çek', tehlike: true }, 'cizgi'));
-      if (rol === 'ortak' && (t.durum === 'onaylandi' || t.durum === 'odeme_bildirildi') && odemeAdimi) dug.append(adim('Ödeme geldi', 'o.odemeAlindi', tid, { soru: 'Ödeme hesabınıza geldi mi?', aciklama: 'Onaylayınca müşteriye ödemenin alındığı bildirilir.', evet: 'Evet, geldi' }));
-      if (t.belgeVar) dug.append(h('a', { sinif: 'dug cizgi', href: adres(`/belge#id=${encodeURIComponent(tid)}`) }, svg('belge'), 'Sözleşmeyi aç'));
+      if (t.belgeVar) dug.append(h('a', { sinif: 'dug cizgi', href: adres(`/belge#id=${encodeURIComponent(tid)}`) }, svg('belge'), 'Rezervasyon özeti'));
       dug.append(...iadeDugmeleri({ ...t, id: tid }, rol, { ac: panelAc, yenile: async (kapat) => { if (kapat) panelKapat(); await yenile(); }, hataKap: hata.parentElement }));
       return dug;
     }
@@ -239,12 +215,14 @@ async function ana() {
       if (!t) return kart.append(h('p', { sinif: 'soluk kucuk', metin: 'Bu teklif artık geçerli değil.' }));
       const tk = t.teklif;
       kart.append(
-        h('div', { sinif: 'gk-teklif-bas' }, h('span', { sinif: 'etiket', metin: 'Rezervasyon teklifi' }), durumRozeti(t)),
+        h('div', { sinif: 'gk-teklif-bas' }, h('span', { sinif: 'etiket', metin: 'Rezervasyon' }), durumRozeti(t)),
         h('h3', { metin: tk.baslik }),
         h('p', { sinif: 'gk-teklif-zaman', metin: `${hizmetZamani(tk)} · ${tk.kisi} kişi · ${tk.iskele}` }),
-        h('div', { sinif: 'gk-teklif-tutar' }, h('div', {}, h('small', { metin: 'Toplam' }), h('b', { metin: tl(tk.fiyat) })), tk.kapora ? h('div', {}, h('small', { metin: 'Kapora' }), h('b', { metin: tl(tk.kapora) })) : null, rol === 'ortak' && tk.komisyon != null ? h('div', {}, h('small', { metin: 'Komisyon' }), h('b', { metin: tl(tk.komisyon) })) : null),
+        h('div', { sinif: 'gk-teklif-tutar' }, h('div', {}, h('small', { metin: 'Toplam' }), h('b', { metin: tl(tk.fiyat) })), tk.kalan ? h('div', {}, h('small', { metin: 'Kapora' }), h('b', { metin: tl(tk.kapora) })) : null, rol === 'ortak' && tk.komisyon != null ? h('div', {}, h('small', { metin: 'Komisyon' }), h('b', { metin: tl(tk.komisyon) })) : null),
         ...(t.ortakTelefon ? [telefonKarti(t.ortakTelefon)] : []),
-        ...(t.iade ? [iadeBilgisi({ ...t, id: tid }, rol)] : []),
+        ...(t.odeme?.odenen ? [h('p', { sinif: 'odeme-guvence', metin: `${tl(t.odeme.odenen)} ödendi · ${t.odeme.aktarildi ? 'hizmet verene aktarıldı' : 'iyzico güvencesinde bekliyor'}` })] : []),
+        ...(t.iade || t.odeme?.inceleme ? [iadeBilgisi({ ...t, id: tid }, rol)] : []),
+        kabulBilgisi(t, rol) ?? '',
         teklifDugmeleri(t, tid),
       );
     }
@@ -255,7 +233,7 @@ async function ana() {
       durumEl.textContent = liste.length ? liste[0][1].durumYazi : 'Sohbet açık';
       if (sagTeklif.querySelector('.onay-satir')) return;
       bosalt(sagTeklif);
-      if (!liste.length) sagTeklif.append(h('p', { sinif: 'soluk kucuk', metin: rol === 'ortak' ? 'Anlaştığınızda teklifi buradan hazırlayın; sohbete kart olarak düşer.' : 'Yat sahibi teklif gönderdiğinde burada ve sohbette görünür.' }));
+      if (!liste.length) sagTeklif.append(h('p', { sinif: 'soluk kucuk', metin: rol === 'ortak' ? 'Müşteri ilanınızdan kiraladığında rezervasyon burada görünür; onaylamanız için 24 saatiniz olur.' : 'İlandan kiraladığınızda rezervasyonunuz burada ve sohbette görünür.' }));
       for (const [tid, t] of liste) {
         sagTeklif.append(h('div', { sinif: 'gk-teklif-ozet' }, h('div', {}, h('b', { metin: tl(t.teklif.fiyat) }), h('small', { metin: hizmetZamani(t.teklif) })), durumRozeti(t), teklifDugmeleri(t, tid)));
       }
@@ -358,43 +336,6 @@ async function ana() {
       bosalt(panel);
       sohbetGorunum.hidden = false;
       asagi();
-    }
-    async function sozlesme(tid) {
-      const ic = panelAc('Rezervasyon sözleşmesi');
-      try {
-        const t = await cagir('s.teklif', { sohbetId: id, teklifId: tid });
-        bosalt(ic).append(teklifKartlari(t));
-        if (t.durum === 'teklif') ic.append(onayKarti(t, k, (ad) => cagir('s.onayla', { sohbetId: id, teklifId: tid, kosullar: true, ad }), async () => { panelKapat(); await yenile(); }));
-      } catch (e) {
-        bosalt(ic).append(h('p', { sinif: 'bildirim hata', metin: e.message }));
-      }
-    }
-    async function teklifHazirla() {
-      const ic = panelAc('Teklif hazırla');
-      try {
-        benimCache ??= await cagir('o.benim');
-        const v = benimCache;
-        const hz = v.hizmetler.find((x) => x.id === s.hizmetId);
-        bosalt(ic);
-        if (!hz) return ic.append(h('p', { sinif: 'bildirim uyari', metin: 'Bu tekne ya da hizmet şu an pasif. ViraCheck ile iletişime geçin.' }));
-        const form = teklifFormu(v.ortak, v.hizmetler, {
-          sohbetId: id,
-          hizmetId: hz.id,
-          talep: s.talep,
-          async olustu() {
-            benimCache = null;
-            panelKapat();
-            await yenile();
-            asagi();
-          },
-        });
-        ic.append(
-          h('section', { sinif: 'kart koyu' }, h('span', { sinif: 'etiket', metin: `${s.karsi} için` }), h('h2', { metin: 'Rezervasyon teklifi' }), h('p', { metin: 'Müşteriyle anlaştığınız bilgileri girin. Teklif sohbete kart olarak düşer; müşteri sözleşmeyi okuyup onaylayınca rezervasyon kesinleşir ve ViraCheck komisyonu bu rezervasyon için yazılır. Teklifi göndermeniz, sözleşmedeki bilgileri onayladığınız anlamına gelir.' })),
-          h('section', { sinif: 'kart' }, form.el),
-        );
-      } catch (e) {
-        bosalt(ic).append(h('p', { sinif: 'bildirim hata', metin: e.message }));
-      }
     }
   }
 

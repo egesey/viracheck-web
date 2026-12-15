@@ -1,0 +1,55 @@
+/* Satılık yatlar — liste (sahibinden.css'in üstüne) ve ilan sayfası (yat.css'in üstüne). */
+
+/* Liste kartı: fotoğraf ve başlık ilana gider; altta fiyat ve "İncele". */
+.st-kart[hidden]{display:none}
+.st-kart .sb-foto{display:block}
+.st-kart h3 a{color:inherit}
+.st-kart h3 a:hover{color:var(--pirinc-koyu)}
+.st-kart-ozet{margin:0 0 16px; font-size:.9rem; color:var(--soluk); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+.st-kart .og-alt{margin-top:auto}
+.st-kart .og-fiyat b{font-variant-numeric:lining-nums}
+.st-kart a.og-al{text-decoration:none}
+
+/* İlan: özellik tablosu (iki sütun: etiket, değer). */
+.st-tablo th{font:600 .7rem/1.3 var(--sans); letter-spacing:.14em; text-transform:uppercase; color:var(--soluk); width:42%}
+.st-tablo td{font:500 1rem/1.4 var(--sans); color:var(--metin); text-align:start}
+.st-not{display:flex; gap:14px; align-items:flex-start; margin:40px 0 0; padding:18px 20px; border:1px dashed rgba(169,130,75,.55); background:var(--kart); font-size:.86rem; line-height:1.65; color:var(--soluk)}
+.st-not .ik{flex:none; width:18px; height:18px; margin-top:3px; color:var(--pirinc)}
+
+/* İlan: "Bilgi alın" kartı. */
+.st-et{display:block; font:600 .62rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--pirinc-koyu); margin-bottom:10px}
+.st-talep .yd-rez-fiyat b{font-size:2.1rem}
+.st-form .etiket{display:block; margin-bottom:10px}
+.st-h2{font-size:1.75rem; line-height:1.15; margin:0 0 10px}
+.st-p{margin:0 0 18px; font-size:.88rem; line-height:1.6; color:var(--soluk)}
+.st-girdi{display:block; width:100%; box-sizing:border-box; padding:12px 14px; border:1px solid rgba(21,33,45,.18); background:#fff; color:var(--metin); font:400 .95rem/1.4 var(--sans); border-radius:0; transition:border-color .2s, box-shadow .2s}
+.st-girdi:focus{outline:none; border-color:var(--pirinc); box-shadow:0 0 0 3px rgba(169,130,75,.18)}
+textarea.st-girdi{resize:vertical; min-height:84px}
+.st-girdi[dir="ltr"]{text-align:start}
+html[dir="rtl"] .st-girdi[dir="ltr"]{text-align:right}
+.st-tuzak{position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden}
+.st-hata{margin:0 0 12px; padding:10px 12px; background:#FBEAEA; color:#8E1F1A; font-size:.86rem; border-left:3px solid #B3261E}
+html[dir="rtl"] .st-hata{border-left:0; border-right:3px solid #B3261E}
+.st-hata[hidden], .st-tamam[hidden], .st-form[hidden]{display:none}
+.st-kvkk{text-align:start; margin-bottom:0}
+.st-kvkk a, .st-not a{color:var(--pirinc-koyu); border-bottom:1px solid var(--pirinc)}
+.st-tamam{padding:8px 0 20px; text-align:center}
+.st-tamam .ik{width:44px; height:44px; padding:10px; box-sizing:border-box; border-radius:50%; background:rgba(169,130,75,.14); color:var(--pirinc-koyu)}
+.st-tamam b{display:block; margin:14px 0 8px; font:500 1.6rem/1.2 var(--serif); color:var(--metin)}
+.st-tamam p{margin:0; font-size:.9rem; line-height:1.6; color:var(--soluk)}
+.st-talep .yd-guvence{margin-top:18px}
+.st-talep .yd-guvence li{align-items:flex-start; line-height:1.45}
+.st-talep .yd-guvence .ik{margin-top:2px; flex:none}
+
+html[data-tema="koyu"] .st-girdi{background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.18); color:#F3EEE4}
+html[data-tema="koyu"] .st-hata{background:rgba(179,38,30,.18); color:#FFB4AB}
+
+@media (max-width:1000px){
+  /* Telefonda/tablette form içerikten sonra gelir (kiralama kartından farklı olarak). */
+  .st-talep{order:2}
+  .st-tablo th{width:46%}
+}
+@media (max-width:640px){
+  .st-h2{font-size:1.5rem}
+  .st-not{padding:16px}
+}
