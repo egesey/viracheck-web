@@ -53,3 +53,14 @@ html[data-tema="koyu"] .st-hata{background:rgba(179,38,30,.18); color:#FFB4AB}
   .st-h2{font-size:1.5rem}
   .st-not{padding:16px}
 }
+
+/* Satılık yatlar kahramanı: marina fotoğrafı canlı ve kalabalık; menü ve yazılar okunsun diye biraz daha koyu örtü. */
+.sayfa-satis-liste .kr-kahraman::after{
+  background:
+    linear-gradient(180deg, rgba(6,16,26,.72) 0%, rgba(6,16,26,.2) 26%, rgba(6,16,26,.1) 50%),
+    linear-gradient(90deg, rgba(6,16,26,.9) 0%, rgba(6,16,26,.62) 42%, rgba(6,16,26,.12) 78%),
+    linear-gradient(0deg, rgba(6,16,26,.82) 0%, rgba(6,16,26,0) 45%);
+}
+@media (max-width:640px){
+  .sayfa-satis-liste .kr-kahraman::after{background:linear-gradient(180deg, rgba(6,16,26,.7) 0%, rgba(6,16,26,.3) 28%, rgba(6,16,26,.7) 55%, rgba(6,16,26,.94) 100%)}
+}
