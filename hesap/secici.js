@@ -2,7 +2,7 @@
 // Her bileşen bir <div class="sc"> döndürür ve form denetimi gibi davranır: .value okunur/yazılır,
 // .disabled, değişince 'change' (ve 'input') olayı yayılır. Böylece formlar <select>/<input> yerine
 // doğrudan bunları kullanır.
-import { h } from './uyg.js';
+import { h } from './uyg.js?v=d1f776d4bf';
 
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const GUNLER = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];

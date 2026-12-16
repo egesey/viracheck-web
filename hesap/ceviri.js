@@ -38,7 +38,7 @@ export const DIL = TR_SAYFA || !KENDI_SITEMIZ ? 'tr' : dilBul();
 /** Sayfa Türkçe değil (çeviri açık). Ek dillerde de doğru: "sözleşme Türkçe" notları vb. */
 export const EN = DIL !== 'tr';
 /** Ek dilin paketi (yoksa null): { S: İngilizce→çeviri, K: cümle şablonları, SAYI: tarih/tutar/sayı, BASLIK }. */
-const X = EK_DILLER.includes(DIL) ? await import(`./dil/${DIL}.js`) : null;
+const X = EK_DILLER.includes(DIL) ? await import(`./dil/${DIL}.js?v=d1f776d4bf`) : null;
 
 /** Dili değiştirir ve sayfayı yeniden yükler (adresteki ?dil= de güncellenir). */
 export function dilDegistir(d) {
@@ -123,6 +123,8 @@ const S = {
   'Sözleşmeler': 'Contracts',
   'Onayınızı bekliyor': 'Awaiting your confirmation',
   'İş ortağı paneli': 'Partner panel',
+  'İlanlarınız, ilan performansınız, kazançlarınız ve kapalı günleriniz': 'Your listings, listing performance, earnings and closed days',
+  'Panele git': 'Go to panel',
   'Yatlara göz at': 'Browse yachts',
   'Organizasyonlara bak': 'See events',
   'Yaklaşan rezervasyonunuz yok': 'No upcoming bookings',
@@ -695,6 +697,15 @@ const S = {
   'Farsça': 'Persian',
   'Fransızca': 'French',
   'İspanyolca': 'Spanish',
+  // Anında kesinleşen kiralama (2026-12-16): hizmet verene onay sorulmaz
+  'Rezervasyon ödeme alındığı anda kesinleşir; onay beklemezsiniz. Kalkış yeri ve yat sahibinin telefonu hemen e-postanıza gelir.': 'Your booking is confirmed the moment payment is received, with no waiting for approval. The departure point and the owner’s phone number are emailed to you right away.',
+  'Rezervasyon ödeme alındığı anda kesinleşir; onay beklemezsiniz. Organizatörün telefonu ve buluşma bilgileri hemen e-postanıza gelir.': 'Your booking is confirmed the moment payment is received, with no waiting for approval. The organiser’s phone number and meeting details are emailed to you right away.',
+  'Kesinleşme': 'Confirmation',
+  'Rezervasyon ödeme alındığı anda kesinleşir. Hizmet veren hizmeti sunamazsa ödemenin tamamı kartınıza iade edilir.': 'The booking is confirmed the moment payment is received. If the provider cannot deliver the service, the full amount is refunded to your card.',
+  'Anında kesinleşir': 'Instant confirmation',
+  'Ödeme alınınca rezervasyon hemen kesinleşir; hizmet veren sunamazsa ödemenin tamamı iade edilir.': 'Your booking is confirmed as soon as you pay; if the provider can’t deliver, the full amount is refunded.',
+  'Buluşma yeri, saat ve yat sahibinin telefon numarası e-posta adresinize gönderildi.': 'The meeting point, time and the owner’s phone number have been emailed to you.',
+  'Müşteri ilanınızdan kiraladığında rezervasyon burada görünür.': 'When a guest books from your listing, the booking appears here.',
 };
 
 const AY = { Ocak: 'January', Şubat: 'February', Mart: 'March', Nisan: 'April', Mayıs: 'May', Haziran: 'June', Temmuz: 'July', Ağustos: 'August', Eylül: 'September', Ekim: 'October', Kasım: 'November', Aralık: 'December' };
@@ -732,6 +743,7 @@ const K = [
   [/^(\d+) kiralama onayınızı bekliyor\. Süre içinde onaylamazsanız ödeme müşteriye iade edilir\.$/, (m, n) => `${Number(n) === 1 ? '1 booking is' : `${n} bookings are`} awaiting your confirmation. If you don’t confirm in time, the payment is refunded to the guest.`, 'onayBekleyenSayi'],
   [/^(Yat sahibi|Organizatör) rezervasyonu onayladı\. Rezervasyonunuz kesinleşti\.$/, (m, k) => `The ${k === 'Yat sahibi' ? 'yacht owner' : 'organiser'} confirmed the booking. Your booking is confirmed.`, 'msjKabul'],
   [/^Yeni rezervasyon: ödeme \((.+)\) alındı ve iyzico güvencesinde bekliyor\. (Yat sahibi|Organizatör) (.+) tarihine kadar onaylamalı; onaylanmazsa ödemenin tamamı müşterinin kartına otomatik iade edilir\.$/, (m, t, k, s) => `New booking: payment (${t}) received and held by iyzico. The ${k === 'Yat sahibi' ? 'yacht owner' : 'organiser'} must confirm by ${s}; otherwise the full payment is refunded to the guest’s card automatically.`, 'msjKiralandi'],
+  [/^Yeni rezervasyon: ödeme \((.+)\) alındı; rezervasyon kesinleşti\. Ödeme hizmet tamamlanana kadar iyzico güvencesinde bekler\.$/, (m, t) => `New booking: payment (${t}) received; the booking is confirmed. It is held by iyzico until the service is completed.`, 'msjYeniKesin'],
   [/^(Yat sahibi|Organizatör) rezervasyonu onaylamadı(?: \((.+)\))?\. (.+) müşterinin kartına iade edildi; karta yansıma süresi bankaya bağlıdır\.$/, (m, k, sebep, t) => `The ${k === 'Yat sahibi' ? 'yacht owner' : 'organiser'} declined the booking${sebep ? ` (${sebep})` : ''}. ${t} has been refunded to the guest’s card; how long it takes to appear depends on the bank.`, 'msjRed'],
   [/^(Yat sahibi|Organizatör) rezervasyonu süresinde onaylamadığı için rezervasyon iptal edildi\. (.+) müşterinin kartına iade edildi; karta yansıma süresi bankaya bağlıdır\.$/, (m, k, t) => `The booking was cancelled because the ${k === 'Yat sahibi' ? 'yacht owner' : 'organiser'} didn’t confirm it in time. ${t} has been refunded to the guest’s card; how long it takes to appear depends on the bank.`, 'msjKabulSuresi'],
   [/^Fiyat güncellendi: yeni toplam (.+)\. Kontrol edip yeniden deneyin\.$/, (m, t) => `The price has changed: the new total is ${t}. Please check and try again.`, 'fiyatGuncel'],

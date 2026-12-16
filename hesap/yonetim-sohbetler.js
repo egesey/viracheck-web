@@ -1,6 +1,6 @@
 // Yönetim 2026-11-29'dan beri yönetici panelinde (dashboard → Rezervasyon): iş ortakları, hesap bağlama,
 // doğrulama, ilanlar, komisyon tahsilatı, iptal, iade uyuşmazlıkları ve sohbet incelemesi. Bu sayfa oraya yönlendirir.
-import { h, bosalt, ustSerit, kullanici } from './uyg.js';
+import { h, bosalt, ustSerit, kullanici } from './uyg.js?v=d1f776d4bf';
 
 const PANEL = 'https://viracheck-app.web.app/#rezervasyon';
 (async () => {

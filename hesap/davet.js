@@ -1,5 +1,5 @@
 // Davet: hizmet veren, ViraCheck'in gönderdiği tek seferlik kodla Google/Apple hesabını iş ortağı kaydına bağlar.
-import { adres, bosalt, cagir, girisKarti, h, kullanici, parametre, ustSerit } from './uyg.js';
+import { adres, bosalt, cagir, girisKarti, h, kullanici, parametre, ustSerit } from './uyg.js?v=d1f776d4bf';
 
 async function ana() {
   const kod = parametre('k');

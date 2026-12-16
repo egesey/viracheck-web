@@ -1,7 +1,7 @@
 // İptal, iade ve sorun bildirimi. Ödeme iyzico'da beklediği için iade otomatiktir: tutar sözleşmedeki iptal
 // kuralından hesaplanır ve doğrudan müşterinin kartına iade edilir; kalan kısım hizmet verene aktarılır.
 // Bütün görünümler sayfanın içinde açılır (açılır pencere yok); onaylar onayIste ile düğmenin yerinde sorulur.
-import { cagir, h, onayIste, tl, zaman } from './uyg.js';
+import { cagir, h, onayIste, tl, zaman } from './uyg.js?v=d1f776d4bf';
 
 const ROZET = { isleniyor: 'sari', tamamlandi: 'gri', hata: 'kirmizi' };
 const alan = (etiket, girdi, not) => h('label', { sinif: 'alan' }, h('span', { metin: etiket }), girdi, not ? h('small', { metin: not }) : null);

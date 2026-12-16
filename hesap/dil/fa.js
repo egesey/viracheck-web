@@ -1,6 +1,6 @@
 // Hesap sitesi · Farsça paket. Sözlük üretilir (dil/fa-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
 // Tarihler miladi (ay adları Farsça); rakamlar Latin; tutar İngilizce biçimde (₺1,500).
-export { S } from './fa-sozluk.js';
+export { S } from './fa-sozluk.js?v=d1f776d4bf';
 
 const AY = { Ocak: 'ژانویه', Şubat: 'فوریه', Mart: 'مارس', Nisan: 'آوریل', Mayıs: 'مه', Haziran: 'ژوئن', Temmuz: 'ژوئیه', Ağustos: 'اوت', Eylül: 'سپتامبر', Ekim: 'اکتبر', Kasım: 'نوامبر', Aralık: 'دسامبر' };
 
@@ -90,6 +90,7 @@ export const K = (s) => ({
   onayBekleyenSayi: (m, n) => `رزروهای در انتظار تأیید شما: ${n}. اگر به‌موقع تأیید نکنید، مبلغ به مشتری بازگردانده می‌شود.`,
   msjKabul: (m, k) => `${k === 'Yat sahibi' ? 'مالک قایق' : 'برگزارکننده'} رزرو را تأیید کرد. رزرو شما قطعی شد.`,
   msjKiralandi: (m, t, k, d) => `رزرو جدید: پرداخت (${t}) دریافت شد و نزد iyzico نگه داشته می‌شود. ${k === 'Yat sahibi' ? 'مالک قایق' : 'برگزارکننده'} باید تا ${d} تأیید کند؛ وگرنه کل مبلغ خودکار به کارت مشتری بازگردانده می‌شود.`,
+  msjYeniKesin: (m, t) => `رزرو جدید: پرداخت (${t}) دریافت شد؛ رزرو قطعی شد. تا پایان خدمت نزد iyzico می‌ماند.`,
   msjRed: (m, k, sebep, t) => `${k === 'Yat sahibi' ? 'مالک قایق' : 'برگزارکننده'} رزرو را رد کرد${sebep ? ` (${sebep})` : ''}. ${t} به کارت مشتری بازگردانده شد؛ زمان نمایش آن به بانک بستگی دارد.`,
   msjKabulSuresi: (m, k, t) => `رزرو لغو شد چون ${k === 'Yat sahibi' ? 'مالک قایق' : 'برگزارکننده'} به‌موقع تأیید نکرد. ${t} به کارت مشتری بازگردانده شد؛ زمان نمایش آن به بانک بستگی دارد.`,
   fiyatGuncel: (m, t) => `قیمت تغییر کرد: جمع جدید ${t}. بررسی کنید و دوباره امتحان کنید.`,

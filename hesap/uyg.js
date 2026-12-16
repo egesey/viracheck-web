@@ -2,7 +2,7 @@
 // Giriş: Google ya da Apple (Firebase Authentication). Şifre yok, kullanıcıdan başka bilgi istenmez.
 // Sunucu: tek callable fonksiyon `rezervasyon` (europe-west1). Veritabanına tarayıcıdan erişim yok.
 // Güvenlik: sayfaya hiçbir zaman innerHTML ile kullanıcı ya da sunucu metni basılmaz; her şey `h()` ile.
-import { DIL, DILLER, DIL_ADI, EN, dilDegistir } from './ceviri.js'; // önce: sayfa metinleri seçili dile çevrilir
+import { DIL, DILLER, DIL_ADI, EN, dilDegistir } from './ceviri.js?v=d1f776d4bf'; // önce: sayfa metinleri seçili dile çevrilir
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {
   GoogleAuthProvider,
@@ -336,8 +336,28 @@ export function ustSerit(k, okunmamis) {
     ),
   );
   addEventListener('keydown', (e) => { if (e.key === 'Escape') tel.open = false; });
+  // İş ortağına (hesabı bir yat sahibine / organizatöre bağlı) üst şeritte panel bağlantısı; sonuç oturumda saklanır.
+  if (k) ortakMi(k.uid).then((evet) => {
+    if (!evet) return;
+    sag.prepend(h('a', { sinif: 'ust-hesap-link', href: adres('/ortak'), ...simdi('/ortak') }, 'İş ortağı paneli'));
+    tel.querySelector('.hesap')?.before(h('a', { sinif: 'hesap', href: adres('/ortak'), metin: 'İş ortağı paneli' }));
+  });
   if (k && okunmamis == null) cagir('s.liste').then((x) => okunmamisYaz(x.okunmamis)).catch(() => {});
   else okunmamisYaz(okunmamis);
+}
+async function ortakMi(uid) {
+  const anahtar = `vc.ortak.${uid}`;
+  try {
+    const kayit = sessionStorage.getItem(anahtar);
+    if (kayit) return kayit === '1';
+  } catch { /* özel pencere */ }
+  try {
+    const evet = !!(await cagir('ben')).ortakId;
+    try { sessionStorage.setItem(anahtar, evet ? '1' : '0'); } catch { /* özel pencere */ }
+    return evet;
+  } catch {
+    return false;
+  }
 }
 export function okunmamisYaz(n) {
   for (const el of document.querySelectorAll('[data-okunmamis]')) {
@@ -363,7 +383,9 @@ export function tarih(s) {
 export const gun = (ms) => (ms ? new Date(ms).toLocaleDateString('tr-TR', { timeZone: 'Europe/Istanbul' }) : '—');
 export const zaman = (ms) => (ms ? new Date(ms).toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', dateStyle: 'medium', timeStyle: 'short' }) : '—');
 export function hizmetZamani(t) {
-  return t.bitisTarih ? `${tarih(t.tarih)} – ${tarih(t.bitisTarih)} · ${t.saat}` : `${tarih(t.tarih)} · ${t.saat} · ${t.sureSaat} saat`;
+  // Eksik alan "undefined" olarak yazılmasın (eski/eksik kayıtlar).
+  const parca = t.bitisTarih ? [`${tarih(t.tarih)} – ${tarih(t.bitisTarih)}`, t.saat] : [tarih(t.tarih), t.saat, t.sureSaat ? `${t.sureSaat} saat` : null];
+  return parca.filter(Boolean).join(' · ');
 }
 const ROZET = { teklif: 'sari', onaylandi: 'sari', odeme_bildirildi: 'sari', odeme_alindi: 'yesil', tamamlandi: 'yesil', iptal: 'kirmizi', geri_cekildi: 'gri', suresi_doldu: 'gri' };
 const IADE_ROZET = { isleniyor: 'sari', tamamlandi: 'gri', hata: 'kirmizi' };

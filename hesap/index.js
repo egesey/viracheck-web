@@ -1,8 +1,8 @@
 // Profil (sitedeki kişi simgesi buraya açılır): müşterinin yaklaşan ve geçmiş yat kiralamaları,
 // organizasyonları, rezervasyon özetleri ve mesajları. Hizmet veren ve yönetici panellerine
 // yalnızca sayfanın altındaki küçük bağlantılarla gidilir; profil kimseyi panele yönlendirmez.
-import { adres, SITE, siteSayfa, bosalt, cagir, cikis, durumRozeti, girisKarti, h, kullanici, onayIste, tl, ustSerit, yukleniyor } from './uyg.js';
-import { iadeBilgisi, iptalEdilebilir, kabulBekliyor, kabulBilgisi } from './iade.js';
+import { adres, SITE, siteSayfa, bosalt, cagir, cikis, durumRozeti, girisKarti, h, kullanici, onayIste, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
+import { iadeBilgisi, iptalEdilebilir, kabulBekliyor, kabulBilgisi } from './iade.js?v=d1f776d4bf';
 
 const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const AYLAR_UZUN = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
@@ -181,6 +181,8 @@ async function ana() {
           h('p', {}, k.email ?? '', uyelik ? h('span', { metin: ` · ${AYLAR_UZUN[uyelik.getMonth()]} ${uyelik.getFullYear()}’den beri üye` }) : null),
         ),
       ),
+      // İş ortağı hesabıysa kartın sağ üstünde panele geçiş (ilanlar, performans, kazanç, kapalı günler).
+      TARAF.ortak ? h('a', { sinif: 'pf-ortak-dug', href: adres('/ortak') }, 'İş ortağı paneli', svg('ok')) : null,
       h(
         'div',
         { sinif: 'pf-sayilar' },
@@ -210,7 +212,7 @@ async function ana() {
   kap.append(sekmeEl, govde);
 
   const yatlaraGit = ortakMi
-    ? h('a', { sinif: 'dug altin', href: adres('/ortak') }, 'İş ortağı paneli', svg('ok'))
+    ? null
     : h('a', { sinif: 'dug altin', href: siteSayfa('sahibinden-yat.html#tekneler') }, 'Yatlara göz at', svg('ok'));
   const B = ortakMi
     ? {

@@ -1,8 +1,8 @@
 // Teklif formu: hizmet veren paneli ve sohbet ekranı aynı formu kullanır.
 // Sohbetten açılınca tekne sohbetinkine sabitlenir, tarih/saat/kişi müşterinin talebinden gelir
 // ve teklif bağlantı yerine doğrudan sohbete düşer.
-import { bosalt, cagir, h, tl } from './uyg.js';
-import { saatSec, sayac, secim, tarihSec } from './secici.js';
+import { bosalt, cagir, h, tl } from './uyg.js?v=d1f776d4bf';
+import { saatSec, sayac, secim, tarihSec } from './secici.js?v=d1f776d4bf';
 
 const IPTAL = [
   { value: 'standart', yazi: 'Standart', aciklama: '7 gün öncesine kadar iptalde ödenen tutarın tamamı iade edilir.' },

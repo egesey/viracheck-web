@@ -1,6 +1,6 @@
 // Hesap sitesi · Arapça paket. Sözlük üretilir (dil/ar-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
 // Rakamlar Latin; tutar İngilizce biçimde (₺1,500).
-export { S } from './ar-sozluk.js';
+export { S } from './ar-sozluk.js?v=d1f776d4bf';
 
 const AY = { Ocak: 'يناير', Şubat: 'فبراير', Mart: 'مارس', Nisan: 'أبريل', Mayıs: 'مايو', Haziran: 'يونيو', Temmuz: 'يوليو', Ağustos: 'أغسطس', Eylül: 'سبتمبر', Ekim: 'أكتوبر', Kasım: 'نوفمبر', Aralık: 'ديسمبر' };
 /** Arapça sayı + ad: 1 → tekil, 2 → ikil, 3–10 → çoğul, 11+ → tekil (mansub). */
@@ -96,6 +96,7 @@ export const K = (s) => ({
   onayBekleyenSayi: (m, n) => `حجوزات بانتظار تأكيدك: ${n}. إن لم تؤكد في الوقت المحدد يُردّ المبلغ إلى العميل.`,
   msjKabul: (m, k) => `أكّد ${k === 'Yat sahibi' ? 'مالك اليخت' : 'المنظِّم'} الحجز. حجزك مؤكَّد.`,
   msjKiralandi: (m, t, k, d) => `حجز جديد: استُلمت الدفعة (${t}) وهي محفوظة لدى iyzico. يجب أن يؤكد ${k === 'Yat sahibi' ? 'مالك اليخت' : 'المنظِّم'} قبل ${d}؛ وإلا يُردّ المبلغ كاملًا إلى بطاقة العميل تلقائيًا.`,
+  msjYeniKesin: (m, t) => `حجز جديد: تم استلام الدفعة (${t})؛ تأكد الحجز. تبقى لدى iyzico حتى اكتمال الخدمة.`,
   msjRed: (m, k, sebep, t) => `رفض ${k === 'Yat sahibi' ? 'مالك اليخت' : 'المنظِّم'} الحجز${sebep ? ` (${sebep})` : ''}. رُدّ ${t} إلى بطاقة العميل؛ وتعتمد مدة ظهوره على البنك.`,
   msjKabulSuresi: (m, k, t) => `أُلغي الحجز لأن ${k === 'Yat sahibi' ? 'مالك اليخت' : 'المنظِّم'} لم يؤكده في الوقت المحدد. رُدّ ${t} إلى بطاقة العميل؛ وتعتمد مدة ظهوره على البنك.`,
   fiyatGuncel: (m, t) => `تغيّر السعر: الإجمالي الجديد ${t}. راجعه وحاول مرة أخرى.`,

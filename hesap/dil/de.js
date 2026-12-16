@@ -1,6 +1,6 @@
 // Hesap sitesi · Almanca paket. Sözlük üretilir (dil/de-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
 // K: ceviri.js'teki kural kimlikleri; işlevler String.replace geri çağrısıdır (ilk bağımsız değişken eşleşmenin tamamı).
-export { S } from './de-sozluk.js';
+export { S } from './de-sozluk.js?v=d1f776d4bf';
 
 const say = (n, bir, cok) => `${n} ${Number(n) === 1 ? bir : cok}`;
 const AY = { Ocak: 'Januar', Şubat: 'Februar', Mart: 'März', Nisan: 'April', Mayıs: 'Mai', Haziran: 'Juni', Temmuz: 'Juli', Ağustos: 'August', Eylül: 'September', Ekim: 'Oktober', Kasım: 'November', Aralık: 'Dezember' };
@@ -91,6 +91,7 @@ export const K = (s) => ({
   onayBekleyenSayi: (m, n) => `${Number(n) === 1 ? '1 Buchung wartet' : `${n} Buchungen warten`} auf Ihre Bestätigung. Bestätigen Sie nicht rechtzeitig, erhält der Gast die Zahlung zurück.`,
   msjKabul: (m, k) => `${k === 'Yat sahibi' ? 'Der Yachteigner' : 'Der Veranstalter'} hat die Buchung bestätigt. Ihre Buchung ist verbindlich.`,
   msjKiralandi: (m, t, k, d) => `Neue Buchung: Zahlung (${t}) eingegangen und bei iyzico verwahrt. ${k === 'Yat sahibi' ? 'Der Yachteigner' : 'Der Veranstalter'} muss bis ${d} bestätigen; andernfalls wird die gesamte Zahlung automatisch auf die Karte des Gastes erstattet.`,
+  msjYeniKesin: (m, t) => `Neue Buchung: Zahlung (${t}) erhalten; die Buchung ist bestätigt. Sie wird bis zum Abschluss der Leistung bei iyzico verwahrt.`,
   msjRed: (m, k, sebep, t) => `${k === 'Yat sahibi' ? 'Der Yachteigner' : 'Der Veranstalter'} hat die Buchung abgelehnt${sebep ? ` (${sebep})` : ''}. ${t} wurden auf die Karte des Gastes erstattet; die Dauer der Gutschrift hängt von der Bank ab.`,
   msjKabulSuresi: (m, k, t) => `Die Buchung wurde storniert, weil ${k === 'Yat sahibi' ? 'der Yachteigner' : 'der Veranstalter'} nicht rechtzeitig bestätigt hat. ${t} wurden auf die Karte des Gastes erstattet; die Dauer der Gutschrift hängt von der Bank ab.`,
   fiyatGuncel: (m, t) => `Der Preis hat sich geändert: neuer Gesamtbetrag ${t}. Bitte prüfen und erneut versuchen.`,

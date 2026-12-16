@@ -1,5 +1,5 @@
 // Hesap sitesi · Fransızca paket. Sözlük üretilir (dil/fr-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
-export { S } from './fr-sozluk.js';
+export { S } from './fr-sozluk.js?v=d1f776d4bf';
 
 const say = (n, bir, cok) => `${n} ${Number(n) <= 1 ? bir : cok}`;
 const AY = { Ocak: 'janvier', Şubat: 'février', Mart: 'mars', Nisan: 'avril', Mayıs: 'mai', Haziran: 'juin', Temmuz: 'juillet', Ağustos: 'août', Eylül: 'septembre', Ekim: 'octobre', Kasım: 'novembre', Aralık: 'décembre' };
@@ -91,6 +91,7 @@ export const K = (s) => ({
   onayBekleyenSayi: (m, n) => `${Number(n) === 1 ? '1 réservation attend' : `${n} réservations attendent`} votre confirmation. Sans confirmation à temps, le paiement est remboursé au client.`,
   msjKabul: (m, k) => `${k === 'Yat sahibi' ? 'Le propriétaire du yacht' : 'L’organisateur'} a confirmé la réservation. Votre réservation est confirmée.`,
   msjKiralandi: (m, t, k, d) => `Nouvelle réservation : paiement (${t}) reçu et conservé par iyzico. ${k === 'Yat sahibi' ? 'Le propriétaire du yacht' : 'L’organisateur'} doit confirmer avant le ${d} ; sinon, la totalité est automatiquement remboursée sur la carte du client.`,
+  msjYeniKesin: (m, t) => `Nouvelle réservation : paiement (${t}) reçu ; la réservation est confirmée. Il est conservé par iyzico jusqu’à la fin de la prestation.`,
   msjRed: (m, k, sebep, t) => `${k === 'Yat sahibi' ? 'Le propriétaire du yacht' : 'L’organisateur'} a refusé la réservation${sebep ? ` (${sebep})` : ''}. ${t} ont été remboursés sur la carte du client ; le délai d’apparition dépend de la banque.`,
   msjKabulSuresi: (m, k, t) => `La réservation a été annulée car ${k === 'Yat sahibi' ? 'le propriétaire du yacht' : 'l’organisateur'} n’a pas confirmé à temps. ${t} ont été remboursés sur la carte du client ; le délai d’apparition dépend de la banque.`,
   fiyatGuncel: (m, t) => `Le prix a changé : nouveau total ${t}. Vérifiez puis réessayez.`,

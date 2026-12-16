@@ -1,9 +1,9 @@
 // Rezervasyon belgesi: yalnızca müşteri, hizmet veren ve yönetici açabilir. Yazdır = PDF.
 // İlandan kiralamada (b.ozet) sözleşme maddeleri yoktur: rezervasyon özeti (kalemler, iptal kuralı, onay) gösterilir.
-import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, parametre, siteSayfa, tarih, telefonKarti, tl, ustSerit, yukleniyor, zaman } from './uyg.js';
-import { kalanKarti, kalemAdi } from './teklif-gorunum.js';
-import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js';
-import { EN } from './ceviri.js';
+import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, parametre, siteSayfa, tarih, telefonKarti, tl, ustSerit, yukleniyor, zaman } from './uyg.js?v=d1f776d4bf';
+import { kalanKarti, kalemAdi } from './teklif-gorunum.js?v=d1f776d4bf';
+import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js?v=d1f776d4bf';
+import { EN } from './ceviri.js?v=d1f776d4bf';
 
 async function ana() {
   const id = parametre('id');
@@ -116,7 +116,7 @@ function ozetBelgesi(b) {
       h('p', {}, h('b', {}, h('span', { metin: 'Toplam' }), ' ', h('span', { metin: tl(c.bedel.fiyat) }))),
       h('p', { sinif: 'soluk kucuk', metin: 'Tamamı kartla, iyzico üzerinden ödendi.' }),
     ),
-    bolum('Onay', h('p', { metin: 'Hizmet veren rezervasyonu ödemeden sonra 24 saat içinde onaylar; onaylamaz ya da reddederse ödemenin tamamı kartınıza iade edilir.' })),
+    bolum('Kesinleşme', h('p', { metin: 'Rezervasyon ödeme alındığı anda kesinleşir. Hizmet veren hizmeti sunamazsa ödemenin tamamı kartınıza iade edilir.' })),
     bolum(`İptal kuralı · ${b.ozet.iptal.ad}`, h('p', { metin: b.ozet.iptal.metin }), h('p', { metin: 'Hizmet veren iptal ederse ödemenin tamamı kartınıza iade edilir.' })),
     bolum('Hava koşulları', h('p', { metin: 'Hava koşulları nedeniyle hizmet yapılamazsa yeni bir tarih belirlenir; anlaşılamazsa ödediğiniz tutarın tamamı kartınıza iade edilir.' })),
     bolum('Ödeme ve aktarım', h('p', { metin: 'Ödeme hizmet tamamlanana kadar iyzico’da bekler; hizmetten 24 saat sonra hizmet verene aktarılır. Bir sorun olursa bu sürede bildirin.' })),

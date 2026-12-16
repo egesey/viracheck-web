@@ -1,9 +1,9 @@
 // Mesajlar: üç bölmeli gelen kutusu (sohbetler · yazışma · ayrıntılar). /mesajlar#id=<sohbet>
 // Sohbet yalnızca sorular içindir: teklif ve sözleşme yok, müşteri ilandan doğrudan kiralar (kirala.html).
-// Kiralanan rezervasyonlar sohbete kart olarak düşer; hizmet veren buradan onaylar ya da reddeder.
+// Kiralanan rezervasyonlar sohbete kart olarak düşer (ödeme alınınca kesinleşir).
 // İptal / sorun görünümleri açılır pencere değil, yazışma bölmesinin içinde açılır. Yeni mesajlar birkaç saniyede bir alınır.
-import { adres, SITE, siteSayfa, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, okunmamisYaz, parametre, telefonKarti, tl, ustSerit, yukleniyor } from './uyg.js';
-import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js';
+import { adres, SITE, siteSayfa, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, okunmamisYaz, parametre, telefonKarti, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
+import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js?v=d1f776d4bf';
 
 const ARALIK = 4000;
 const LISTE_ARALIK = 15000;
@@ -190,7 +190,7 @@ async function ana() {
         'ul',
         { sinif: 'gk-guven' },
         h('li', {}, svg('kilit'), h('span', {}, h('b', { metin: 'Kayıtlı yazışma' }), 'Mesajlar şifreli saklanır; telefon, IBAN ve site dışı ödeme paylaşılamaz.')),
-        h('li', {}, svg('belge'), h('span', {}, h('b', { metin: 'Onay' }), 'Kiralamadan sonra hizmet veren 24 saat içinde onaylar; onaylamazsa ödeme otomatik iade edilir.')),
+        h('li', {}, svg('belge'), h('span', {}, h('b', { metin: 'Anında kesinleşir' }), 'Ödeme alınınca rezervasyon hemen kesinleşir; hizmet veren sunamazsa ödemenin tamamı iade edilir.')),
         h('li', {}, svg('odeme'), h('span', {}, h('b', { metin: 'Ödeme' }), 'Ödeme yalnızca ViraCheck üzerinden, iyzico güvencesiyle yapılır; para hizmetten sonrasına kadar bekler.')),
       ),
     );
@@ -233,7 +233,7 @@ async function ana() {
       durumEl.textContent = liste.length ? liste[0][1].durumYazi : 'Sohbet açık';
       if (sagTeklif.querySelector('.onay-satir')) return;
       bosalt(sagTeklif);
-      if (!liste.length) sagTeklif.append(h('p', { sinif: 'soluk kucuk', metin: rol === 'ortak' ? 'Müşteri ilanınızdan kiraladığında rezervasyon burada görünür; onaylamanız için 24 saatiniz olur.' : 'İlandan kiraladığınızda rezervasyonunuz burada ve sohbette görünür.' }));
+      if (!liste.length) sagTeklif.append(h('p', { sinif: 'soluk kucuk', metin: rol === 'ortak' ? 'Müşteri ilanınızdan kiraladığında rezervasyon burada görünür.' : 'İlandan kiraladığınızda rezervasyonunuz burada ve sohbette görünür.' }));
       for (const [tid, t] of liste) {
         sagTeklif.append(h('div', { sinif: 'gk-teklif-ozet' }, h('div', {}, h('b', { metin: tl(t.teklif.fiyat) }), h('small', { metin: hizmetZamani(t.teklif) })), durumRozeti(t), teklifDugmeleri(t, tid)));
       }

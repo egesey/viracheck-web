@@ -1,6 +1,6 @@
 // Giriş aktarımı penceresi (ana sitedeki sohbet kutusu açar): oturum varsa tek kullanımlık kod üretip
 // yalnızca izinli kökene gönderir ve kapanır; yoksa önce Google ile giriş. Kod 60 saniye geçerlidir.
-import { adres, DEVIR_KOKENLERI, bosalt, cagir, googleGiris, h, kullanici } from './uyg.js';
+import { adres, DEVIR_KOKENLERI, bosalt, cagir, googleGiris, h, kullanici } from './uyg.js?v=d1f776d4bf';
 
 const kap = document.getElementById('ana');
 const koken = new URLSearchParams(location.search).get('koken') ?? '';

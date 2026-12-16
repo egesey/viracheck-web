@@ -1,5 +1,5 @@
 // Belge doğrulama: herkese açık. Belge no + doğrulama kodu bir kayıtla eşleşiyor mu? Kişisel veri gösterilmez.
-import { bosalt, cagir, h, kullanici, parametre, tarih, ustSerit, zaman } from './uyg.js';
+import { bosalt, cagir, h, kullanici, parametre, tarih, ustSerit, zaman } from './uyg.js?v=d1f776d4bf';
 
 async function ana() {
   ustSerit(await kullanici());

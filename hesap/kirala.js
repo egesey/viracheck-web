@@ -1,10 +1,10 @@
 // İlandan kiralama: ilan sayfasındaki "Kirala" buraya seçimle gelir (/hesap/kirala.html?h=<ortak:hizmet>&tarih=…).
 // Teklif ve sözleşme yok: tutar ilandaki fiyattan SUNUCUDA hesaplanır (m.fiyat), müşteri giriş yapıp tamamını
-// iyzico ile öder (m.kirala → iyzico ödeme sayfası). Hizmet veren 24 saat içinde onaylar; onaylamazsa ödeme
+// iyzico ile öder (m.kirala → iyzico ödeme sayfası). Ödeme alınınca rezervasyon kesinleşir; hizmet verene onay sorulmaz. Hizmet veren sunamazsa ödeme
 // otomatik iade edilir.
-import { DIL } from './ceviri.js';
-import { bosalt, cagir, girisKarti, h, kullanici, siteSayfa, tarih, tl, ustSerit, yukleniyor } from './uyg.js';
-import { kalemAdi } from './teklif-gorunum.js';
+import { DIL } from './ceviri.js?v=d1f776d4bf';
+import { bosalt, cagir, girisKarti, h, kullanici, siteSayfa, tarih, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
+import { kalemAdi } from './teklif-gorunum.js?v=d1f776d4bf';
 
 const TELEFON_ANAHTARI = 'vc.odeme.tel';
 const yerelOku = (k) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } };
@@ -97,7 +97,7 @@ async function ana() {
     h(
       'ul',
       { sinif: 'odeme-guvence' },
-      h('li', { metin: yat ? 'Yat sahibi rezervasyonu 24 saat içinde onaylar; onaylamazsa ödediğiniz tutarın tamamı otomatik olarak kartınıza iade edilir.' : 'Organizatör rezervasyonu 24 saat içinde onaylar; onaylamazsa ödediğiniz tutarın tamamı otomatik olarak kartınıza iade edilir.' }),
+      h('li', { metin: yat ? 'Rezervasyon ödeme alındığı anda kesinleşir; onay beklemezsiniz. Kalkış yeri ve yat sahibinin telefonu hemen e-postanıza gelir.' : 'Rezervasyon ödeme alındığı anda kesinleşir; onay beklemezsiniz. Organizatörün telefonu ve buluşma bilgileri hemen e-postanıza gelir.' }),
       h('li', { metin: 'Para hizmet tamamlanana kadar iyzico’da bekler; hizmetten 24 saat sonra hizmet verene aktarılır. Bir sorun olursa bu sürede bildirin.' }),
       h('li', {}, h('b', { metin: 'İptal kuralı' }), ' · ', h('b', { metin: f.iptal.ad }), h('br'), h('span', { metin: f.iptal.metin })),
       h('li', { metin: 'Hava koşulları nedeniyle hizmet yapılamazsa yeni bir tarih belirlenir; anlaşılamazsa ödediğiniz tutarın tamamı kartınıza iade edilir.' }),

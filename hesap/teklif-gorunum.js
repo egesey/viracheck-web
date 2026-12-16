@@ -1,7 +1,7 @@
 // Teklifin müşteriye görünümü ve ödeme: teklif bağlantısı sayfası, sohbet ekranı ve belge sayfası ortak kullanır.
 // Ödeme ViraCheck'in iyzico ödeme sayfasında kartla yapılır; para hizmetten sonrasına kadar iyzico'da bekler.
-import { DIL, EN } from './ceviri.js';
-import { bosalt, durumRozeti, gun, h, hizmetZamani, tarih, tl, zaman } from './uyg.js';
+import { DIL, EN } from './ceviri.js?v=d1f776d4bf';
+import { bosalt, durumRozeti, gun, h, hizmetZamani, tarih, tl, zaman } from './uyg.js?v=d1f776d4bf';
 
 const TELEFON_ANAHTARI = 'vc.odeme.tel';
 const yerelOku = (k) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } };

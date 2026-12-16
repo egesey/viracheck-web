@@ -1,7 +1,7 @@
 // Ödeme sonucu: iyzico ödeme sayfasından dönüşte (/hesap/odeme.html?o=<ödeme>). Sonuç sunucuda iyzico'dan
 // doğrulanır; bu sayfa yalnızca durumu gösterir (işleniyorsa birkaç kez yeniden sorar).
-import { adres, bosalt, cagir, girisKarti, h, kullanici, tarih, tl, ustSerit, yukleniyor } from './uyg.js';
-import { kabulBekliyor, kabulBilgisi } from './iade.js';
+import { adres, bosalt, cagir, girisKarti, h, kullanici, tarih, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
+import { kabulBekliyor, kabulBilgisi } from './iade.js?v=d1f776d4bf';
 
 const KISIM = { kapora: 'Kapora', kalan: 'Kalan ödeme', tamami: 'Ödeme' };
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -38,7 +38,7 @@ async function ana() {
         h('p', {}, h('b', { metin: s.baslik }), ` · ${KISIM[s.kisim]} ${tl(s.tutar)}`),
         onayBekliyor ? kabulBilgisi(r, 'musteri') : null,
         r?.teklif?.kaynak === 'ilan' && s.kisim !== 'kalan'
-          ? h('p', { sinif: 'bildirim', metin: r.teklif.tur === 'yat' ? 'Yat sahibi onaylayınca buluşma yeri, saat ve yat sahibinin telefon numarası e-posta adresinize gönderilir.' : 'Organizatörün telefon numarası ve rezervasyonunuzun bütün bilgileri e-posta adresinize gönderildi.' })
+          ? h('p', { sinif: 'bildirim', metin: r.teklif.tur === 'yat' ? 'Buluşma yeri, saat ve yat sahibinin telefon numarası e-posta adresinize gönderildi.' : 'Organizatörün telefon numarası ve rezervasyonunuzun bütün bilgileri e-posta adresinize gönderildi.' })
           : null,
         h('p', { metin: 'Ödemeniz hizmet tamamlanana kadar iyzico güvencesinde bekler; hizmetten 24 saat sonra hizmet verene aktarılır.' }),
         r?.odeme?.siradaki?.kisim === 'kalan' ? h('p', { sinif: 'bildirim', metin: `Kalan ${tl(r.odeme.siradaki.tutar)} tutarı en geç ${tarih(r.odeme.kalanSonGun)} tarihine kadar ödemeyi unutmayın.` }) : null,
