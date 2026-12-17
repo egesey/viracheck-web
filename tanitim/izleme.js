@@ -42,7 +42,10 @@
     for (var i = 0; i < n; i++) s += abc[a[i] % abc.length];
     return s;
   }
+  // Botlar, otomatik tarayıcılar ve hız testleri (Lighthouse/PageSpeed) ziyaretçi sayılmaz.
+  var OTOMATIK = !!navigator.webdriver || /bot|crawl|spider|slurp|lighthouse|headless|pagespeed|gtmetrix|pingdom|preview|prerender/i.test(navigator.userAgent || '');
   function gonder(o) {
+    if (OTOMATIK) return;
     var govde = JSON.stringify(o);
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(UC, govde)) return;
@@ -63,7 +66,7 @@
     var g = rastgele(16);
     var kaynak = '';
     if (yeni && document.referrer) {
-      try { var r = new URL(document.referrer); if (r.hostname !== location.hostname) kaynak = r.hostname + r.pathname; } catch (e) { /* yok */ }
+      try { var r = new URL(document.referrer); if (r.hostname !== location.hostname) kaynak = r.hostname; } catch (e) { /* yok */ }
     }
     var p = new URLSearchParams(location.search), kampanya = p.get('utm_source') || p.get('ref') || p.get('o') || '';
     gonder({ e: 'g', z: z, o: o, g: g, yo: yeni ? 1 : 0, p: location.pathname.slice(0, 160), b: (document.title || '').slice(0, 120), d: DIL, c: cihaz(), r: kaynak.slice(0, 160), k: kampanya.slice(0, 40) });
@@ -152,7 +155,7 @@
   if (document.body) altBilgi(); else document.addEventListener('DOMContentLoaded', altBilgi);
 
   // Gizlilik sayfasındaki "izni değiştir" bağlantısı için.
-  window.vcIzinSifirla = function () { try { localStorage.removeItem(IZIN); localStorage.removeItem(Z); } catch (e) { /* yok */ } location.reload(); };
+  window.vcIzinSifirla = function () { try { localStorage.removeItem(IZIN); localStorage.removeItem(Z); sessionStorage.removeItem(OTURUM); } catch (e) { /* yok */ } location.reload(); };
 
   // Gizlilik sayfalarındaki "ölçüm iznini değiştir" bağlantıları.
   document.addEventListener('click', function (e) {
