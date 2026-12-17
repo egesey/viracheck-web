@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-j2asB5KexBR8VZipxEU6FgJ+itDr2bHh2hSpwB1Qug8=' 'sha256-ifElELUkNvxou0Njtc4BYxkn2nvDh6l6p7VTVqA/BrI=' 'sha256-LXjk81xkXdUIVtwHYgYNDIqQBZXFIkeL2gsBJyH3p4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-j2asB5KexBR8VZipxEU6FgJ+itDr2bHh2hSpwB1Qug8=' 'sha256-AClsPhOBroya39yQN7ZSOE6Ms+1+2M2/5D2VqAGnxo8=' 'sha256-LXjk81xkXdUIVtwHYgYNDIqQBZXFIkeL2gsBJyH3p4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Événements en yacht — demande en mariage, anniversaire et fêtes en mer | ViraCheck</title>
@@ -267,7 +267,7 @@
   });
 
   // Mesaj penceresi
-  var D = {yerel: 'fr-FR', gunler: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], ozel: {'02-14': 'Saint-Valentin', '12-31': 'Réveillon du Nouvel An'}, sec: 'Choisissez la date', esnek: 'Ma date est flexible', yer: 'En bateau', m1: 'Bonjour, ', m3: 'je souhaiterais des informations sur votre formule «', m4: '» en bateau.', tarih: 'Date : ', esnekM: 'flexible', saat: 'Horaire : ', kisi: 'Invités : ', ekstra: 'Options : ', not: 'Note : '};
+  var D = {yerel: 'fr-FR', gunler: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], ozel: {'02-14': 'Saint-Valentin', '12-31': 'Réveillon du Nouvel An'}, sec: 'Choisissez la date', esnek: 'Ma date est flexible', yer: 'En bateau', m1: 'Bonjour, ', m3: 'je souhaiterais des informations sur votre formule « ', m4: ' » en bateau.', tarih: 'Date : ', esnekM: 'flexible', saat: 'Horaire : ', kisi: 'Invités : ', ekstra: 'Options : ', not: 'Note : '};
   var veri = { ortaklar: [] };
   try { veri = JSON.parse(document.getElementById('og-veri').textContent); } catch (e) {}
   function $(i) { return document.getElementById(i); }
