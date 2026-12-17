@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-EArtXkm7vfPfS57I8EX68luKXS+Wd+oz9rbs4S6eofY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-EArtXkm7vfPfS57I8EX68luKXS+Wd+oz9rbs4S6eofY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>استئجار يخت في بودروم — غوليت ويخت بمحرك وجولات بحرية | ViraCheck</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/yacht-charter-bodrum-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/bodrum-yat-kiralama.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -76,8 +79,8 @@
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
 </head>
 <body class="tekne-sayfa liman-sayfa">
 <header class="ust" id="ust">
@@ -108,7 +111,7 @@
 <section class="ad-bolum ad-2" id="yatlar">
   <div class="ic">
     <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">اليخوت في بودروم</span><h2>اختر <em>يختك.</em></h2></div>
-      <p>اضغط على نوع لترى يخوت بودروم من هذا النوع، ثم اختر تاريخك. الأسعار هي أدنى أسعار الصيف في الموانئ الرئيسية بتركيا.</p></div>
+      <p>اضغط على نوع لترى يخوت بودروم من هذا النوع، ثم اختر تاريخك. الأسعار ليست خاصة بالمدينة: إنها أدنى أسعار صيف 2026 في الموانئ الرئيسية بتركيا. تظهر الأسعار الحالية والتوفر في بودروم على صفحة شريكنا عند اختيار التاريخ.</p></div>
     <div class="tn-izgara bel">
       <a class="tn-kart" href="yacht-charter-ar.html?liman=bodrum&amp;tekne=gulet">
         <picture><source srcset="img/tur-gulet.webp" type="image/webp"><img src="img/tur-gulet.jpg" alt="" loading="lazy" width="1200" height="900"></picture>
@@ -198,7 +201,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">استئجار القوارب والجولات البحرية ومساعد الإبحار. اثنتا عشرة دولة في تطبيق واحد.</p>
       </div>
-      <div><h4>استكشف</h4><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات بحرية في إسطنبول</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="index-ar.html#fiyat">الأسعار</a></li><li><a href="index-ar.html#sss">الأسئلة الشائعة</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="bodrum-yat-kiralama.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>قانوني</h4><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
+      <div><h2>استكشف</h2><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات على اليخوت</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="index-ar.html#fiyat">الأسعار</a></li><li><a href="index-ar.html#sss">الأسئلة الشائعة</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="bodrum-yat-kiralama.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>قانوني</h2><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · لا يحل محل التحذيرات البحرية الرسمية أو تقدير الربان.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>

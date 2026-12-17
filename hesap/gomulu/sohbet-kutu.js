@@ -8,8 +8,8 @@
 //
 // Hâller: giriş/ilk mesaj (talep + mesaj → s.baslat) · sohbet (mesajlar, teklif kartları, ödeme adımları)
 // · sözleşme (teklifin tamamı ve onay; kutunun içinde tam görünüm, açılır pencere yok) · kendi ilanı.
-import { adres, auth, bosalt, cagir, durumRozeti, googleGiris, h, hizmetZamani, kullanici, hesapIleGiris, sessizOturum, telefonKarti, tl } from '../uyg.js?v=d1f776d4bf';
-import { EK_ORG_YAZI, EK_YAZI, KIRALA_ORG, KIRALA_YAZI } from './sohbet-dil.js?v=d1f776d4bf';
+import { adres, auth, bosalt, cagir, durumRozeti, googleGiris, h, hizmetZamani, kullanici, hesapIleGiris, sessizOturum, telefonKarti, tl } from '../uyg.js?v=9de552b0aa';
+import { EK_ORG_YAZI, EK_YAZI, KIRALA_ORG, KIRALA_YAZI } from './sohbet-dil.js?v=9de552b0aa';
 
 const ARALIK = 4000;
 const YAZI = {

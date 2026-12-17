@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-b871VoOrsnovLXsbPBj0rTTC6x3GelKRpTbyzeZe6Yg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://tiles.openfreemap.org https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-AnhNLFf/noPbTR/QPs9K+8aDmqL8Nkuiw7YNWHtwkRU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.open-meteo.com https://tiles.openfreemap.org https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Koylar ve Plajlar — Koy Bulucu, Mavi Bayrak | ViraCheck</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/coves-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/koylar.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -61,9 +64,9 @@
 <meta property="og:url" content="https://viracheck.com.tr/tanitim/koylar.html">
 <meta property="og:image" content="https://viracheck.com.tr/tanitim/img/koy-kahraman.jpg">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="deniz.css?v=4c02d942c1">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="deniz.css?v=82ca7b2f7f">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 </head>
 <body class="tekne-sayfa deniz-sayfa koylar-sayfa">
@@ -261,14 +264,13 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Tekne kiralama, tekne turu ve seyir asistanı. On iki ülkede, tek uygulamada.</p>
       </div>
-      <div><h4>Keşfet</h4><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="istanbul-organizasyon.html">İstanbul organizasyonları</a></li><li><a href="sahibinden-yat.html">Sahibinden yatlar</a></li><li><a href="satilik-yat.html">Satılık yatlar</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="index.html#fiyat">Fiyat</a></li><li><a href="index.html#sss">Sık sorulanlar</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="coves.html" hreflang="en">English</a></li></ul></div><div><h4>Yasal</h4><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
+      <div><h2>Keşfet</h2><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="istanbul-organizasyon.html">Teknede organizasyonlar</a></li><li><a href="sahibinden-yat.html">Sahibinden yatlar</a></li><li><a href="satilik-yat.html">Satılık yatlar</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="index.html#fiyat">Fiyat</a></li><li><a href="index.html#sss">Sık sorulanlar</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="coves.html" hreflang="en">English</a></li></ul></div><div><h2>Yasal</h2><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
     </div>
     <p class="veri">Hava ve deniz verileri: <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · Koy ve plaj verileri © <a href="https://www.openstreetmap.org">OpenStreetMap</a> katkıda bulunanları · Mavi Bayrak: <a href="https://www.blueflag.global">FEE</a>, 2026 sezonu</p>
     <div class="dip"><span>© 2026 ViraCheck · Resmî denizcilik uyarılarının ve kaptanın kararının yerine geçmez.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>
 </footer>
 
-<script src="vendor/maplibre/maplibre-gl.js"></script>
 <script>
 (function () {
   'use strict';
@@ -361,6 +363,29 @@
     if (!harita) return;
     harita.fitBounds(sinirlar, { padding: dolgu || 24, duration: hareketAz ? 0 : 1100, essential: true });
   }
+  // Harita kütüphanesi (~800 KB) sayfayı bekletmesin: harita ekrana yaklaşınca yüklenir. Yüklenemez ya da
+  // 15 sn içinde açılamazsa liste kendi başına çalışmaya devam eder ve haritanın yerine not çıkar.
+  function haritaYok() {
+    if (haritaHazir) return;
+    try { if (harita) harita.remove(); } catch (e) { /* yok */ }
+    harita = null;
+    $('kb-harita').innerHTML = '<p class="kb-harita-yok">Harita bu tarayıcıda gösterilemiyor. Koylar yandaki listede.</p>';
+  }
+  var haritaIstendi = false;
+  function haritaYukle() {
+    if (haritaIstendi) return; haritaIstendi = true;
+    var sc = document.createElement('script');
+    sc.src = 'vendor/maplibre/maplibre-gl.js';
+    sc.onload = haritaKur;
+    sc.onerror = haritaYok;
+    document.head.appendChild(sc);
+    setTimeout(function () { if (!haritaHazir) haritaYok(); }, 15000);
+  }
+  if ('IntersectionObserver' in window) {
+    var hgoz = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { hgoz.disconnect(); haritaYukle(); } }, { rootMargin: '400px 0px' });
+    hgoz.observe($('kb-harita'));
+  } else haritaYukle();
+  function haritaKur() {
   try {
     harita = new maplibregl.Map({
       container: 'kb-harita',
@@ -413,9 +438,10 @@
       haritaHazir = true;
       hazirsa();
     });
+    harita.on('error', function (e) { if (!haritaHazir && e && e.error && /style|Failed to fetch|NetworkError/i.test(String(e.error.message || e.error))) haritaYok(); });
   } catch (e) {
-    harita = null;
-    $('kb-harita').innerHTML = '<p class="kb-harita-yok">Harita bu tarayıcıda gösterilemiyor. Koylar yandaki listede.</p>';
+    haritaYok();
+  }
   }
 
   function genelCiz() {

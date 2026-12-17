@@ -32,7 +32,7 @@
 .yd-bas-fiyat small{font:600 .66rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--soluk); margin-right:6px}
 .yd-bas-fiyat b{font:500 2.6rem/1 var(--serif); color:#0F1E2D; font-variant-numeric:lining-nums}
 .yd-bas-fiyat span{color:var(--soluk)}
-.yd-bas-dug{display:inline-flex; align-items:center; gap:12px; height:50px; padding:0 26px; background:linear-gradient(180deg,#CDA86E,#A9824B 60%,#94713D); color:#fff; font:600 .74rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; transition:transform .25s, box-shadow .25s; box-shadow:0 14px 30px -16px rgba(148,113,61,.75)}
+.yd-bas-dug{display:inline-flex; align-items:center; gap:12px; height:50px; padding:0 26px; background:linear-gradient(180deg,#CDA86E,#A9824B 60%,#94713D); color:#0B1B2B; font:600 .74rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; transition:transform .25s, box-shadow .25s; box-shadow:0 14px 30px -16px rgba(148,113,61,.75)}
 .yd-bas-dug:hover{transform:translateY(-2px); box-shadow:0 18px 36px -14px rgba(148,113,61,.85)}
 .yd-rozetler{list-style:none; display:flex; flex-wrap:wrap; gap:10px; padding:0; margin:28px 0 30px}
 .yd-rozetler li{display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid rgba(21,33,45,.14); font:500 .82rem/1 var(--sans); color:var(--metin); border-radius:40px; background:rgba(255,255,255,.7); box-shadow:0 6px 16px -12px rgba(11,27,43,.3)}
@@ -201,7 +201,7 @@
 .yd-hesap dd{margin:0; text-align:right; font-variant-numeric:tabular-nums}
 .yd-hesap .top{padding-top:12px; border-top:1px solid var(--cizgi); color:var(--metin); font-weight:600}
 .yd-hesap dd.top{font:500 1.6rem/1 var(--serif)}
-.yd-cta{width:100%; display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:58px; border:0; background:linear-gradient(180deg,#CDA86E 0%,#A9824B 55%,#94713D 100%); color:#fff; font:600 .76rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; cursor:pointer; transition:transform .25s, box-shadow .25s, filter .25s; box-shadow:0 16px 32px -16px rgba(169,130,75,.9)}
+.yd-cta{width:100%; display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:58px; border:0; background:linear-gradient(180deg,#CDA86E 0%,#A9824B 55%,#94713D 100%); color:#0B1B2B; font:600 .76rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; cursor:pointer; transition:transform .25s, box-shadow .25s, filter .25s; box-shadow:0 16px 32px -16px rgba(169,130,75,.9)}
 .yd-cta:hover{transform:translateY(-2px); filter:brightness(1.05); box-shadow:0 22px 40px -16px rgba(169,130,75,.95)}
 .yd-cta .ik{width:18px; height:18px}
 .yd-cta.kucuk{width:auto; min-height:46px; padding:0 20px; font-size:.68rem}

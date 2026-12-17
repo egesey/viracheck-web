@@ -2,9 +2,9 @@
 // Teklif ve sözleşme yok: tutar ilandaki fiyattan SUNUCUDA hesaplanır (m.fiyat), müşteri giriş yapıp tamamını
 // iyzico ile öder (m.kirala → iyzico ödeme sayfası). Ödeme alınınca rezervasyon kesinleşir; hizmet verene onay sorulmaz. Hizmet veren sunamazsa ödeme
 // otomatik iade edilir.
-import { DIL } from './ceviri.js?v=d1f776d4bf';
-import { bosalt, cagir, girisKarti, h, kullanici, siteSayfa, tarih, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
-import { kalemAdi } from './teklif-gorunum.js?v=d1f776d4bf';
+import { DIL } from './ceviri.js?v=9de552b0aa';
+import { bosalt, cagir, girisKarti, h, kullanici, siteSayfa, tarih, tl, ustSerit, yukleniyor } from './uyg.js?v=9de552b0aa';
+import { kalemAdi } from './teklif-gorunum.js?v=9de552b0aa';
 
 const TELEFON_ANAHTARI = 'vc.odeme.tel';
 const yerelOku = (k) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } };

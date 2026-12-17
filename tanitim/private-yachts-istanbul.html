@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-eZe5OK8mXR6Fx4hEAtpxhcePSpjfrD3ajhsBR8jY84w=' 'sha256-VAekLZAyuYrQAQ1VRrA1yBX5qR5AFzO/YAPCnCkhNg0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-LG+FD/fETOjLcunxdBmLJpzkNUIUUkKZCOMyGmWiFJ8=' 'sha256-VAekLZAyuYrQAQ1VRrA1yBX5qR5AFzO/YAPCnCkhNg0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Private Yacht Charter in Istanbul — Charter Directly from the Owner | ViraCheck</title>
-<meta name="description" content="Charter a yacht in Istanbul directly from the owner: motor yachts, sailing yachts and gulets. Pick your date and book securely through ViraCheck.">
+<title>Private Yacht Charter — Charter Directly from the Owner | ViraCheck</title>
+<meta name="description" content="Charter a yacht directly from its owner: motor yachts, sailing yachts and gulets, from whichever harbour the yacht is based in. Pick your date and book securely through ViraCheck.">
 <link rel="canonical" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul.html">
 <link rel="alternate" hreflang="tr" href="https://viracheck.com.tr/tanitim/sahibinden-yat.html">
 <link rel="alternate" hreflang="en" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul.html">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/sahibinden-yat.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -55,7 +58,7 @@
 <script>
   try { if (JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').theme === 'dark') document.documentElement.setAttribute('data-tema', 'koyu'); } catch (e) {}
 </script>
-<meta property="og:title" content="Private Yacht Charter in Istanbul — ViraCheck">
+<meta property="og:title" content="Private Yacht Charter — ViraCheck">
 <meta property="og:description" content="No middleman: message owners who charter their own yachts directly through our site.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
@@ -65,7 +68,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"ViraCheck","item":"https://viracheck.com.tr/tanitim/index-en.html"},
- {"@type":"ListItem","position":2,"name":"Yacht charter Istanbul","item":"https://viracheck.com.tr/tanitim/yacht-charter-istanbul.html"},
+ {"@type":"ListItem","position":2,"name":"Charter & Tours","item":"https://viracheck.com.tr/tanitim/yacht-charter.html"},
  {"@type":"ListItem","position":3,"name":"Yachts from owners","item":"https://viracheck.com.tr/tanitim/private-yachts-istanbul.html"}]},
 {"@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"You choose the date and duration on the yacht’s page and pay by card. Payment is taken through ViraCheck and secured by iyzico; the owner is paid only after your charter. There are no bank transfers, deposits or cash payments."}},
@@ -73,13 +76,13 @@
  {"@type":"Question","name":"Are the prices on this page final?","acceptedAnswer":{"@type":"Answer","text":"The cards show starting prices per hour. The exact total is calculated on the yacht’s page from your date and duration; you see it before you pay and nothing is added later. The listing says whether fuel and refreshments are included."}},
  {"@type":"Question","name":"What does “Documents checked” mean?","acceptedAnswer":{"@type":"Answer","text":"We have seen the commercial licence, passenger insurance and skipper’s certificate of yachts with this badge. The number of guests shown is the licensed passenger capacity and cannot be exceeded."}},
  {"@type":"Question","name":"What if the weather turns bad?","acceptedAnswer":{"@type":"Answer","text":"If the captain does not consider it safe, the yacht does not sail. You agree a new date with the owner; if you cannot agree, your payment is refunded in full."}},
- {"@type":"Question","name":"Where does my information go?","acceptedAnswer":{"@type":"Answer","text":"Your message and the date, duration and number of guests you choose go only to the owner, and the chat is kept encrypted on record. Your phone number and email are not shared with the owner. For your safety, phone numbers, IBANs and links cannot be shared in the chat."}}]}
+ {"@type":"Question","name":"Where does my information go?","acceptedAnswer":{"@type":"Answer","text":"We forward your message, selected date, duration and number of guests only to the yacht owner you contact. The conversation is stored in encrypted form. The owner does not receive your phone number and can see your email address only in the booking summary if you make a booking. For your safety, phone numbers, IBANs and links cannot be shared in the chat."}}]}
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="organizasyon.css?v=c7c31a2acd">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="organizasyon.css?v=eee605f7bf">
 <link rel="stylesheet" href="sahibinden.css?v=edf8d6d6cd">
 </head>
 <body class="tekne-sayfa liman-sayfa sayfa-org sayfa-sahip">
@@ -97,7 +100,7 @@
 <section class="kr-kahraman">
   <picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="Yachts moored on the Bosphorus" width="2400" height="1350"></picture>
   <div class="ic">
-    <span class="etiket">Istanbul · Yachts from their owners</span>
+    <span class="etiket">Yachts from their owners</span>
     <h1>Charter <em>straight from the owner.</em></h1>
     <p class="alt">No middleman. Pick your date and book directly from owners who charter their own yachts; your payment is protected by ViraCheck.</p>
     <div class="kr-dug">
@@ -146,7 +149,7 @@
 <section class="ss-bolum" id="sorular">
   <div class="ic ss-ic">
     <div class="bel"><span class="etiket">Chartering from owners</span><h2>Your <em>questions.</em></h2><p class="ss-giris">Anything else? <a href="mailto:seymen@viracheck.com.tr">Write to us</a>.</p></div>
-    <div class="ss-liste"><details class="ss-oge bel"><summary><span>How do I pay?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>You choose the date and duration on the yacht’s page and pay by card. Payment is taken through ViraCheck and secured by iyzico; the owner is paid only after your charter. There are no bank transfers, deposits or cash payments.</p></details><details class="ss-oge bel"><summary><span>How is the booking confirmed?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Your booking is confirmed the moment your payment is received, with no waiting for approval. The departure point and the owner’s phone number are emailed to you right away. If the owner cannot deliver the charter, your payment is refunded in full to your card.</p></details><details class="ss-oge bel"><summary><span>Are the prices on this page final?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>The cards show starting prices per hour. The exact total is calculated on the yacht’s page from your date and duration; you see it before you pay and nothing is added later. The listing says whether fuel and refreshments are included.</p></details><details class="ss-oge bel"><summary><span>What does “Documents checked” mean?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>We have seen the commercial licence, passenger insurance and skipper’s certificate of yachts with this badge. The number of guests shown is the licensed passenger capacity and cannot be exceeded.</p></details><details class="ss-oge bel"><summary><span>What if the weather turns bad?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>If the captain does not consider it safe, the yacht does not sail. You agree a new date with the owner; if you cannot agree, your payment is refunded in full.</p></details><details class="ss-oge bel"><summary><span>Where does my information go?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Your message and the date, duration and number of guests you choose go only to the owner, and the chat is kept encrypted on record. Your phone number and email are not shared with the owner. For your safety, phone numbers, IBANs and links cannot be shared in the chat.</p></details></div>
+    <div class="ss-liste"><details class="ss-oge bel"><summary><span>How do I pay?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>You choose the date and duration on the yacht’s page and pay by card. Payment is taken through ViraCheck and secured by iyzico; the owner is paid only after your charter. There are no bank transfers, deposits or cash payments.</p></details><details class="ss-oge bel"><summary><span>How is the booking confirmed?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Your booking is confirmed the moment your payment is received, with no waiting for approval. The departure point and the owner’s phone number are emailed to you right away. If the owner cannot deliver the charter, your payment is refunded in full to your card.</p></details><details class="ss-oge bel"><summary><span>Are the prices on this page final?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>The cards show starting prices per hour. The exact total is calculated on the yacht’s page from your date and duration; you see it before you pay and nothing is added later. The listing says whether fuel and refreshments are included.</p></details><details class="ss-oge bel"><summary><span>What does “Documents checked” mean?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>We have seen the commercial licence, passenger insurance and skipper’s certificate of yachts with this badge. The number of guests shown is the licensed passenger capacity and cannot be exceeded.</p></details><details class="ss-oge bel"><summary><span>What if the weather turns bad?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>If the captain does not consider it safe, the yacht does not sail. You agree a new date with the owner; if you cannot agree, your payment is refunded in full.</p></details><details class="ss-oge bel"><summary><span>Where does my information go?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>We forward your message, selected date, duration and number of guests only to the yacht owner you contact. The conversation is stored in encrypted form. The owner does not receive your phone number and can see your email address only in the booking summary if you make a booking. For your safety, phone numbers, IBANs and links cannot be shared in the chat.</p></details></div>
   </div>
 </section>
 
@@ -161,7 +164,7 @@
   <div class="ic bel">
     <span class="etiket orta">Celebrating on board?</span>
     <h2>Add an <em>event package.</em></h2>
-    <a class="tk-ara" href="boat-events-istanbul.html"><span>Istanbul yacht events</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="tk-ara" href="boat-events-istanbul.html"><span>Boat events</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -172,7 +175,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Boat charter, boat tours and a sailing assistant. Twelve countries, one app.</p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="yacht-charter.html">Charter &amp; Tours</a></li><li><a href="yacht-charter-bodrum.html">Yacht charter Bodrum</a></li><li><a href="yacht-charter-istanbul.html">Yacht charter Istanbul</a></li><li><a href="boat-events-istanbul.html">Istanbul boat events</a></li><li><a href="private-yachts-istanbul.html">Yachts from owners</a></li><li><a href="yachts-for-sale.html">Yachts for sale</a></li><li><a href="weather.html">Weather</a></li><li><a href="coves.html">Coves</a></li><li><a href="index-en.html#fiyat">Pricing</a></li><li><a href="index-en.html#sss">FAQ</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-en.html">Partnerships</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-en.html">Photo credits</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-en.html">Privacy Policy</a></li><li><a href="kvkk-tr.html">KVKK (Türkçe)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></li></ul></div>
+      <div><h2>Explore</h2><ul><li><a href="yacht-charter.html">Charter &amp; Tours</a></li><li><a href="yacht-charter-bodrum.html">Yacht charter Bodrum</a></li><li><a href="yacht-charter-istanbul.html">Yacht charter Istanbul</a></li><li><a href="boat-events-istanbul.html">Boat events</a></li><li><a href="private-yachts-istanbul.html">Yachts from owners</a></li><li><a href="yachts-for-sale.html">Yachts for sale</a></li><li><a href="weather.html">Weather</a></li><li><a href="coves.html">Coves</a></li><li><a href="index-en.html#fiyat">Pricing</a></li><li><a href="index-en.html#sss">FAQ</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-en.html">Partnerships</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-en.html">Photo credits</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="privacy-en.html">Privacy Policy</a></li><li><a href="kvkk-tr.html">KVKK (Türkçe)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · Not a replacement for official maritime warnings or the skipper’s judgement.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>
@@ -184,7 +187,7 @@
     <div class="og-pbas">
       <picture><source id="og-foto-w" srcset="img/tur-motoryat.webp" type="image/webp"><img id="og-foto" src="img/tur-motoryat.jpg" alt="" width="1200" height="900"></picture>
       <div class="og-pbas-ic">
-        <span class="etiket">From the owner · Istanbul</span>
+        <span class="etiket">From the owner</span>
         <h2 id="og-baslik">Yacht</h2>
         <div class="og-pbas-alt"><ul class="og-pozet" id="og-ozet"></ul><span class="og-pfiyat"><small>Per hour</small><b id="og-fiyat"></b></span></div>
       </div>
@@ -254,7 +257,7 @@
   suzler.forEach(function (b) { b.addEventListener('click', function () { document.getElementById('sb-bos').hidden = [].some.call(kartlar, function (k) { return !k.hidden; }); }); });
 
   // Mesaj penceresi
-  var D = {yerel: 'en-GB', gunler: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], ozel: {'02-14': 'Valentine’s Day', '12-31': 'New Year’s Eve'}, sec: 'Choose a date', esnek: 'My date is flexible', saatK: ' hours', kisiK: ' guests', minY: 'This yacht is chartered for at least ', minS: ' hours.', kapY: 'Licensed capacity: ', kapS: ' guests.', kapA: 'This yacht takes at most ', kapA2: ' guests; please choose a bigger yacht.', m1: 'Hello, ', m3: 'I would like to charter your yacht “', m4: '” in Istanbul.', tarih: 'Date: ', esnekM: 'flexible', saat: 'Time: ', sure: 'Duration: ', kisi: 'Guests: ', not: 'Note: '};
+  var D = {yerel: 'en-GB', gunler: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], ozel: {'02-14': 'Valentine’s Day', '12-31': 'New Year’s Eve'}, sec: 'Choose a date', esnek: 'My date is flexible', saatK: ' hours', kisiK: ' guests', minY: 'This yacht is chartered for at least ', minS: ' hours.', kapY: 'Licensed capacity: ', kapS: ' guests.', kapA: 'This yacht takes at most ', kapA2: ' guests; please choose a bigger yacht.', m1: 'Hello, ', m3: 'I would like to charter your yacht “', m4: '”.', tarih: 'Date: ', esnekM: 'flexible', saat: 'Time: ', sure: 'Duration: ', kisi: 'Guests: ', not: 'Note: '};
   function $(i) { return document.getElementById(i); }
   var ortu = $('og-ortu'), baslik = $('og-baslik'), kisi = $('og-kisi'), sure = $('og-sure'), not = $('og-not');
   var mesajP = $('og-mesaj'), git = $('og-git'), yok = $('og-yok');

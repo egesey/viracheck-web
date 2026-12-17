@@ -2,11 +2,11 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-KSAygxP+BDA73tioXdZ/WpcdTCx1fgqDQZ5Qm3i6Qp4=' 'sha256-VAekLZAyuYrQAQ1VRrA1yBX5qR5AFzO/YAPCnCkhNg0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-l2WQ4Pc0iqK+5Ci8lITzf1GeBtqbfT39TjYJ1K5Ioko=' 'sha256-VAekLZAyuYrQAQ1VRrA1yBX5qR5AFzO/YAPCnCkhNg0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>İstanbul’da Sahibinden Yat Kiralama — Aracısız | ViraCheck</title>
-<meta name="description" content="İstanbul’da yatını kendisi kiralatan sahiplerle doğrudan konuşun: motoryat, yelkenli ve gulet. Tarihinizi seçin, ViraCheck üzerinden güvenle rezerve edin.">
+<title>Sahibinden Yat Kiralama — Aracısız | ViraCheck</title>
+<meta name="description" content="Yatını kendisi kiralatan sahiplerle doğrudan konuşun: motoryat, yelkenli ve gulet. Yat hangi limandaysa oradan kiralayın; tarihinizi seçin, ViraCheck üzerinden güvenle rezerve edin.">
 <link rel="canonical" href="https://viracheck.com.tr/tanitim/sahibinden-yat.html">
 <link rel="alternate" hreflang="tr" href="https://viracheck.com.tr/tanitim/sahibinden-yat.html">
 <link rel="alternate" hreflang="en" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul.html">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/sahibinden-yat.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -55,7 +58,7 @@
 <script>
   try { if (JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').theme === 'dark') document.documentElement.setAttribute('data-tema', 'koyu'); } catch (e) {}
 </script>
-<meta property="og:title" content="İstanbul’da Sahibinden Yat Kiralama — ViraCheck">
+<meta property="og:title" content="Sahibinden Yat Kiralama — ViraCheck">
 <meta property="og:description" content="Aracı şirket yok: yatını kendisi kiralatan sahiplerle sitemiz üzerinden doğrudan yazışın.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
@@ -65,7 +68,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"ViraCheck","item":"https://viracheck.com.tr/tanitim/"},
- {"@type":"ListItem","position":2,"name":"İstanbul yat kiralama","item":"https://viracheck.com.tr/tanitim/istanbul-yat-kiralama.html"},
+ {"@type":"ListItem","position":2,"name":"Kirala & Tur","item":"https://viracheck.com.tr/tanitim/tekne-kirala.html"},
  {"@type":"ListItem","position":3,"name":"Sahibinden yatlar","item":"https://viracheck.com.tr/tanitim/sahibinden-yat.html"}]},
 {"@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"Ödemeyi nasıl yapıyorum?","acceptedAnswer":{"@type":"Answer","text":"Yatın sayfasında tarihi ve süreyi seçip kartla ödersiniz. Ödeme ViraCheck üzerinden iyzico güvencesiyle alınır; yat sahibine kiralamanız bittikten sonra aktarılır. Havale, kapora ya da elden ödeme yoktur."}},
@@ -73,13 +76,13 @@
  {"@type":"Question","name":"Sayfadaki fiyatlar kesin mi?","acceptedAnswer":{"@type":"Answer","text":"Kartlardakiler saatlik başlangıç fiyatlarıdır. Kesin tutar tarihe ve süreye göre yatın sayfasında hesaplanır; ödemeden önce görürsünüz ve sonradan ek ücret çıkmaz. Yakıtın ve ikramın dahil olup olmadığı ilanda yazar."}},
  {"@type":"Question","name":"“Belgeleri kontrol edildi” ne demek?","acceptedAnswer":{"@type":"Answer","text":"Bu rozetli yatların ticari ruhsatını, yolcu sigortasını ve kaptan belgesini gördük. Yazan kişi sayısı ruhsattaki yolcu kapasitesidir ve aşılamaz."}},
  {"@type":"Question","name":"Hava bozarsa ne olur?","acceptedAnswer":{"@type":"Answer","text":"Kaptan güvenli bulmazsa yat kalkmaz. Yat sahibiyle yeni bir tarih belirlersiniz; anlaşamazsanız ödemenizin tamamı iade edilir."}},
- {"@type":"Question","name":"Bilgilerim nereye gidiyor?","acceptedAnswer":{"@type":"Answer","text":"Mesajınız ve seçtiğiniz tarih, süre ve kişi sayısı yalnızca yat sahibine iletilir; yazışma şifreli olarak kayıtlı kalır. Telefon numaranız ve e-postanız yat sahibiyle paylaşılmaz. Güvenliğiniz için yazışmada telefon, IBAN ve bağlantı paylaşılamaz."}}]}
+ {"@type":"Question","name":"Bilgilerim nereye gidiyor?","acceptedAnswer":{"@type":"Answer","text":"Mesajınız ve seçtiğiniz tarih, süre ve kişi sayısı yalnızca yat sahibine iletilir; yazışma şifreli olarak kayıtlı kalır. Telefon numaranız yat sahibiyle paylaşılmaz; e-posta adresiniz yalnızca rezervasyon yaparsanız rezervasyon özetinde görünür. Güvenliğiniz için yazışmada telefon, IBAN ve bağlantı paylaşılamaz."}}]}
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="organizasyon.css?v=c7c31a2acd">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="organizasyon.css?v=eee605f7bf">
 <link rel="stylesheet" href="sahibinden.css?v=edf8d6d6cd">
 </head>
 <body class="tekne-sayfa liman-sayfa sayfa-org sayfa-sahip">
@@ -97,7 +100,7 @@
 <section class="kr-kahraman">
   <picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="Boğaz’da demirli yatlar" width="2400" height="1350"></picture>
   <div class="ic">
-    <span class="etiket">İstanbul · Sahibinden yatlar</span>
+    <span class="etiket">Sahibinden yatlar</span>
     <h1>Yatı <em>sahibinden kiralayın.</em></h1>
     <p class="alt">Aracı şirket yok. Yatını kendisi kiralatan sahiplerden tarihinizi seçip doğrudan rezerve edin; ödemeniz ViraCheck güvencesinde.</p>
     <div class="kr-dug">
@@ -146,7 +149,7 @@
 <section class="ss-bolum" id="sorular">
   <div class="ic ss-ic">
     <div class="bel"><span class="etiket">Sahibinden kiralama</span><h2>Merak <em>edilenler.</em></h2><p class="ss-giris">Başka bir sorunuz mu var? <a href="mailto:seymen@viracheck.com.tr">Bize yazın</a>.</p></div>
-    <div class="ss-liste"><details class="ss-oge bel"><summary><span>Ödemeyi nasıl yapıyorum?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Yatın sayfasında tarihi ve süreyi seçip kartla ödersiniz. Ödeme ViraCheck üzerinden iyzico güvencesiyle alınır; yat sahibine kiralamanız bittikten sonra aktarılır. Havale, kapora ya da elden ödeme yoktur.</p></details><details class="ss-oge bel"><summary><span>Rezervasyon nasıl kesinleşir?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Ödemeniz alındığı anda rezervasyonunuz kesinleşir; onay beklemezsiniz. Kalkış yeri ve yat sahibinin telefonu hemen e-posta adresinize gelir. Yat sahibi hizmeti sunamazsa ödemenizin tamamı kartınıza iade edilir.</p></details><details class="ss-oge bel"><summary><span>Sayfadaki fiyatlar kesin mi?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Kartlardakiler saatlik başlangıç fiyatlarıdır. Kesin tutar tarihe ve süreye göre yatın sayfasında hesaplanır; ödemeden önce görürsünüz ve sonradan ek ücret çıkmaz. Yakıtın ve ikramın dahil olup olmadığı ilanda yazar.</p></details><details class="ss-oge bel"><summary><span>“Belgeleri kontrol edildi” ne demek?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Bu rozetli yatların ticari ruhsatını, yolcu sigortasını ve kaptan belgesini gördük. Yazan kişi sayısı ruhsattaki yolcu kapasitesidir ve aşılamaz.</p></details><details class="ss-oge bel"><summary><span>Hava bozarsa ne olur?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Kaptan güvenli bulmazsa yat kalkmaz. Yat sahibiyle yeni bir tarih belirlersiniz; anlaşamazsanız ödemenizin tamamı iade edilir.</p></details><details class="ss-oge bel"><summary><span>Bilgilerim nereye gidiyor?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Mesajınız ve seçtiğiniz tarih, süre ve kişi sayısı yalnızca yat sahibine iletilir; yazışma şifreli olarak kayıtlı kalır. Telefon numaranız ve e-postanız yat sahibiyle paylaşılmaz. Güvenliğiniz için yazışmada telefon, IBAN ve bağlantı paylaşılamaz.</p></details></div>
+    <div class="ss-liste"><details class="ss-oge bel"><summary><span>Ödemeyi nasıl yapıyorum?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Yatın sayfasında tarihi ve süreyi seçip kartla ödersiniz. Ödeme ViraCheck üzerinden iyzico güvencesiyle alınır; yat sahibine kiralamanız bittikten sonra aktarılır. Havale, kapora ya da elden ödeme yoktur.</p></details><details class="ss-oge bel"><summary><span>Rezervasyon nasıl kesinleşir?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Ödemeniz alındığı anda rezervasyonunuz kesinleşir; onay beklemezsiniz. Kalkış yeri ve yat sahibinin telefonu hemen e-posta adresinize gelir. Yat sahibi hizmeti sunamazsa ödemenizin tamamı kartınıza iade edilir.</p></details><details class="ss-oge bel"><summary><span>Sayfadaki fiyatlar kesin mi?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Kartlardakiler saatlik başlangıç fiyatlarıdır. Kesin tutar tarihe ve süreye göre yatın sayfasında hesaplanır; ödemeden önce görürsünüz ve sonradan ek ücret çıkmaz. Yakıtın ve ikramın dahil olup olmadığı ilanda yazar.</p></details><details class="ss-oge bel"><summary><span>“Belgeleri kontrol edildi” ne demek?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Bu rozetli yatların ticari ruhsatını, yolcu sigortasını ve kaptan belgesini gördük. Yazan kişi sayısı ruhsattaki yolcu kapasitesidir ve aşılamaz.</p></details><details class="ss-oge bel"><summary><span>Hava bozarsa ne olur?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Kaptan güvenli bulmazsa yat kalkmaz. Yat sahibiyle yeni bir tarih belirlersiniz; anlaşamazsanız ödemenizin tamamı iade edilir.</p></details><details class="ss-oge bel"><summary><span>Bilgilerim nereye gidiyor?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Mesajınız ve seçtiğiniz tarih, süre ve kişi sayısı yalnızca yat sahibine iletilir; yazışma şifreli olarak kayıtlı kalır. Telefon numaranız yat sahibiyle paylaşılmaz; e-posta adresiniz yalnızca rezervasyon yaparsanız rezervasyon özetinde görünür. Güvenliğiniz için yazışmada telefon, IBAN ve bağlantı paylaşılamaz.</p></details></div>
   </div>
 </section>
 
@@ -161,7 +164,7 @@
   <div class="ic bel">
     <span class="etiket orta">Yatta kutlama mı?</span>
     <h2>Organizasyonunu <em>da ekleyin.</em></h2>
-    <a class="tk-ara" href="istanbul-organizasyon.html"><span>İstanbul organizasyonları</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="tk-ara" href="istanbul-organizasyon.html"><span>Teknede organizasyonlar</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -172,7 +175,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Tekne kiralama, tekne turu ve seyir asistanı. On iki ülkede, tek uygulamada.</p>
       </div>
-      <div><h4>Keşfet</h4><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="istanbul-organizasyon.html">İstanbul organizasyonları</a></li><li><a href="sahibinden-yat.html">Sahibinden yatlar</a></li><li><a href="satilik-yat.html">Satılık yatlar</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="index.html#fiyat">Fiyat</a></li><li><a href="index.html#sss">Sık sorulanlar</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="private-yachts-istanbul.html" hreflang="en">English</a></li></ul></div><div><h4>Yasal</h4><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
+      <div><h2>Keşfet</h2><ul><li><a href="tekne-kirala.html">Kirala &amp; Tur</a></li><li><a href="bodrum-yat-kiralama.html">Bodrum yat kiralama</a></li><li><a href="istanbul-yat-kiralama.html">İstanbul yat kiralama</a></li><li><a href="istanbul-organizasyon.html">Teknede organizasyonlar</a></li><li><a href="sahibinden-yat.html">Sahibinden yatlar</a></li><li><a href="satilik-yat.html">Satılık yatlar</a></li><li><a href="hava.html">Hava</a></li><li><a href="koylar.html">Koylar</a></li><li><a href="index.html#fiyat">Fiyat</a></li><li><a href="index.html#sss">Sık sorulanlar</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="is-ortakligi.html">İş ortaklığı</a></li><li><a href="mailto:seymen@viracheck.com.tr">İletişim</a></li><li><a href="kaynaklar.html">Fotoğraf kaynakları</a></li><li><a href="private-yachts-istanbul.html" hreflang="en">English</a></li></ul></div><div><h2>Yasal</h2><ul><li><a href="privacy-tr.html">Gizlilik Politikası</a></li><li><a href="kvkk-tr.html">KVKK Aydınlatma Metni</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım Koşulları</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · Resmî denizcilik uyarılarının ve kaptanın kararının yerine geçmez.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>
@@ -184,7 +187,7 @@
     <div class="og-pbas">
       <picture><source id="og-foto-w" srcset="img/tur-motoryat.webp" type="image/webp"><img id="og-foto" src="img/tur-motoryat.jpg" alt="" width="1200" height="900"></picture>
       <div class="og-pbas-ic">
-        <span class="etiket">Sahibinden · İstanbul</span>
+        <span class="etiket">Sahibinden yat</span>
         <h2 id="og-baslik">Yat</h2>
         <div class="og-pbas-alt"><ul class="og-pozet" id="og-ozet"></ul><span class="og-pfiyat"><small>Saatlik</small><b id="og-fiyat"></b></span></div>
       </div>
@@ -254,7 +257,7 @@
   suzler.forEach(function (b) { b.addEventListener('click', function () { document.getElementById('sb-bos').hidden = [].some.call(kartlar, function (k) { return !k.hidden; }); }); });
 
   // Mesaj penceresi
-  var D = {yerel: 'tr-TR', gunler: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'], ozel: {'02-14': 'Sevgililer Günü', '12-31': 'Yılbaşı gecesi'}, sec: 'Tarih seçin', esnek: 'Tarihim esnek', saatK: ' saat', kisiK: ' kişi', minY: 'Bu yat en az ', minS: ' saat kiralanır.', kapY: 'Ruhsatlı kapasite: ', kapS: ' kişi.', kapA: 'Bu yat en fazla ', kapA2: ' kişi alır; daha büyük bir yat seçin.', m1: 'Merhaba, ', m3: '“', m4: '” yatınızı İstanbul’da kiralamak istiyorum.', tarih: 'Tarih: ', esnekM: 'esnek', saat: 'Saat: ', sure: 'Süre: ', kisi: 'Kişi sayısı: ', not: 'Not: '};
+  var D = {yerel: 'tr-TR', gunler: ['Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct', 'Pz'], ozel: {'02-14': 'Sevgililer Günü', '12-31': 'Yılbaşı gecesi'}, sec: 'Tarih seçin', esnek: 'Tarihim esnek', saatK: ' saat', kisiK: ' kişi', minY: 'Bu yat en az ', minS: ' saat kiralanır.', kapY: 'Ruhsatlı kapasite: ', kapS: ' kişi.', kapA: 'Bu yat en fazla ', kapA2: ' kişi alır; daha büyük bir yat seçin.', m1: 'Merhaba, ', m3: '“', m4: '” yatınızı kiralamak istiyorum.', tarih: 'Tarih: ', esnekM: 'esnek', saat: 'Saat: ', sure: 'Süre: ', kisi: 'Kişi sayısı: ', not: 'Not: '};
   function $(i) { return document.getElementById(i); }
   var ortu = $('og-ortu'), baslik = $('og-baslik'), kisi = $('og-kisi'), sure = $('og-sure'), not = $('og-not');
   var mesajP = $('og-mesaj'), git = $('og-git'), yok = $('og-yok');

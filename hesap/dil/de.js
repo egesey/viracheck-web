@@ -1,6 +1,6 @@
 // Hesap sitesi · Almanca paket. Sözlük üretilir (dil/de-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
 // K: ceviri.js'teki kural kimlikleri; işlevler String.replace geri çağrısıdır (ilk bağımsız değişken eşleşmenin tamamı).
-export { S } from './de-sozluk.js?v=d1f776d4bf';
+export { S } from './de-sozluk.js?v=9de552b0aa';
 
 const say = (n, bir, cok) => `${n} ${Number(n) === 1 ? bir : cok}`;
 const AY = { Ocak: 'Januar', Şubat: 'Februar', Mart: 'März', Nisan: 'April', Mayıs: 'Mai', Haziran: 'Juni', Temmuz: 'Juli', Ağustos: 'August', Eylül: 'September', Ekim: 'Oktober', Kasım: 'November', Aralık: 'Dezember' };

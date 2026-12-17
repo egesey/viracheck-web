@@ -1,5 +1,5 @@
 // Hesap sitesi · Rusça paket. Sözlük üretilir (dil/ru-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
-export { S } from './ru-sozluk.js?v=d1f776d4bf';
+export { S } from './ru-sozluk.js?v=9de552b0aa';
 
 /** Rusça çoğul: 1 гость, 2 гостя, 5 гостей. */
 const ru = (n, bir, az, cok) => {

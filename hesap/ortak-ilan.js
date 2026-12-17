@@ -2,7 +2,7 @@
 // Talep sitede hiçbir şeyi değiştirmez: ViraCheck inceler, diğer dillerdeki metinleri hazırlar ve yayına alır
 // (functions/rezervasyon/index.js → o.ilanTalebi; panelde Rezervasyon → İlan talepleri).
 // Kapalı günler hemen geçerlidir: ilanın takviminde dolu görünür, o güne kiralama yapılamaz.
-import { SITE, bildirim, bosalt, cagir, h, onayIste, yukleniyor, zaman } from './uyg.js?v=d1f776d4bf';
+import { SITE, bildirim, bosalt, cagir, h, onayIste, yukleniyor, zaman } from './uyg.js?v=9de552b0aa';
 
 const TUR_YAZI = { yat: 'Yat kiralama', organizasyon: 'Organizasyon', satis: 'Satılık yat' };
 const DURUM = { yayinda: ['Yayında', 'yesil'], taslak: ['ViraCheck hazırlıyor', 'sari'], kaldirildi: ['Yayından kaldırıldı', 'gri'] };

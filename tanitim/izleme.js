@@ -25,14 +25,14 @@
   }
   // İzin şeridi metinleri: [bölge adı, açıklama, bağlantı, reddet, izin ver]
   var SERIT = {
-    tr: ['Çerez izni', 'Size daha iyi bir deneyim sunmak için sitemizde çerezler ve benzeri teknolojiler kullanıyoruz. ', 'Çerez politikası', 'Reddet', 'Çerezlere izin ver'],
-    en: ['Cookie consent', 'We use cookies and similar technologies to improve your experience on our site. ', 'Cookie policy', 'Decline', 'Accept cookies'],
-    de: ['Cookie-Einwilligung', 'Wir verwenden Cookies und ähnliche Technologien, um Ihr Erlebnis auf unserer Website zu verbessern. ', 'Cookie-Richtlinie', 'Ablehnen', 'Cookies akzeptieren'],
-    ru: ['Согласие на cookie', 'Мы используем файлы cookie и похожие технологии, чтобы сделать сайт удобнее. ', 'Политика cookie', 'Отклонить', 'Принять cookie'],
-    ar: ['الموافقة على ملفات تعريف الارتباط', 'نستخدم ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربتك على موقعنا. ', 'سياسة ملفات تعريف الارتباط', 'رفض', 'قبول ملفات تعريف الارتباط'],
-    fa: ['رضایت کوکی', 'برای بهتر کردن تجربهٔ شما در سایت از کوکی و فناوری‌های مشابه استفاده می‌کنیم. ', 'سیاست کوکی', 'رد کردن', 'پذیرش کوکی‌ها'],
-    fr: ['Consentement aux cookies', 'Nous utilisons des cookies et des technologies similaires pour améliorer votre expérience sur notre site. ', 'Politique de cookies', 'Refuser', 'Accepter les cookies'],
-    es: ['Consentimiento de cookies', 'Usamos cookies y tecnologías similares para mejorar tu experiencia en nuestra web. ', 'Política de cookies', 'Rechazar', 'Aceptar cookies']
+    tr: ['Çerez izni', 'İzin verirseniz hangi sayfaları ziyaret ettiğinizi ve her sayfada ne kadar kaldığınızı kaydederiz. Giriş yaparsanız bu bilgiler hesabınızla ilişkilendirilebilir. Bu bilgileri reklam ya da üçüncü taraf izleme için kullanmayız. Tercihinizi istediğiniz an sayfanın altındaki “Çerez tercihleri” bağlantısından değiştirebilirsiniz. ', 'Çerez politikası', 'Reddet', 'Çerezlere izin ver'],
+    en: ['Cookie consent', 'With your consent, we record which pages you visit and how long you spend on them. If you sign in, this information may be linked to your account. We do not use this information for advertising or third-party tracking. You can change your choice at any time using “Cookie preferences” at the bottom of the page. ', 'Cookie policy', 'Decline', 'Accept cookies'],
+    de: ['Cookie-Einwilligung', 'Mit Ihrer Einwilligung erfassen wir, welche Seiten Sie besuchen und wie lange Sie sich dort aufhalten. Wenn Sie sich anmelden, können diese Daten Ihrem Konto zugeordnet werden. Wir verwenden diese Daten weder für Werbung noch für Tracking durch Dritte. Sie können Ihre Einwilligung jederzeit über „Cookie-Einstellungen“ am Seitenende ändern oder widerrufen. ', 'Cookie-Richtlinie', 'Ablehnen', 'Cookies akzeptieren'],
+    ru: ['Согласие на cookie', 'С вашего согласия мы фиксируем, какие страницы вы посещаете и сколько времени на них проводите. Если вы войдёте в аккаунт, эти данные могут быть связаны с ним. Мы не используем их для рекламы или отслеживания со стороны третьих лиц. Изменить свой выбор можно в любое время в разделе «Настройки cookie» внизу страницы. ', 'Политика cookie', 'Отклонить', 'Принять cookie'],
+    ar: ['الموافقة على ملفات تعريف الارتباط', 'بموافقتك، نسجّل الصفحات التي تزورها والمدة التي تقضيها في كل صفحة. وإذا سجّلت الدخول، فقد تُربط هذه البيانات بحسابك. لا نستخدم هذه البيانات لأغراض إعلانية أو للتتبّع من قِبل جهات خارجية. يمكنك تغيير اختيارك في أي وقت عبر «تفضيلات ملفات تعريف الارتباط» أسفل الصفحة. ', 'سياسة ملفات تعريف الارتباط', 'رفض', 'قبول ملفات تعريف الارتباط'],
+    fa: ['رضایت کوکی', 'با رضایت شما، صفحاتی را که بازدید می‌کنید و مدت‌زمان حضور شما در هر صفحه ثبت می‌کنیم. اگر وارد حساب کاربری خود شوید، ممکن است این اطلاعات به حسابتان مرتبط شود. از این اطلاعات برای تبلیغات یا ردیابی توسط اشخاص ثالث استفاده نمی‌کنیم. هر زمان که بخواهید می‌توانید انتخاب خود را از طریق «تنظیمات کوکی» در پایین صفحه تغییر دهید. ', 'سیاست کوکی', 'رد کردن', 'پذیرش کوکی‌ها'],
+    fr: ['Consentement aux cookies', 'Avec votre consentement, nous enregistrons les pages que vous consultez et le temps que vous y passez. Si vous vous connectez, ces données peuvent être associées à votre compte. Nous ne les utilisons pas à des fins publicitaires ni pour permettre le suivi par des tiers. Vous pouvez modifier votre choix à tout moment via « Préférences cookies » en bas de page. ', 'Politique de cookies', 'Refuser', 'Accepter les cookies'],
+    es: ['Consentimiento de cookies', 'Con tu consentimiento, registramos qué páginas visitas y cuánto tiempo pasas en ellas. Si inicias sesión, estos datos pueden vincularse a tu cuenta. No los utilizamos con fines publicitarios ni para el seguimiento por parte de terceros. Puedes cambiar tu elección en cualquier momento en «Preferencias de cookies», al pie de la página. ', 'Política de cookies', 'Rechazar', 'Aceptar cookies']
   }[DIL];
   function oku(d, k) { try { return d.getItem(k); } catch (e) { return null; } }
   function yaz(d, k, v) { try { d.setItem(k, v); } catch (e) { /* özel pencere */ } }
@@ -101,7 +101,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = yazi;
-      b.style.cssText = 'cursor:pointer;padding:8px 14px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;border:1px solid #d9be8c;' + (ana ? 'background:#d9be8c;color:#0b1b2b' : 'background:transparent;color:#e8e1d3');
+      b.style.cssText = 'cursor:pointer;padding:8px 14px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;border:1px solid #d9be8c;background:transparent;color:#f3ead9;min-width:9em';
       b.addEventListener('click', function () {
         yaz(localStorage, IZIN, deger);
         d.remove();
@@ -114,6 +114,42 @@
     d.appendChild(dugme(SERIT[4], true, 'evet'));
     document.body.appendChild(d);
   }
+
+  // Altbilgi "Yasal" sütunu: rezervasyon koşulları ve kalıcı "Çerez tercihleri" (KVKK çerez rehberi: tercih her an değiştirilebilmeli).
+  var ALT = {
+    tr: ['Rezervasyon koşulları', 'Çerez tercihleri', 'Uygulama kullanım koşulları'],
+    en: ['Booking terms', 'Cookie preferences', 'App terms of use'],
+    de: ['Buchungsbedingungen', 'Cookie-Einstellungen', 'App-Nutzungsbedingungen'],
+    ru: ['Условия бронирования', 'Настройки cookie', 'Условия использования приложения'],
+    ar: ['شروط الحجز', 'تفضيلات ملفات تعريف الارتباط', 'شروط استخدام التطبيق'],
+    fa: ['شرایط رزرو', 'تنظیمات کوکی', 'شرایط استفاده از اپلیکیشن'],
+    fr: ['Conditions de réservation', 'Préférences cookies', 'Conditions d’utilisation de l’app'],
+    es: ['Condiciones de reserva', 'Preferencias de cookies', 'Condiciones de uso de la app']
+  }[DIL];
+  function altBilgi() {
+    var kok = location.pathname.indexOf('/hesap') === 0 ? '/tanitim/' : '';
+    var eula = document.querySelector('footer a[href*="stdeula"]');
+    var tercih = document.createElement('a');
+    tercih.href = '#'; tercih.setAttribute('data-vc-izin', ''); tercih.setAttribute('role', 'button');
+    tercih.textContent = ALT[1];
+    if (eula && eula.closest('ul')) {
+      var ul = eula.closest('ul');
+      eula.textContent = ALT[2];
+      if (!ul.querySelector('a[href*="rezervasyon-kosullari"],a[href*="booking-terms"]')) {
+        var k = document.createElement('a');
+        k.href = kok + (DIL === 'tr' ? 'rezervasyon-kosullari.html' : 'booking-terms-' + DIL + '.html');
+        k.textContent = ALT[0];
+        var li0 = document.createElement('li'); li0.appendChild(k); ul.insertBefore(li0, eula.closest('li'));
+      }
+      var li = document.createElement('li'); li.appendChild(tercih); ul.appendChild(li);
+    } else {
+      var dip = document.querySelector('footer .dip') || document.querySelector('footer');
+      if (!dip) return;
+      tercih.style.marginInlineStart = '1em';
+      dip.appendChild(tercih);
+    }
+  }
+  if (document.body) altBilgi(); else document.addEventListener('DOMContentLoaded', altBilgi);
 
   // Gizlilik sayfasındaki "izni değiştir" bağlantısı için.
   window.vcIzinSifirla = function () { try { localStorage.removeItem(IZIN); localStorage.removeItem(Z); } catch (e) { /* yok */ } location.reload(); };

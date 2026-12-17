@@ -1,9 +1,9 @@
 // Yeni mesaj: ana sitedeki ilandan gelen müşteri, hizmet verene site üzerinden yazar.
 // Adres: /yeni#o=<ortakId>&h=<hizmetId>&tarih=YYYY-MM-DD[&bitis][&saat][&donem][&sure][&kisi][&not][&ref=aracı kodu]
 // (# kısmı sunucuya ve kayıtlara gitmez.)
-import { adres, bosalt, cagir, gun, girisKarti, h, kullanici, parametre, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
-import { alan, bugun } from './teklif-formu.js?v=d1f776d4bf';
-import { saatSec, sayac, secim, tarihSec } from './secici.js?v=d1f776d4bf';
+import { adres, bosalt, cagir, gun, girisKarti, h, kullanici, parametre, ustSerit, yukleniyor } from './uyg.js?v=9de552b0aa';
+import { alan, bugun } from './teklif-formu.js?v=9de552b0aa';
+import { saatSec, sayac, secim, tarihSec } from './secici.js?v=9de552b0aa';
 
 const DONEM = { '': 'Fark etmez', gunduz: 'Gündüz', sabah: 'Sabah', ogleden_sonra: 'Öğleden sonra', gun_batimi: 'Gün batımı', gece: 'Gece', tam_gun: 'Tam gün' };
 const TASLAK = 'vc.rez.taslak';

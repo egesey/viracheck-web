@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-creQzD45kou0V6AxWP/N+D2+vCqxlosGzkBYQ9xg5QE=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-WZAU7u5f239OfmrIj3SaRM6UnGV/VYIfsZDF8Twlt5Y=' 'sha256-creQzD45kou0V6AxWP/N+D2+vCqxlosGzkBYQ9xg5QE=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ViraCheck — аренда яхт, морские прогулки и помощник яхтсмена</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/index-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -69,7 +72,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ViraCheck бесплатный?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Направления для аренды и туров, ветер и состояние моря, рекомендация «выходить или нет» и экран бедствия бесплатны. Pro снимает ограничения: прогноз на 7 дней, все бухты поблизости, безлимитный судовой журнал и экспорт в PDF. Pro можно попробовать бесплатно неделю, а годовой план на 72% дешевле помесячного."}}, {"@type": "Question", "name": "ViraCheck сдаёт лодки в аренду?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. ViraCheck помогает выбрать гавань, яхту и дату, а затем открывает страницу бронирования нашего партнёра (SamBoat, SkipperCity, Viravira, GetYourGuide). Цена, оплата, договор и отмена — у партнёра. Мы можем получать комиссию; ваша цена не меняется."}}, {"@type": "Question", "name": "Нужна ли учётная запись?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. ViraCheck никогда не спрашивает учётную запись, e-mail или имя. Чек-листы, судовой журнал и данные лодки остаются на вашем устройстве."}}, {"@type": "Question", "name": "Можно ли пользоваться на Android или компьютере?", "acceptedAnswer": {"@type": "Answer", "text": "Приложение есть в App Store для iPhone и iPad. На Android или компьютере используйте браузерную версию на viracheck.com.tr — там те же функции."}}, {"@type": "Question", "name": "Откуда берутся данные о погоде?", "acceptedAnswer": {"@type": "Answer", "text": "Ветер, волны и состояние моря — от Open-Meteo, бухты и пляжи — от OpenStreetMap, данные «Голубого флага» — от FEE. ViraCheck — это помощник; он не заменяет официальных морских предупреждений и решения шкипера."}}, {"@type": "Question", "name": "В каких странах есть аренда?", "acceptedAnswer": {"@type": "Answer", "text": "Турция, Греция, Хорватия, Италия, Испания, Франция, Португалия, Черногория, Мальта, Монако, США и Дубай — 93 направления в 12 странах, отсортированные по расстоянию от вас."}}]}</script>
 </head>
 <body class="anasayfa">
@@ -89,10 +92,8 @@
   <!-- Dikey ekranda (telefon) teknenin olduğu bölümün tam çözünürlüklü dikey
        kırpımı; yatay ekranda tam HD. Tek dosya her ikisini taşısaydı telefonda
        görüntü ~5 kat büyütülüp pikselleniyordu. -->
-  <video autoplay muted loop playsinline preload="auto" poster="img/yat-poster.webp">
-    <source src="img/yat-dikey.mp4" type="video/mp4" media="(orientation: portrait)">
-    <source src="img/yat.mp4" type="video/mp4">
-  </video>
+  <video muted loop playsinline preload="none" poster="img/yat-poster.webp" data-dikey="img/yat-dikey.mp4" data-yatay="img/yat.mp4"></video>
+  <button type="button" class="video-dug" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="vd-dur" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="vd-oyna" d="M8 5l11 7-11 7z"/></svg><span class="vd-y vd-dur-y">Остановить видео</span><span class="vd-y vd-oyna-y" hidden>Воспроизвести видео</span></button>
   <script>if (matchMedia('(orientation: portrait)').matches) document.currentScript.previousElementSibling.poster = 'img/yat-poster-dikey.webp';</script>
   <div class="ic">
     <span class="etiket">Аренда яхт · Мероприятия · Парусный спорт</span>
@@ -112,17 +113,17 @@
   <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="" loading="lazy" width="2400" height="1350" decoding="async"></picture>
   <div class="ic">
     <div class="org-bas bel">
-      <div><span class="etiket">Стамбул · Мероприятия</span><h2>Незабываемый день <em>на Босфоре.</em></h2></div>
-      <p>Двенадцать пакетов мероприятий — от предложения руки и сердца до Нового года. Выберите пакет и напишите нашему опытному организатору на сайте; он всё подготовит на вашей яхте — от украшений до музыки.</p>
+      <div><span class="etiket">Мероприятия на борту</span><h2>Незабываемый день <em>на воде.</em></h2></div>
+      <p>Пакеты мероприятий на борту — от предложения руки и сердца до Нового года. Выберите пакет и напишите нашему опытному организатору на сайте; он всё подготовит на вашей яхте — от украшений до музыки.</p>
     </div>
     <div class="org-kartlar bel">
-        <a class="org-kart" href="boat-events-istanbul-ru.html#p-teklif"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6"/><path d="m9.5 4.5 2.5-2 2.5 2-2.5 3z"/></svg></span><b>Предложение руки и сердца</b><small>Момент «да» на закате, когда загораются огни мостов.</small><span class="org-sure">3–4 часа</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
-        <a class="org-kart" href="boat-events-istanbul-ru.html#p-dogum"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.8c-.9-.8-.9-2.1 0-3.3.9 1.2.9 2.5 0 3.3z"/></svg></span><b>День рождения</b><small>Праздник на Босфоре с украшениями, тортом и музыкой.</small><span class="org-sure">4 часа</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
-        <a class="org-kart" href="boat-events-istanbul-ru.html#p-kurumsal"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><b>Корпоратив</b><small>Корпоративные ужины, презентации и встречи команды.</small><span class="org-sure">4–6 часов</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
-        <a class="org-kart" href="boat-events-istanbul-ru.html#p-yilbasi"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>Новый год</b><small>Обратный отсчёт на Босфоре с видом на фейерверк.</small><span class="org-sure">6 часов</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ru.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6"/><path d="m9.5 4.5 2.5-2 2.5 2-2.5 3z"/></svg></span><b>Предложение руки и сердца</b><small>Момент «да» на закате, посреди моря.</small><span class="org-sure">3–4 часа</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ru.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.8c-.9-.8-.9-2.1 0-3.3.9 1.2.9 2.5 0 3.3z"/></svg></span><b>День рождения</b><small>Праздник на воде с украшениями, тортом и музыкой.</small><span class="org-sure">4 часа</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ru.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><b>Корпоратив</b><small>Корпоративные ужины, презентации и встречи команды.</small><span class="org-sure">4–6 часов</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ru.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>Новый год</b><small>Обратный отсчёт на воде с видом на фейерверк.</small><span class="org-sure">6 часов</span><span class="org-ok">Узнать подробнее <span>→</span></span></a>
     </div>
     <div class="org-alt bel">
-      <a class="dug dug-pirinc" href="boat-events-istanbul-ru.html">Все 12 мероприятий <span>→</span></a>
+      <a class="dug dug-pirinc" href="boat-events-istanbul-ru.html">Все мероприятия <span>→</span></a>
       <ul class="org-guven"><li>Напрямую с организатором</li><li>Безопасная оплата</li><li>Фиксированная цена</li></ul>
     </div>
   </div>
@@ -135,7 +136,7 @@
       <div><span class="etiket">Избранные направления</span><h2>Лучшие гавани<br><em>Средиземноморья</em></h2></div>
       <p>Направления отсортированы по расстоянию от вас. Нажмите на любое, чтобы увидеть яхты и туры там.</p>
     </div>
-    <div class="vitrin bel"><a class="vit v1" href="yacht-charter-ru.html#ulke-tr"><span class="vit-no" aria-hidden="true">01</span><picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="Босфор, Стамбул" loading="lazy" width="1000" height="699" decoding="async"></picture><div class="yazi"><h3>Турция</h3><small>17 аренда<br>15 туры</small></div></a><a class="vit v2" href="yacht-charter-ru.html#ulke-gr"><span class="vit-no" aria-hidden="true">02</span><picture><source srcset="img/bolge-yunanistan.webp" type="image/webp"><img src="img/bolge-yunanistan.jpg" alt="Гавань Гидры" loading="lazy" width="1000" height="666" decoding="async"></picture><div class="yazi"><h3>Греция</h3><small>11 аренда · 13 туры</small></div></a><a class="vit v3" href="yacht-charter-ru.html#ulke-it"><span class="vit-no" aria-hidden="true">03</span><picture><source srcset="img/bolge-italya.webp" type="image/webp"><img src="img/bolge-italya.jpg" alt="Амальфитанское побережье" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Италия</h3><small>11 аренда · 11 туры</small></div></a><a class="vit v4" href="yacht-charter-ru.html#ulke-hr"><span class="vit-no" aria-hidden="true">04</span><picture><source srcset="img/bolge-hirvatistan.webp" type="image/webp"><img src="img/bolge-hirvatistan.jpg" alt="Хвар" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Хорватия</h3><small>9 аренда · 9 туры</small></div></a><a class="vit v5" href="yacht-charter-ru.html#ulke-fr"><span class="vit-no" aria-hidden="true">05</span><picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="Сен-Тропе" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Франция</h3><small>8 аренда · 8 туры</small></div></a><a class="vit v6" href="yacht-charter-ru.html#ulke-mc"><span class="vit-no" aria-hidden="true">06</span><picture><source srcset="img/bolge-monako.webp" type="image/webp"><img src="img/bolge-monako.jpg" alt="Гавань Монако" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Монако</h3><small>Аренда · Тур</small></div></a></div>
+    <div class="vitrin bel"><a class="vit v1" href="yacht-charter-ru.html#ulke-tr"><span class="vit-no" aria-hidden="true">01</span><picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="Босфор, Стамбул" loading="lazy" width="1000" height="699" decoding="async"></picture><div class="yazi"><h3>Турция</h3><small>Аренда: 18<br>Туры: 15</small></div></a><a class="vit v2" href="yacht-charter-ru.html#ulke-gr"><span class="vit-no" aria-hidden="true">02</span><picture><source srcset="img/bolge-yunanistan.webp" type="image/webp"><img src="img/bolge-yunanistan.jpg" alt="Гавань Гидры" loading="lazy" width="1000" height="666" decoding="async"></picture><div class="yazi"><h3>Греция</h3><small>11 аренда · 13 туры</small></div></a><a class="vit v3" href="yacht-charter-ru.html#ulke-it"><span class="vit-no" aria-hidden="true">03</span><picture><source srcset="img/bolge-italya.webp" type="image/webp"><img src="img/bolge-italya.jpg" alt="Амальфитанское побережье" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Италия</h3><small>11 аренда · 11 туры</small></div></a><a class="vit v4" href="yacht-charter-ru.html#ulke-hr"><span class="vit-no" aria-hidden="true">04</span><picture><source srcset="img/bolge-hirvatistan.webp" type="image/webp"><img src="img/bolge-hirvatistan.jpg" alt="Хвар" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Хорватия</h3><small>9 аренда · 9 туры</small></div></a><a class="vit v5" href="yacht-charter-ru.html#ulke-fr"><span class="vit-no" aria-hidden="true">05</span><picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="Сен-Тропе" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Франция</h3><small>8 аренда · 8 туры</small></div></a><a class="vit v6" href="yacht-charter-ru.html#ulke-mc"><span class="vit-no" aria-hidden="true">06</span><picture><source srcset="img/bolge-monako.webp" type="image/webp"><img src="img/bolge-monako.jpg" alt="Гавань Монако" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>Монако</h3><small>Аренда · Тур</small></div></a></div>
     <div class="vitrin-alt bel"><span>А также Испания, Мальта, Португалия, Черногория, США и Дубай.</span><a class="ok-link" href="yacht-charter-ru.html#adim-1">Все направления <span>→</span></a></div>
   </div>
 </section>
@@ -161,7 +162,7 @@
   <div class="metin bel">
     <span class="etiket">Аренда яхт</span>
     <h2>Вся лодка<br><em>ваша.</em></h2>
-    <div class="sayi"><b>88</b><span>направлений<br>для аренды</span></div>
+    <div class="sayi"><b>89</b><span>направлений<br>для аренды</span></div>
     <p>Без экипажа или с капитаном: парусные яхты, катамараны и моторные яхты. Цена, наличие и оплата — на странице нашего партнёра; ваша цена не меняется.</p>
     <a class="ok-link" href="yacht-charter-ru.html#adim-1">Смотреть направления аренды <span>→</span></a>
     <div class="ortaklar">SamBoat · SkipperCity · Viravira</div>
@@ -186,7 +187,7 @@
     <h2>Без посредников,<br><em>напрямую от владельца.</em></h2>
     <p>Выберите дату и бронируйте напрямую у владельцев, которые сами сдают свои яхты; ваш платёж защищён ViraCheck. Яхты, чью лицензию и страховку мы проверили, отмечены значком.</p>
     <a class="ok-link" href="private-yachts-istanbul-ru.html">Яхты от владельцев <span>→</span></a>
-    <div class="ortaklar">Пока только Стамбул · Моторная яхта · Гулет · Катамаран · Парусная яхта · Скоростной катер</div>
+    <div class="ortaklar">В порту базирования яхты · Моторная яхта · Гулет · Катамаран · Парусная яхта · Скоростной катер</div>
   </div>
 </section>
 
@@ -247,7 +248,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Аренда лодок, морские прогулки и помощник яхтсмена. Двенадцать стран, одно приложение.</p>
       </div>
-      <div><h4>Обзор</h4><ul><li><a href="yacht-charter-ru.html">Аренда и туры</a></li><li><a href="yacht-charter-bodrum-ru.html">Аренда яхт в Бодруме</a></li><li><a href="yacht-charter-istanbul-ru.html">Аренда яхт в Стамбуле</a></li><li><a href="boat-events-istanbul-ru.html">Мероприятия в Стамбуле</a></li><li><a href="private-yachts-istanbul-ru.html">Яхты от владельцев</a></li><li><a href="yachts-for-sale-ru.html">Яхты на продажу</a></li><li><a href="weather-ru.html">Погода</a></li><li><a href="coves-ru.html">Бухты</a></li><li><a href="#fiyat">Цены</a></li><li><a href="#sss">Вопросы</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-ru.html">Партнёрство</a></li><li><a href="mailto:seymen@viracheck.com.tr">Контакты</a></li><li><a href="credits-ru.html">Авторы фото</a></li><li><a href="index.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Правовая информация</h4><ul><li><a href="privacy-ru.html">Политика конфиденциальности</a></li><li><a href="kvkk-tr.html">KVKK (на турецком)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Условия использования</a></li></ul></div>
+      <div><h2>Обзор</h2><ul><li><a href="yacht-charter-ru.html">Аренда и туры</a></li><li><a href="yacht-charter-bodrum-ru.html">Аренда яхт в Бодруме</a></li><li><a href="yacht-charter-istanbul-ru.html">Аренда яхт в Стамбуле</a></li><li><a href="boat-events-istanbul-ru.html">Мероприятия на яхте</a></li><li><a href="private-yachts-istanbul-ru.html">Яхты от владельцев</a></li><li><a href="yachts-for-sale-ru.html">Яхты на продажу</a></li><li><a href="weather-ru.html">Погода</a></li><li><a href="coves-ru.html">Бухты</a></li><li><a href="#fiyat">Цены</a></li><li><a href="#sss">Вопросы</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-ru.html">Партнёрство</a></li><li><a href="mailto:seymen@viracheck.com.tr">Контакты</a></li><li><a href="credits-ru.html">Авторы фото</a></li><li><a href="index.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>Правовая информация</h2><ul><li><a href="privacy-ru.html">Политика конфиденциальности</a></li><li><a href="kvkk-tr.html">KVKK (на турецком)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Условия использования</a></li></ul></div>
     </div>
     <p class="veri">Данные о погоде и море: <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · Данные о бухтах и пляжах © участники <a href="https://www.openstreetmap.org">OpenStreetMap</a> · «Голубой флаг»: <a href="https://www.blueflag.global">FEE</a>, сезон 2026</p>
     <div class="dip"><span>© 2026 ViraCheck · Не заменяет официальных морских предупреждений и решения шкипера.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
@@ -266,16 +267,26 @@
     var g = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('gor'); g.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
     document.querySelectorAll('.bel').forEach(function (el) { g.observe(el); });
   } else document.querySelectorAll('.bel').forEach(function (el) { el.classList.add('gor'); });
-  // Hareket azaltma açıksa video durur.
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.kahraman video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  }
-  // Video yalnızca açılış ekrandayken oynar; aşağıda işlemciyi ve pili yormasın.
+  // Açılış videosu: ekran yönüne uyan tek dosya indirilir (önceden telefon ikisini birden indiriyordu).
+  // Hareket azaltma açıksa ya da veri tasarrufu istenmişse video hiç yüklenmez, afiş görünür.
+  // Durdur/oynat düğmesi (WCAG 2.2.2); ziyaretçi durdurursa video kendiliğinden yeniden başlamaz.
   var video = document.querySelector('.kahraman video');
-  if (video && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { var o = video.play(); if (o && o.catch) o.catch(function () {}); } else video.pause(); });
-    }).observe(video.closest('.kahraman'));
+  var azHareket = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tasarruf = navigator.connection && navigator.connection.saveData;
+  if (video && !azHareket && !tasarruf) {
+    var dikey = window.matchMedia && matchMedia('(orientation: portrait)').matches;
+    video.src = video.getAttribute(dikey ? 'data-dikey' : 'data-yatay');
+    var vdug = document.querySelector('.kahraman .video-dug'), durdu = false;
+    var oynat = function () { if (durdu) return; var o = video.play(); if (o && o.catch) o.catch(function () {}); };
+    var dugGuncelle = function () { vdug.querySelector('.vd-dur-y').hidden = durdu; vdug.querySelector('.vd-oyna-y').hidden = !durdu; vdug.classList.toggle('durdu', durdu); };
+    if (vdug) { var sr = document.querySelector('.kahraman .serit'); if (sr) vdug.style.bottom = (sr.offsetHeight + 16) + 'px'; vdug.hidden = false; dugGuncelle(); vdug.addEventListener('click', function () { durdu = !durdu; dugGuncelle(); if (durdu) video.pause(); else oynat(); }); }
+    oynat();
+    // Video yalnızca açılış ekrandayken oynar; aşağıda işlemciyi ve pili yormasın.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) oynat(); else video.pause(); });
+      }).observe(video.closest('.kahraman'));
+    }
   }
   // Telefon menüsü: bir bağlantıya basınca kapansın.
   document.querySelectorAll('.mmenu a').forEach(function (l) { l.addEventListener('click', function () { l.closest('details').removeAttribute('open'); }); });

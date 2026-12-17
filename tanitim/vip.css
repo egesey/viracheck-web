@@ -56,8 +56,8 @@ h2 em, h1 em{font-style:italic; color:var(--pirinc)}
   border-radius:2px; transition:background .25s, color .25s, border-color .25s, transform .25s;
 }
 .dug:hover{transform:translateY(-1px)}
-.dug-pirinc{background:var(--pirinc); color:#fff}
-.dug-pirinc:hover{background:var(--pirinc-koyu)}
+.dug-pirinc{background:var(--pirinc); color:#0B1B2B}
+.dug-pirinc:hover{background:#C9A466}
 .dug-cizgi{border:1px solid rgba(255,255,255,.55); color:#fff}
 .dug-cizgi:hover{background:rgba(255,255,255,.1); border-color:#fff}
 .dug-koyu{border:1px solid var(--metin); color:var(--metin)}
@@ -90,6 +90,13 @@ h2 em, h1 em{font-style:italic; color:var(--pirinc)}
 /* ------------------------------------------------------------ kahraman */
 .kahraman{position:relative; height:100vh; height:100svh; min-height:620px; overflow:hidden; color:#fff; background:var(--gece)}
 .kahraman video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 70%; transform:scale(1.04)}
+.kahraman .video-dug{position:absolute; z-index:3; inset-inline-end:18px; bottom:18px; width:40px; height:40px; display:grid; place-items:center; padding:0; border:1px solid rgba(255,255,255,.55); border-radius:50%; background:rgba(11,27,43,.45); color:#fff; cursor:pointer}
+.kahraman .video-dug svg{width:16px; height:16px; fill:currentColor}
+.kahraman .video-dug .vd-oyna, .kahraman .video-dug.durdu .vd-dur{display:none}
+.kahraman .video-dug.durdu .vd-oyna{display:inline}
+.kahraman .video-dug:focus-visible{outline:2px solid #d9be8c; outline-offset:3px}
+.kahraman .video-dug .vd-y{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.kahraman .video-dug .vd-y[hidden]{display:none}
 .kahraman::after{
   content:""; position:absolute; inset:0;
   background:
@@ -251,7 +258,7 @@ h2 em, h1 em{font-style:italic; color:var(--pirinc)}
 .alt-bilgi{background:#07121D; color:rgba(255,255,255,.66); padding:90px 0 40px; font-size:.9rem}
 .alt-bilgi .izgara{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px}
 .alt-bilgi .marka{color:#fff; margin-bottom:18px}
-.alt-bilgi h4{font:600 .68rem/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--pirinc-acik); margin:8px 0 20px}
+html .alt-bilgi .izgara h2{font:600 .68rem/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--pirinc-acik); margin:8px 0 20px}
 .alt-bilgi ul{list-style:none; margin:0; padding:0}
 .alt-bilgi li{margin-bottom:11px}
 .alt-bilgi a:hover{color:#fff}
@@ -343,10 +350,10 @@ h1,h2,h3,.serit b,.hizmet .sayi b,.plan .tutar b,.marka{font-variant-numeric:lin
 .ust.kayik .mmenu summary{border-color:var(--cizgi)}
 .mmenu-panel{position:absolute; right:0; top:54px; width:min(300px, calc(100vw - 44px)); background:var(--fildisi); color:var(--metin); padding:10px; box-shadow:0 30px 60px -20px rgba(6,16,26,.45); display:flex; flex-direction:column}
 .mm-a{padding:14px 12px; font:500 .78rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; border-bottom:1px solid var(--cizgi)}
-.mm-btn{margin:10px 2px 0; height:48px; display:flex; align-items:center; justify-content:center; background:var(--pirinc); color:#fff; font:600 .74rem/1 var(--sans); letter-spacing:.16em; text-transform:uppercase}
+.mm-btn{margin:10px 2px 0; height:48px; display:flex; align-items:center; justify-content:center; background:var(--pirinc); color:#0B1B2B; font:600 .74rem/1 var(--sans); letter-spacing:.16em; text-transform:uppercase}
 .mm-ikincil{background:transparent; color:var(--metin); border:1px solid var(--metin)}
-.alt-bilgi .veri{margin:56px 0 0; font-size:.8rem; color:rgba(255,255,255,.45); max-width:820px}
-.alt-bilgi .veri a{color:rgba(255,255,255,.7); text-decoration:underline; text-decoration-color:rgba(255,255,255,.25)}
+.alt-bilgi .veri{margin:56px 0 0; font-size:.8rem; color:rgba(255,255,255,.64); max-width:820px}
+.alt-bilgi .veri a{color:rgba(255,255,255,.86); text-decoration:underline; text-decoration-color:rgba(255,255,255,.45)}
 .alt-bilgi .dip{margin-top:22px}
 @media (max-width:980px){ .mmenu{display:block} }
 
@@ -386,7 +393,7 @@ html[data-tema="koyu"] .mm-ikincil{color:var(--metin); border-color:var(--metin)
 @media (max-width:640px){
   .yapiskan-cta{
     display:flex; align-items:center; gap:10px; position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:60;
-    height:56px; padding:0 18px; border-radius:4px; background:var(--pirinc); color:#fff;
+    height:56px; padding:0 18px; border-radius:4px; background:var(--pirinc); color:#0B1B2B;
     font:600 .8rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase;
     box-shadow:0 14px 34px rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.12) inset;
     transform:translateY(140%); opacity:0; transition:transform .35s ease, opacity .35s ease; pointer-events:none;
@@ -667,7 +674,7 @@ html[data-tema="koyu"] .yapiskan-cta{color:#0B1B2B}
 .anasayfa .v1 h3{font-size:3.4rem}
 
 /* Altın düğmeler hepsi yaldızlı ve parıltılı */
-.anasayfa .dug-pirinc{position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(180deg, #C9A466 0%, #A9824B 55%, #94713D 100%); color:#fff; box-shadow:0 0 0 1px rgba(255,236,200,.6), 0 12px 30px rgba(169,130,75,.35)}
+.anasayfa .dug-pirinc{position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(180deg, #C9A466 0%, #A9824B 55%, #94713D 100%); color:#0B1B2B; box-shadow:0 0 0 1px rgba(255,236,200,.6), 0 12px 30px rgba(169,130,75,.35)}
 .anasayfa .dug-pirinc::after{content:""; position:absolute; top:-20%; bottom:-20%; left:0; width:42%; z-index:-1; pointer-events:none; will-change:transform; background:linear-gradient(100deg, transparent 0%, rgba(255,250,238,.5) 50%, transparent 100%); transform:translateX(-160%) skewX(-18deg); animation:altinParilti 4.8s cubic-bezier(.4,0,.2,1) 1.5s infinite}
 .anasayfa .dug-pirinc > *{position:relative}
 
@@ -775,7 +782,7 @@ html[data-tema="koyu"] .yapiskan-cta{color:#0B1B2B}
 /* Üst şerit: rezervasyon hesabı simgesi (Google ile giriş, ayrı rezervasyon sitesi) */
 .ust .hesap{display:inline-grid; place-items:center; width:38px; height:38px; flex:none; border-radius:50%; border:1px solid rgba(169,130,75,.45); color:inherit; transition:background .3s, color .3s, border-color .3s}
 .ust .hesap svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round}
-.ust .hesap:hover{background:var(--pirinc); border-color:var(--pirinc); color:#fff}
+.ust .hesap:hover{background:var(--pirinc); border-color:var(--pirinc); color:#0B1B2B}
 .ust .dil{margin-left:0}
 .ust .hesap{margin-left:auto}
 .mmenu-panel .mm-a[data-hesap]{color:var(--pirinc-koyu)}
@@ -817,3 +824,25 @@ html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu a{letter-spa
 @media (max-width:1480px){ html:is([lang="ru"],[lang="fr"],[lang="es"]) .ust .dug{display:none} }
 @media (max-width:1240px){ html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu{gap:16px; padding-left:16px} html:is([lang="de"],[lang="ru"],[lang="fr"],[lang="es"]) .ust .menu a{letter-spacing:.06em} }
 .dil-panel .dil-not{display:block; padding:8px 12px 6px; margin-top:4px; border-top:1px solid var(--cizgi); font:400 .76rem/1.4 var(--sans); letter-spacing:0; text-transform:none; color:var(--soluk); max-width:220px}
+
+/* Üst menü taşması (2026-12-17 ölçümü: 981–1366 px arasında menü sağdan taşıyordu).
+   1180 px altında telefon menüsüne geçilir; 1181–1440 px arasında aralıklar sıkışır. */
+@media (max-width:1180px){
+  .ust .menu{display:none}
+  .mmenu{display:block}
+  .ust .ic{gap:18px}
+  .ust .dil{margin-left:auto}
+  .dil-panel{inset-inline-end:-60px}
+}
+@media (min-width:1181px) and (max-width:1440px){
+  .ust .ic{gap:18px}
+  .ust .menu{gap:18px; padding-left:20px}
+  [dir="rtl"] .ust .menu{padding-left:0; padding-right:20px}
+  .ust .menu a{letter-spacing:.08em}
+  html:is([lang="en"],[lang="de"]) .ust .dug{display:none}
+}
+@media (min-width:1441px) and (max-width:1720px){
+  html:is([lang="ru"],[lang="fr"],[lang="es"]) .ust .dug{display:none}
+  html:is([lang="ru"],[lang="fr"],[lang="es"]) .ust .menu{gap:22px; padding-left:28px}
+}
+@media (min-width:1721px) and (max-width:1840px){ html[lang="es"] .ust .dug{display:none} }

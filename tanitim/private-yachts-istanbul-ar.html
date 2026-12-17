@@ -2,11 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-XLN+VEUyDJaXn7nvIyc9sMOsCpv9D//PsgzBM3D99Z4=' 'sha256-VAekLZAyuYrQAQ1VRrA1yBX5qR5AFzO/YAPCnCkhNg0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-X9nvh13jj+LZ9sDo/4Yvh+N7m26sgs+OezT0EvyM5jE=' 'sha256-VAekLZAyuYrQAQ1VRrA1yBX5qR5AFzO/YAPCnCkhNg0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>استئجار يخت خاص في إسطنبول — مباشرة من المالك | ViraCheck</title>
-<meta name="description" content="استأجر يختًا في إسطنبول مباشرة من المالك: يخوت بمحرك ويخوت شراعية وقوارب غوليت. اختر تاريخك واحجز بأمان عبر ViraCheck.">
+<title>استئجار يخت خاص — مباشرة من المالك | ViraCheck</title>
+<meta name="description" content="استأجر يختًا مباشرة من مالكه: يخوت بمحرك ويخوت شراعية وقوارب غوليت، من الميناء الذي يرسو فيه اليخت. اختر التاريخ واحجز بأمان عبر ViraCheck.">
 <link rel="canonical" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul-ar.html">
 <link rel="alternate" hreflang="tr" href="https://viracheck.com.tr/tanitim/sahibinden-yat.html">
 <link rel="alternate" hreflang="en" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul.html">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/private-yachts-istanbul-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/sahibinden-yat.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -55,7 +58,7 @@
 <script>
   try { if (JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').theme === 'dark') document.documentElement.setAttribute('data-tema', 'koyu'); } catch (e) {}
 </script>
-<meta property="og:title" content="استئجار يخت خاص في إسطنبول — ViraCheck">
+<meta property="og:title" content="استئجار يخت خاص — ViraCheck">
 <meta property="og:description" content="دون وسيط: راسل مباشرة عبر موقعنا أصحاب اليخوت الذين يؤجّرون يخوتهم بأنفسهم.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AE">
@@ -65,7 +68,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"ViraCheck","item":"https://viracheck.com.tr/tanitim/index-ar.html"},
- {"@type":"ListItem","position":2,"name":"استئجار يخت في إسطنبول","item":"https://viracheck.com.tr/tanitim/yacht-charter-istanbul-ar.html"},
+ {"@type":"ListItem","position":2,"name":"الاستئجار والجولات","item":"https://viracheck.com.tr/tanitim/yacht-charter-ar.html"},
  {"@type":"ListItem","position":3,"name":"يخوت من أصحابها","item":"https://viracheck.com.tr/tanitim/private-yachts-istanbul-ar.html"}]},
 {"@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"كيف أدفع؟","acceptedAnswer":{"@type":"Answer","text":"تختار التاريخ والمدة في صفحة اليخت وتدفع بالبطاقة. يُستلم الدفع عبر ViraCheck بضمان iyzico، ولا يحصل المالك على المبلغ إلا بعد انتهاء استئجارك. لا توجد تحويلات بنكية ولا عربون ولا دفع نقدي."}},
@@ -73,13 +76,13 @@
  {"@type":"Question","name":"هل الأسعار في هذه الصفحة نهائية؟","acceptedAnswer":{"@type":"Answer","text":"تعرض البطاقات أسعارًا ابتدائية للساعة. يُحسب المبلغ الدقيق في صفحة اليخت حسب التاريخ والمدة؛ تراه قبل الدفع ولا يُضاف شيء لاحقًا. يوضح الإعلان ما إذا كان الوقود والضيافة مشمولين."}},
  {"@type":"Question","name":"ماذا تعني «الوثائق مُتحقَّق منها»؟","acceptedAnswer":{"@type":"Answer","text":"اطّلعنا على الترخيص التجاري وتأمين الركاب وشهادة الربان لليخوت التي تحمل هذه الشارة. عدد الضيوف المعروض هو سعة الركاب المرخّصة ولا يجوز تجاوزها."}},
  {"@type":"Question","name":"ماذا لو ساء الطقس؟","acceptedAnswer":{"@type":"Answer","text":"إذا لم يعتبر الربان الإبحار آمنًا، لا يُبحر اليخت. تتفق مع المالك على موعد جديد؛ وإن لم تتفقا تُسترد دفعتك كاملة."}},
- {"@type":"Question","name":"إلى أين تذهب بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"رسالتك والتاريخ والمدة وعدد الضيوف الذي تختاره تذهب إلى المالك فقط، وتُحفظ المحادثة مشفّرة. لا يُشارك رقم هاتفك وبريدك الإلكتروني مع المالك. حرصًا على سلامتك لا يمكن مشاركة أرقام الهواتف وأرقام IBAN والروابط في المحادثة."}}]}
+ {"@type":"Question","name":"إلى أين تذهب بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"نُرسل رسالتك والتاريخ الذي اخترته ومدة الاستئجار وعدد الضيوف إلى مالك اليخت الذي تراسله فقط، ونحتفظ بالمحادثة بصورة مشفّرة. لا نشارك رقم هاتفك مع المالك، ولا يظهر له عنوان بريدك الإلكتروني إلا في ملخص الحجز إذا أتممت الحجز. حرصًا على سلامتك، لا يمكن إرسال أرقام الهواتف أو أرقام الحسابات المصرفية الدولية (IBAN) أو الروابط عبر المحادثة."}}]}
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="organizasyon.css?v=c7c31a2acd">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="organizasyon.css?v=eee605f7bf">
 <link rel="stylesheet" href="sahibinden.css?v=edf8d6d6cd">
 </head>
 <body class="tekne-sayfa liman-sayfa sayfa-org sayfa-sahip">
@@ -97,7 +100,7 @@
 <section class="kr-kahraman">
   <picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="يخوت راسية على البوسفور" width="2400" height="1350"></picture>
   <div class="ic">
-    <span class="etiket">إسطنبول · يخوت من أصحابها</span>
+    <span class="etiket">يخوت من أصحابها</span>
     <h1>استأجر <em>مباشرة من المالك.</em></h1>
     <p class="alt">دون وسيط. اختر تاريخك واحجز مباشرة من المالكين الذين يؤجّرون يخوتهم بأنفسهم؛ دفعتك محمية من ViraCheck.</p>
     <div class="kr-dug">
@@ -146,7 +149,7 @@
 <section class="ss-bolum" id="sorular">
   <div class="ic ss-ic">
     <div class="bel"><span class="etiket">الاستئجار من الملّاك</span><h2>أسئلتكم <em>وأجوبتنا.</em></h2><p class="ss-giris">سؤال آخر؟ <a href="mailto:seymen@viracheck.com.tr">راسلنا</a>.</p></div>
-    <div class="ss-liste"><details class="ss-oge bel"><summary><span>كيف أدفع؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تختار التاريخ والمدة في صفحة اليخت وتدفع بالبطاقة. يُستلم الدفع عبر ViraCheck بضمان iyzico، ولا يحصل المالك على المبلغ إلا بعد انتهاء استئجارك. لا توجد تحويلات بنكية ولا عربون ولا دفع نقدي.</p></details><details class="ss-oge bel"><summary><span>كيف يُؤكَّد الحجز؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>يتأكد حجزك فور استلام دفعتك دون انتظار موافقة. يصلك مكان الانطلاق ورقم هاتف المالك عبر البريد الإلكتروني على الفور. إذا تعذّر على المالك تنفيذ الرحلة، يُسترد المبلغ كاملًا إلى بطاقتك.</p></details><details class="ss-oge bel"><summary><span>هل الأسعار في هذه الصفحة نهائية؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تعرض البطاقات أسعارًا ابتدائية للساعة. يُحسب المبلغ الدقيق في صفحة اليخت حسب التاريخ والمدة؛ تراه قبل الدفع ولا يُضاف شيء لاحقًا. يوضح الإعلان ما إذا كان الوقود والضيافة مشمولين.</p></details><details class="ss-oge bel"><summary><span>ماذا تعني «الوثائق مُتحقَّق منها»؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>اطّلعنا على الترخيص التجاري وتأمين الركاب وشهادة الربان لليخوت التي تحمل هذه الشارة. عدد الضيوف المعروض هو سعة الركاب المرخّصة ولا يجوز تجاوزها.</p></details><details class="ss-oge bel"><summary><span>ماذا لو ساء الطقس؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>إذا لم يعتبر الربان الإبحار آمنًا، لا يُبحر اليخت. تتفق مع المالك على موعد جديد؛ وإن لم تتفقا تُسترد دفعتك كاملة.</p></details><details class="ss-oge bel"><summary><span>إلى أين تذهب بياناتي؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>رسالتك والتاريخ والمدة وعدد الضيوف الذي تختاره تذهب إلى المالك فقط، وتُحفظ المحادثة مشفّرة. لا يُشارك رقم هاتفك وبريدك الإلكتروني مع المالك. حرصًا على سلامتك لا يمكن مشاركة أرقام الهواتف وأرقام IBAN والروابط في المحادثة.</p></details></div>
+    <div class="ss-liste"><details class="ss-oge bel"><summary><span>كيف أدفع؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تختار التاريخ والمدة في صفحة اليخت وتدفع بالبطاقة. يُستلم الدفع عبر ViraCheck بضمان iyzico، ولا يحصل المالك على المبلغ إلا بعد انتهاء استئجارك. لا توجد تحويلات بنكية ولا عربون ولا دفع نقدي.</p></details><details class="ss-oge bel"><summary><span>كيف يُؤكَّد الحجز؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>يتأكد حجزك فور استلام دفعتك دون انتظار موافقة. يصلك مكان الانطلاق ورقم هاتف المالك عبر البريد الإلكتروني على الفور. إذا تعذّر على المالك تنفيذ الرحلة، يُسترد المبلغ كاملًا إلى بطاقتك.</p></details><details class="ss-oge bel"><summary><span>هل الأسعار في هذه الصفحة نهائية؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تعرض البطاقات أسعارًا ابتدائية للساعة. يُحسب المبلغ الدقيق في صفحة اليخت حسب التاريخ والمدة؛ تراه قبل الدفع ولا يُضاف شيء لاحقًا. يوضح الإعلان ما إذا كان الوقود والضيافة مشمولين.</p></details><details class="ss-oge bel"><summary><span>ماذا تعني «الوثائق مُتحقَّق منها»؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>اطّلعنا على الترخيص التجاري وتأمين الركاب وشهادة الربان لليخوت التي تحمل هذه الشارة. عدد الضيوف المعروض هو سعة الركاب المرخّصة ولا يجوز تجاوزها.</p></details><details class="ss-oge bel"><summary><span>ماذا لو ساء الطقس؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>إذا لم يعتبر الربان الإبحار آمنًا، لا يُبحر اليخت. تتفق مع المالك على موعد جديد؛ وإن لم تتفقا تُسترد دفعتك كاملة.</p></details><details class="ss-oge bel"><summary><span>إلى أين تذهب بياناتي؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>نُرسل رسالتك والتاريخ الذي اخترته ومدة الاستئجار وعدد الضيوف إلى مالك اليخت الذي تراسله فقط، ونحتفظ بالمحادثة بصورة مشفّرة. لا نشارك رقم هاتفك مع المالك، ولا يظهر له عنوان بريدك الإلكتروني إلا في ملخص الحجز إذا أتممت الحجز. حرصًا على سلامتك، لا يمكن إرسال أرقام الهواتف أو أرقام الحسابات المصرفية الدولية (IBAN) أو الروابط عبر المحادثة.</p></details></div>
   </div>
 </section>
 
@@ -161,7 +164,7 @@
   <div class="ic bel">
     <span class="etiket orta">تحتفل على متن اليخت؟</span>
     <h2>أضف <em>باقة فعالية.</em></h2>
-    <a class="tk-ara" href="boat-events-istanbul-ar.html"><span>فعاليات اليخوت في إسطنبول</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="tk-ara" href="boat-events-istanbul-ar.html"><span>فعاليات على اليخوت</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -172,7 +175,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">استئجار القوارب والجولات البحرية ومساعد الإبحار. اثنتا عشرة دولة في تطبيق واحد.</p>
       </div>
-      <div><h4>استكشف</h4><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات بحرية في إسطنبول</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="index-ar.html#fiyat">الأسعار</a></li><li><a href="index-ar.html#sss">الأسئلة الشائعة</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>قانوني</h4><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
+      <div><h2>استكشف</h2><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات على اليخوت</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="index-ar.html#fiyat">الأسعار</a></li><li><a href="index-ar.html#sss">الأسئلة الشائعة</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>قانوني</h2><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · لا يحل محل التحذيرات البحرية الرسمية أو تقدير الربان.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>
@@ -184,7 +187,7 @@
     <div class="og-pbas">
       <picture><source id="og-foto-w" srcset="img/tur-motoryat.webp" type="image/webp"><img id="og-foto" src="img/tur-motoryat.jpg" alt="" width="1200" height="900"></picture>
       <div class="og-pbas-ic">
-        <span class="etiket">من المالك · إسطنبول</span>
+        <span class="etiket">من المالك</span>
         <h2 id="og-baslik">يخت</h2>
         <div class="og-pbas-alt"><ul class="og-pozet" id="og-ozet"></ul><span class="og-pfiyat"><small>للساعة</small><b id="og-fiyat"></b></span></div>
       </div>
@@ -254,7 +257,7 @@
   suzler.forEach(function (b) { b.addEventListener('click', function () { document.getElementById('sb-bos').hidden = [].some.call(kartlar, function (k) { return !k.hidden; }); }); });
 
   // Mesaj penceresi
-  var D = {yerel: 'ar-u-nu-latn', gunler: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'], ozel: {'02-14': 'عيد الحب', '12-31': 'ليلة رأس السنة'}, sec: 'اختر التاريخ', esnek: 'تاريخي مرن', saatK: ' ساعات', kisiK: ' ضيوف', minY: 'يُستأجر هذا اليخت لمدة لا تقل عن ', minS: ' ساعات.', kapY: 'السعة المرخّصة: ', kapS: ' ضيوف.', kapA: 'يتسع هذا اليخت لـ ', kapA2: ' ضيوف كحد أقصى؛ يُرجى اختيار يخت أكبر.', m1: 'مرحبًا، ', m3: 'أود استئجار يختكم «', m4: '» في إسطنبول.', tarih: 'التاريخ: ', esnekM: 'مرن', saat: 'الوقت: ', sure: 'المدة: ', kisi: 'الضيوف: ', not: 'ملاحظة: '};
+  var D = {yerel: 'ar-u-nu-latn', gunler: ['ن', 'ث', 'ر', 'خ', 'ج', 'س', 'ح'], ozel: {'02-14': 'عيد الحب', '12-31': 'ليلة رأس السنة'}, sec: 'اختر التاريخ', esnek: 'تاريخي مرن', saatK: ' ساعات', kisiK: ' ضيوف', minY: 'يُستأجر هذا اليخت لمدة لا تقل عن ', minS: ' ساعات.', kapY: 'السعة المرخّصة: ', kapS: ' ضيوف.', kapA: 'يتسع هذا اليخت لـ ', kapA2: ' ضيوف كحد أقصى؛ يُرجى اختيار يخت أكبر.', m1: 'مرحبًا، ', m3: 'أود استئجار يختكم «', m4: '”.', tarih: 'التاريخ: ', esnekM: 'مرن', saat: 'الوقت: ', sure: 'المدة: ', kisi: 'الضيوف: ', not: 'ملاحظة: '};
   function $(i) { return document.getElementById(i); }
   var ortu = $('og-ortu'), baslik = $('og-baslik'), kisi = $('og-kisi'), sure = $('og-sure'), not = $('og-not');
   var mesajP = $('og-mesaj'), git = $('og-git'), yok = $('og-yok');

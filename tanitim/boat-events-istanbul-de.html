@@ -2,11 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-j2asB5KexBR8VZipxEU6FgJ+itDr2bHh2hSpwB1Qug8=' 'sha256-dT6EfaOtey/Rn7bv1uo8dbuypo51aQOQcu92yU0pujU=' 'sha256-LXjk81xkXdUIVtwHYgYNDIqQBZXFIkeL2gsBJyH3p4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-j2asB5KexBR8VZipxEU6FgJ+itDr2bHh2hSpwB1Qug8=' 'sha256-+B0hQ46IXglKtOmnB97kjGILFPKaJWfu8mP2p3x6VXk=' 'sha256-LXjk81xkXdUIVtwHYgYNDIqQBZXFIkeL2gsBJyH3p4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bootsevents in Istanbul — Heiratsantrag, Geburtstag &amp; Party auf dem Bosporus | ViraCheck</title>
-<meta name="description" content="Events auf einer Yacht in Istanbul: Heiratsanträge, Geburtstage, Junggesellenabschiede, Firmenevents, Dinner bei Sonnenuntergang und Silvester auf dem Bosporus. Wählen Sie ein Paket und schreiben Sie dem Veranstalter über ViraCheck.">
+<title>Bootsevents — Heiratsantrag, Geburtstag &amp; Party auf dem Wasser | ViraCheck</title>
+<meta name="description" content="Events auf einer Yacht: Heiratsanträge, Geburtstage, Junggesellenabschiede, Firmenevents, Dinner bei Sonnenuntergang und Silvester auf dem Wasser. Wählen Sie ein Paket und schreiben Sie dem Organisator über ViraCheck.">
 <link rel="canonical" href="https://viracheck.com.tr/tanitim/boat-events-istanbul-de.html">
 <link rel="alternate" hreflang="tr" href="https://viracheck.com.tr/tanitim/istanbul-organizasyon.html">
 <link rel="alternate" hreflang="en" href="https://viracheck.com.tr/tanitim/boat-events-istanbul.html">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/boat-events-istanbul-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/istanbul-organizasyon.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -55,8 +58,8 @@
 <script>
   try { if (JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').theme === 'dark') document.documentElement.setAttribute('data-tema', 'koyu'); } catch (e) {}
 </script>
-<meta property="og:title" content="Bootsevents in Istanbul — ViraCheck">
-<meta property="og:description" content="Heiratsanträge, Geburtstage, Firmenevents und Silvester auf dem Bosporus. Wählen Sie ein Paket und schreiben Sie dem Veranstalter auf unserer Website.">
+<meta property="og:title" content="Bootsevents — ViraCheck">
+<meta property="og:description" content="Heiratsanträge, Geburtstage, Firmenevents und Silvester auf dem Wasser. Wählen Sie ein Paket und schreiben Sie dem Organisator auf unserer Website.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://viracheck.com.tr/tanitim/boat-events-istanbul-de.html">
@@ -65,7 +68,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"ViraCheck","item":"https://viracheck.com.tr/tanitim/index-de.html"},
- {"@type":"ListItem","position":2,"name":"Yachtcharter Istanbul","item":"https://viracheck.com.tr/tanitim/yacht-charter-istanbul-de.html"},
+ {"@type":"ListItem","position":2,"name":"Charter & Touren","item":"https://viracheck.com.tr/tanitim/yacht-charter-de.html"},
  {"@type":"ListItem","position":3,"name":"Events","item":"https://viracheck.com.tr/tanitim/boat-events-istanbul-de.html"}]},
 {"@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"Wie bezahle ich?","acceptedAnswer":{"@type":"Answer","text":"Sie wählen auf der Seite des Events Datum und Extras und zahlen mit Karte. Die Zahlung läuft über ViraCheck und ist durch iyzico abgesichert; der Veranstalter erhält das Geld erst nach Ihrem Event. Überweisungen, Anzahlungen oder Barzahlungen gibt es nicht."}},
@@ -73,13 +76,13 @@
  {"@type":"Question","name":"Sind die Preise auf dieser Seite endgültig?","acceptedAnswer":{"@type":"Answer","text":"Nein, es sind Ab-Preise für das Event. Der genaue Betrag wird auf der Seite des Events aus Datum, Personenzahl und gewählten Extras berechnet, und Sie sehen ihn vor der Zahlung. Die Yachtcharter ist nicht enthalten."}},
  {"@type":"Question","name":"Wer chartert die Yacht?","acceptedAnswer":{"@type":"Answer","text":"Sie selbst. Sie chartern die Yacht über ViraCheck. Buchen Sie eine zusätzliche Stunde für den Aufbau: Das Team des Veranstalters bereitet das Boot in der ersten Stunde am Anleger vor. Das Team kann nach der Dekoration gehen; bleibt jemand für die Fahrt an Bord, etwa Musiker, Fotograf oder Kellner, zählen Sie ihn zur Gästezahl. Lassen Sie sich vor der Zahlung vom Eigner ein externes Team und die Dekoration genehmigen."}},
  {"@type":"Question","name":"Was, wenn das Wetter umschlägt?","acceptedAnswer":{"@type":"Answer","text":"Hält der Kapitän es nicht für sicher, legt das Boot nicht ab. Yachtcharter und Event sind getrennte Buchungen; für beide wird ein neuer Termin vereinbart, und wenn keine Einigung zustande kommt, wird Ihre Zahlung vollständig erstattet."}},
- {"@type":"Question","name":"Wohin gehen meine Daten?","acceptedAnswer":{"@type":"Answer","text":"Ihre Nachricht sowie gewähltes Datum und Gästezahl gehen nur an den Veranstalter; der Chat wird verschlüsselt gespeichert. Ihre Telefonnummer und E-Mail werden nicht an den Veranstalter weitergegeben. Zu Ihrer Sicherheit können im Chat keine Telefonnummern, IBANs und Links geteilt werden."}}]}
+ {"@type":"Question","name":"Wohin gehen meine Daten?","acceptedAnswer":{"@type":"Answer","text":"Ihre Nachricht, das gewählte Datum und die Anzahl der Gäste werden nur an den von Ihnen kontaktierten Veranstalter übermittelt. Der Chatverlauf wird verschlüsselt gespeichert. Der Veranstalter erhält Ihre Telefonnummer nicht. Ihre E-Mail-Adresse ist für ihn nur in der Buchungsübersicht sichtbar, wenn Sie eine Buchung vornehmen. Zu Ihrer Sicherheit können im Chat keine Telefonnummern, IBANs oder Links geteilt werden."}}]}
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="organizasyon.css?v=c7c31a2acd">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="organizasyon.css?v=eee605f7bf">
 </head>
 <body class="tekne-sayfa liman-sayfa sayfa-org">
 <header class="ust" id="ust">
@@ -96,8 +99,8 @@
 <section class="kr-kahraman">
   <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="Die Bosporus-Brücke und der Beylerbeyi-Palast in der Dämmerung" width="2400" height="1350"></picture>
   <div class="ic">
-    <span class="etiket">Istanbul · Events</span>
-    <h1>Ein unvergesslicher Tag <em>auf dem Bosporus.</em></h1>
+    <span class="etiket">Events an Bord</span>
+    <h1>Ein unvergesslicher Tag <em>auf dem Wasser.</em></h1>
     <p class="alt">Heiratsantrag, Geburtstag, Firmendinner oder Silvester. Chartern Sie Ihre Yacht, wählen Sie Ihr Event, und unser erfahrener Veranstalter bereitet alles an Bord vor, von der Dekoration bis zum Dinner.</p>
     <div class="kr-dug">
       <a class="tk-ara" href="#paketler"><span>Event wählen</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
@@ -112,7 +115,7 @@
     <div class="bas bel orta"><div><span class="etiket orta">Drei Schritte</span><h2>Sie wählen, <em>wir erledigen den Rest.</em></h2></div></div>
     <ol class="yh-izgara">
       <li class="yh-adim bel"><span class="yh-no">01</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-2.6 4H5.6zM12 3v13M12 4.5 18 14h-6M10.5 7 6 14h4.5"/></svg></span><h3>Yacht chartern</h3><p>Wählen Sie Ihre Yacht und buchen Sie eine zusätzliche Stunde für den Aufbau. Teammitglieder, die für die Fahrt an Bord bleiben, zählen als Gäste.</p><span class="yh-not">+1 Stunde Aufbau</span></li>
-      <li class="yh-adim bel"><span class="yh-no">02</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/></svg></span><h3>Event wählen</h3><p>Wählen Sie ein Paket, fügen Sie Datum, Personenzahl und Extras hinzu und bezahlen Sie. Bei Fragen schreiben Sie dem Veranstalter zuerst auf unserer Website.</p><span class="yh-not">12 Events</span></li>
+      <li class="yh-adim bel"><span class="yh-no">02</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/></svg></span><h3>Event wählen</h3><p>Wählen Sie ein Paket, fügen Sie Datum, Personenzahl und Extras hinzu und bezahlen Sie. Bei Fragen schreiben Sie dem Veranstalter zuerst auf unserer Website.</p><span class="yh-not">Fertige Pakete</span></li>
       <li class="yh-adim bel"><span class="yh-no">03</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M5 9l2 2M19 9l-2 2"/></svg></span><h3>Aufbau am Anleger, dann ablegen</h3><p>Das Team bereitet das Boot in der ersten Stunde am Anleger vor. Wenn Sie ankommen, sind Dekoration und Catering bereit, und es geht los.</p><span class="yh-not">Sichere Zahlung</span></li>
     </ol>
   </div>
@@ -120,9 +123,9 @@
 
 <section class="ad-bolum ad-2" id="paketler">
   <div class="ic">
-    <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">Events in Istanbul</span><h2>Was feiern <em>wir?</em></h2></div>
+    <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">Events an Bord</span><h2>Was feiern <em>wir?</em></h2></div>
       <p>Die Preise sind Ab-Preise für das Event und enthalten keine Yachtcharter. Den genauen Betrag sehen Sie vor der Zahlung, sobald Sie Datum, Personenzahl und Extras gewählt haben.</p></div>
-    <div class="og-bilgi bel"><h3 class="og-bilgi-bas">Gut zu wissen</h3><ul><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-2.6 4H5.6zM12 3v13M12 4.5 18 14h-6M10.5 7 6 14h4.5"/></svg></span><span><b>Sie chartern die Yacht</b><small>Eventpreise enthalten keine Yacht. Sie chartern die Yacht selbst über ViraCheck.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5M17.5 14a5 5 0 0 1 3 5"/></svg></span><span><b>Team an Bord mitzählen</b><small>Das Team kann das Boot am Anleger dekorieren und gehen. Bleibt jemand für die Fahrt an Bord, etwa Musiker, Fotograf oder Kellner, zählen Sie ihn zur Gästezahl.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Eine Stunde extra buchen</b><small>In der ersten Stunde dekoriert das Team das Boot am Anleger und bereitet es vor; wenn Sie ankommen, ist alles bereit und es geht los. Die Charterzeiten auf den Karten enthalten diese Stunde.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/><path d="m8.5 12 2.3 2.3L15.5 9.6"/></svg></span><span><b>Erst den Eigner fragen</b><small>Holen Sie vor der Zahlung über die Nachrichten der Plattform die Zustimmung des Eigners für ein externes Team, Dekoration und Torte ein.</small></span></li></ul><a class="og-yat-link" href="yacht-charter-istanbul-de.html">Yachten in Istanbul ansehen<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a class="og-yat-link" href="private-yachts-istanbul-de.html">Yachten vom Eigner<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+    <div class="og-bilgi bel"><h3 class="og-bilgi-bas">Gut zu wissen</h3><ul><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-2.6 4H5.6zM12 3v13M12 4.5 18 14h-6M10.5 7 6 14h4.5"/></svg></span><span><b>Sie chartern die Yacht</b><small>Eventpreise enthalten keine Yacht. Sie chartern die Yacht selbst über ViraCheck.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5M17.5 14a5 5 0 0 1 3 5"/></svg></span><span><b>Team an Bord mitzählen</b><small>Das Team kann das Boot am Anleger dekorieren und gehen. Bleibt jemand für die Fahrt an Bord, etwa Musiker, Fotograf oder Kellner, zählen Sie ihn zur Gästezahl.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Eine Stunde extra buchen</b><small>In der ersten Stunde dekoriert das Team das Boot am Anleger und bereitet es vor; wenn Sie ankommen, ist alles bereit und es geht los. Die Charterzeiten auf den Karten enthalten diese Stunde.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/><path d="m8.5 12 2.3 2.3L15.5 9.6"/></svg></span><span><b>Erst den Eigner fragen</b><small>Holen Sie vor der Zahlung über die Nachrichten der Plattform die Zustimmung des Eigners für ein externes Team, Dekoration und Torte ein.</small></span></li></ul><a class="og-yat-link" href="yacht-charter-de.html">Charteryachten ansehen<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a class="og-yat-link" href="private-yachts-istanbul-de.html">Yachten vom Eigner<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
     <div class="og-suz bel" role="group" aria-label="Events filtern">
       <button type="button" data-suz="hepsi" aria-pressed="true">Alle</button>
       <button type="button" data-suz="cift" aria-pressed="false">Für Paare</button>
@@ -155,8 +158,8 @@
 
 <section class="ss-bolum" id="sorular">
   <div class="ic ss-ic">
-    <div class="bel"><span class="etiket">Events in Istanbul</span><h2>Ihre <em>Fragen.</em></h2><p class="ss-giris">Noch etwas? <a href="mailto:seymen@viracheck.com.tr">Schreiben Sie uns</a>.</p></div>
-    <div class="ss-liste"><details class="ss-oge bel"><summary><span>Wie bezahle ich?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Sie wählen auf der Seite des Events Datum und Extras und zahlen mit Karte. Die Zahlung läuft über ViraCheck und ist durch iyzico abgesichert; der Veranstalter erhält das Geld erst nach Ihrem Event. Überweisungen, Anzahlungen oder Barzahlungen gibt es nicht.</p></details><details class="ss-oge bel"><summary><span>Wie wird die Buchung bestätigt?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Ihre Buchung ist bestätigt, sobald Ihre Zahlung eingeht, ohne Warten auf eine Freigabe. Telefonnummer des Veranstalters, Treffpunkt und Ihre Buchungsübersicht erhalten Sie direkt nach der Zahlung per E-Mail. Kann der Veranstalter das Event nicht durchführen, wird Ihre Zahlung vollständig auf Ihre Karte erstattet.</p></details><details class="ss-oge bel"><summary><span>Sind die Preise auf dieser Seite endgültig?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Nein, es sind Ab-Preise für das Event. Der genaue Betrag wird auf der Seite des Events aus Datum, Personenzahl und gewählten Extras berechnet, und Sie sehen ihn vor der Zahlung. Die Yachtcharter ist nicht enthalten.</p></details><details class="ss-oge bel"><summary><span>Wer chartert die Yacht?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Sie selbst. Sie chartern die Yacht über ViraCheck. Buchen Sie eine zusätzliche Stunde für den Aufbau: Das Team des Veranstalters bereitet das Boot in der ersten Stunde am Anleger vor. Das Team kann nach der Dekoration gehen; bleibt jemand für die Fahrt an Bord, etwa Musiker, Fotograf oder Kellner, zählen Sie ihn zur Gästezahl. Lassen Sie sich vor der Zahlung vom Eigner ein externes Team und die Dekoration genehmigen.</p></details><details class="ss-oge bel"><summary><span>Was, wenn das Wetter umschlägt?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Hält der Kapitän es nicht für sicher, legt das Boot nicht ab. Yachtcharter und Event sind getrennte Buchungen; für beide wird ein neuer Termin vereinbart, und wenn keine Einigung zustande kommt, wird Ihre Zahlung vollständig erstattet.</p></details><details class="ss-oge bel"><summary><span>Wohin gehen meine Daten?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Ihre Nachricht sowie gewähltes Datum und Gästezahl gehen nur an den Veranstalter; der Chat wird verschlüsselt gespeichert. Ihre Telefonnummer und E-Mail werden nicht an den Veranstalter weitergegeben. Zu Ihrer Sicherheit können im Chat keine Telefonnummern, IBANs und Links geteilt werden.</p></details></div>
+    <div class="bel"><span class="etiket">Events an Bord</span><h2>Ihre <em>Fragen.</em></h2><p class="ss-giris">Noch etwas? <a href="mailto:seymen@viracheck.com.tr">Schreiben Sie uns</a>.</p></div>
+    <div class="ss-liste"><details class="ss-oge bel"><summary><span>Wie bezahle ich?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Sie wählen auf der Seite des Events Datum und Extras und zahlen mit Karte. Die Zahlung läuft über ViraCheck und ist durch iyzico abgesichert; der Veranstalter erhält das Geld erst nach Ihrem Event. Überweisungen, Anzahlungen oder Barzahlungen gibt es nicht.</p></details><details class="ss-oge bel"><summary><span>Wie wird die Buchung bestätigt?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Ihre Buchung ist bestätigt, sobald Ihre Zahlung eingeht, ohne Warten auf eine Freigabe. Telefonnummer des Veranstalters, Treffpunkt und Ihre Buchungsübersicht erhalten Sie direkt nach der Zahlung per E-Mail. Kann der Veranstalter das Event nicht durchführen, wird Ihre Zahlung vollständig auf Ihre Karte erstattet.</p></details><details class="ss-oge bel"><summary><span>Sind die Preise auf dieser Seite endgültig?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Nein, es sind Ab-Preise für das Event. Der genaue Betrag wird auf der Seite des Events aus Datum, Personenzahl und gewählten Extras berechnet, und Sie sehen ihn vor der Zahlung. Die Yachtcharter ist nicht enthalten.</p></details><details class="ss-oge bel"><summary><span>Wer chartert die Yacht?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Sie selbst. Sie chartern die Yacht über ViraCheck. Buchen Sie eine zusätzliche Stunde für den Aufbau: Das Team des Veranstalters bereitet das Boot in der ersten Stunde am Anleger vor. Das Team kann nach der Dekoration gehen; bleibt jemand für die Fahrt an Bord, etwa Musiker, Fotograf oder Kellner, zählen Sie ihn zur Gästezahl. Lassen Sie sich vor der Zahlung vom Eigner ein externes Team und die Dekoration genehmigen.</p></details><details class="ss-oge bel"><summary><span>Was, wenn das Wetter umschlägt?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Hält der Kapitän es nicht für sicher, legt das Boot nicht ab. Yachtcharter und Event sind getrennte Buchungen; für beide wird ein neuer Termin vereinbart, und wenn keine Einigung zustande kommt, wird Ihre Zahlung vollständig erstattet.</p></details><details class="ss-oge bel"><summary><span>Wohin gehen meine Daten?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Ihre Nachricht, das gewählte Datum und die Anzahl der Gäste werden nur an den von Ihnen kontaktierten Veranstalter übermittelt. Der Chatverlauf wird verschlüsselt gespeichert. Der Veranstalter erhält Ihre Telefonnummer nicht. Ihre E-Mail-Adresse ist für ihn nur in der Buchungsübersicht sichtbar, wenn Sie eine Buchung vornehmen. Zu Ihrer Sicherheit können im Chat keine Telefonnummern, IBANs oder Links geteilt werden.</p></details></div>
   </div>
 </section>
 
@@ -171,7 +174,7 @@
   <div class="ic bel">
     <span class="etiket orta">Erster Schritt</span>
     <h2>Beginnen Sie mit <em>Ihrer Yacht.</em></h2>
-    <a class="tk-ara" href="yacht-charter-istanbul-de.html"><span>Yachten in Istanbul</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="tk-ara" href="yacht-charter-de.html"><span>Yachten zum Chartern</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -182,7 +185,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Bootscharter, Bootstouren und Segelassistent. Zwölf Länder, eine App.</p>
       </div>
-      <div><h4>Entdecken</h4><ul><li><a href="yacht-charter-de.html">Charter &amp; Touren</a></li><li><a href="yacht-charter-bodrum-de.html">Yachtcharter Bodrum</a></li><li><a href="yacht-charter-istanbul-de.html">Yachtcharter Istanbul</a></li><li><a href="boat-events-istanbul-de.html">Bootsevents in Istanbul</a></li><li><a href="private-yachts-istanbul-de.html">Yachten vom Eigner</a></li><li><a href="yachts-for-sale-de.html">Yachten zu verkaufen</a></li><li><a href="weather-de.html">Wetter</a></li><li><a href="coves-de.html">Buchten</a></li><li><a href="index-de.html#fiyat">Preise</a></li><li><a href="index-de.html#sss">FAQ</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-de.html">Partnerschaften</a></li><li><a href="mailto:seymen@viracheck.com.tr">Kontakt</a></li><li><a href="credits-de.html">Bildnachweise</a></li><li><a href="istanbul-organizasyon.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Rechtliches</h4><ul><li><a href="privacy-de.html">Datenschutzerklärung</a></li><li><a href="kvkk-tr.html">KVKK (Türkisch)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Nutzungsbedingungen</a></li></ul></div>
+      <div><h2>Entdecken</h2><ul><li><a href="yacht-charter-de.html">Charter &amp; Touren</a></li><li><a href="yacht-charter-bodrum-de.html">Yachtcharter Bodrum</a></li><li><a href="yacht-charter-istanbul-de.html">Yachtcharter Istanbul</a></li><li><a href="boat-events-istanbul-de.html">Bootsevents</a></li><li><a href="private-yachts-istanbul-de.html">Yachten vom Eigner</a></li><li><a href="yachts-for-sale-de.html">Yachten zu verkaufen</a></li><li><a href="weather-de.html">Wetter</a></li><li><a href="coves-de.html">Buchten</a></li><li><a href="index-de.html#fiyat">Preise</a></li><li><a href="index-de.html#sss">FAQ</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-de.html">Partnerschaften</a></li><li><a href="mailto:seymen@viracheck.com.tr">Kontakt</a></li><li><a href="credits-de.html">Bildnachweise</a></li><li><a href="istanbul-organizasyon.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href="privacy-de.html">Datenschutzerklärung</a></li><li><a href="kvkk-tr.html">KVKK (Türkisch)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Nutzungsbedingungen</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · Ersetzt keine amtlichen Seewarnungen und nicht das Urteil des Skippers.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>
@@ -194,7 +197,7 @@
     <div class="og-pbas">
       <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="" width="2400" height="1350"></picture>
       <div class="og-pbas-ic">
-        <span class="etiket">Privates Event · Istanbul</span>
+        <span class="etiket">Privates Event</span>
         <h2 id="og-baslik">Event</h2>
         <div class="og-pbas-alt"><ul class="og-pozet" id="og-ozet"></ul><span class="og-pfiyat"><small>Ca.</small><b id="og-fiyat"></b></span></div>
       </div>
@@ -264,7 +267,7 @@
   });
 
   // Mesaj penceresi
-  var D = {yerel: 'de-DE', gunler: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], ozel: {'02-14': 'Valentinstag', '12-31': 'Silvester'}, sec: 'Datum wählen', esnek: 'Mein Datum ist flexibel', yer: 'Auf einem Boot, Bosporus', m1: 'Hallo, ', m3: 'ich hätte gern Informationen zu Ihrem Paket „', m4: '“ auf einem Boot in Istanbul.', tarih: 'Datum: ', esnekM: 'flexibel', saat: 'Uhrzeit: ', kisi: 'Gäste: ', ekstra: 'Extras: ', not: 'Notiz: '};
+  var D = {yerel: 'de-DE', gunler: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], ozel: {'02-14': 'Valentinstag', '12-31': 'Silvester'}, sec: 'Datum wählen', esnek: 'Mein Datum ist flexibel', yer: 'Auf einem Boot', m1: 'Hallo, ', m3: 'ich hätte gern Informationen zu Ihrem Paket „', m4: '“ auf einem Boot.', tarih: 'Datum: ', esnekM: 'flexibel', saat: 'Uhrzeit: ', kisi: 'Gäste: ', ekstra: 'Extras: ', not: 'Notiz: '};
   var veri = { ortaklar: [] };
   try { veri = JSON.parse(document.getElementById('og-veri').textContent); } catch (e) {}
   function $(i) { return document.getElementById(i); }

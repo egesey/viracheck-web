@@ -1,5 +1,5 @@
 // Hesap sitesi · Fransızca paket. Sözlük üretilir (dil/fr-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
-export { S } from './fr-sozluk.js?v=d1f776d4bf';
+export { S } from './fr-sozluk.js?v=9de552b0aa';
 
 const say = (n, bir, cok) => `${n} ${Number(n) <= 1 ? bir : cok}`;
 const AY = { Ocak: 'janvier', Şubat: 'février', Mart: 'mars', Nisan: 'avril', Mayıs: 'mai', Haziran: 'juin', Temmuz: 'juillet', Ağustos: 'août', Eylül: 'septembre', Ekim: 'octobre', Kasım: 'novembre', Aralık: 'décembre' };

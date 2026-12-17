@@ -1,6 +1,6 @@
 // Hesap sitesi · Arapça paket. Sözlük üretilir (dil/ar-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
 // Rakamlar Latin; tutar İngilizce biçimde (₺1,500).
-export { S } from './ar-sozluk.js?v=d1f776d4bf';
+export { S } from './ar-sozluk.js?v=9de552b0aa';
 
 const AY = { Ocak: 'يناير', Şubat: 'فبراير', Mart: 'مارس', Nisan: 'أبريل', Mayıs: 'مايو', Haziran: 'يونيو', Temmuz: 'يوليو', Ağustos: 'أغسطس', Eylül: 'سبتمبر', Ekim: 'أكتوبر', Kasım: 'نوفمبر', Aralık: 'ديسمبر' };
 /** Arapça sayı + ad: 1 → tekil, 2 → ikil, 3–10 → çoğul, 11+ → tekil (mansub). */

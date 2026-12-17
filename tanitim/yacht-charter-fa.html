@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-A2wbA3oUHUaELzuk0wRLn4c/gaTlWvXjch9CoyqfWUg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-jAs4Mix9uqNgp9qxfngX6oIFxCRr6heJu6Zt4D0EoDc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>اجاره یات در ترکیه و مدیترانه — گولت، یات موتوری، کاتاماران | ViraCheck</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/yacht-charter-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/tekne-kirala.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -62,8 +65,8 @@
 <meta property="og:locale" content="fa_IR">
 <meta property="og:image" content="https://viracheck.com.tr/tanitim/img/kira-kahraman.jpg">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
 </head>
 <body class="tekne-sayfa">
 <header class="ust" id="ust">
@@ -111,12 +114,12 @@
     <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">مرحلهٔ 1 / 3 · بندر</span><h2>کجا <em>برویم؟</em></h2></div>
       <p>ابتدا روش اجاره را انتخاب کنید: از طریق شرکت معتبر یا مستقیم از مالک. سپس روی کشوری بزنید و بندر را انتخاب کنید.</p></div>
     <div class="as-bas bel" id="as-kaynak"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">روش اجاره</span><span class="as-durum">ادامه</span></div>
-    <div class="kn-izgara bel" role="radiogroup" aria-label="شرکت یا مالک">
+    <div class="kn-izgara bel" role="group" aria-label="شرکت یا مالک">
       <button type="button" class="kn-kart" data-kaynak="sirket" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="kn-etiket">12 کشور · 93 بندر</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>از طریق شرکت معتبر</b><small>در صفحات امن شرکت‌های شریک رزرو کنید؛ پرداخت و لغو با تضمین شرکت.</small><span class="kn-liste"><span>پرداخت امن</span><span>رزرو فوری</span><span>هزاران یات</span></span></button>
-      <button type="button" class="kn-kart" data-kaynak="sahip" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="kn-etiket">فعلاً استانبول</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>مستقیم از مالک</b><small>بدون واسطه. تاریخ خود را انتخاب کنید و مستقیم از مالکانی که خودشان یات‌شان را اجاره می‌دهند رزرو کنید.</small><span class="kn-liste"><span>بدون واسطه</span><span>قیمت ثابت</span><span>پرداخت امن</span></span></button>
+      <button type="button" class="kn-kart" data-kaynak="sahip" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="kn-etiket">مستقیم از مالک</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>مستقیم از مالک</b><small>بدون واسطه. تاریخ خود را انتخاب کنید و مستقیم از مالکانی که خودشان یات‌شان را اجاره می‌دهند رزرو کنید.</small><span class="kn-liste"><span>بدون واسطه</span><span>قیمت ثابت</span><span>پرداخت امن</span></span></button>
     </div>
     <div class="as-bas bel" id="as-liman"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">بندر</span><span class="as-durum">ادامه</span></div>
-    <p class="kn-not" id="kn-not" hidden data-bos="هنوز یاتی از مالکان نیست؛ به‌زودی اضافه می‌شود. تا آن زمان می‌توانید یات‌ها را در «از طریق شرکت معتبر» ببینید و فوراً رزرو کنید."><span id="kn-not-metin">یات از مالک فعلاً فقط در استانبول. شهرهای دیگر به‌زودی.</span><a class="kn-ortak" href="mailto:seymen@viracheck.com.tr?subject=Listing%20my%20yacht%20-%20partnership">می‌خواهید یات خود را در سایت ما معرفی کنید؟ برای همکاری تماس بگیرید<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
+    <p class="kn-not" id="kn-not" hidden data-bos="هنوز یاتی از مالکان نیست؛ به‌زودی اضافه می‌شود. تا آن زمان می‌توانید یات‌ها را در «از طریق شرکت معتبر» ببینید و فوراً رزرو کنید."><span id="kn-not-metin">فقط کشورها و شهرهایی نمایش داده می‌شوند که یات از مالک در آن‌ها هست؛ با افزودن یات‌های همکار جدید، فهرست گسترش می‌یابد.</span><a class="kn-ortak" href="mailto:seymen@viracheck.com.tr?subject=Listing%20my%20yacht%20-%20partnership">می‌خواهید یات خود را در سایت ما معرفی کنید؟ برای همکاری تماس بگیرید<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
     <div class="ul-izgara">
       <button type="button" class="ul-kart bel ul-0" data-ulke="tr">
         <picture><source srcset="img/koy-oludeniz.webp" type="image/webp"><img src="img/koy-oludeniz.jpg" alt="" loading="eager" width="1200" height="900"></picture>
@@ -236,7 +239,7 @@
       <div class="ad-secim" id="ad-secim"><span class="ad-secim-bos"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>هنوز بندری انتخاب نشده</span></div></div>
 
     <div class="as-bas bel" id="as-mod"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">تجربه</span><span class="as-durum">ادامه</span></div>
-    <div class="mod-izgara bel" role="radiogroup" aria-label="تجربه">
+    <div class="mod-izgara bel" role="group" aria-label="تجربه">
       <button type="button" class="mod-kart" data-mod="yat" aria-pressed="false"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3 4.5 15H11zM13 6.5 18.5 15H13zM3 17.5h18l-2.2 3H5.2z"/></svg></span><span><b>اجاره یات خصوصی</b><small>یات فقط برای شما: مسیر، ساعت و منوی خودتان</small></span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
       <button type="button" class="mod-kart" data-mod="tur" aria-pressed="false"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span><b>تور دریایی</b><small>سفرهای روزانه با راهنما و گشت غروب</small></span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
     </div>
@@ -283,12 +286,12 @@
 
     <div class="as-bas bel" id="as-zaman"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">تاریخ<span class="as-yat"> و مدت</span></span><span class="as-durum">ادامه</span><span class="as-ozet" id="zm-ozet"></span></div>
     <div class="zm-kart bel" id="zm-kart">
-      <div class="zm-sekme" id="zm-sekme" role="radiogroup" aria-label="نوع اجاره">
+      <div class="zm-sekme" id="zm-sekme" role="group" aria-label="نوع اجاره">
         <button type="button" data-sure="saatlik" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>ساعتی</button>
         <button type="button" data-sure="gunluk" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>شبانه</button>
       </div>
       <div class="zm-kutular" id="zm-kutular"><button type="button" class="zm-kutu" id="zm-k1"></button><button type="button" class="zm-kutu" id="zm-k2" hidden></button></div>
-      <div class="zm-donem" id="zm-donem" role="radiogroup" aria-label="زمان روز">
+      <div class="zm-donem" id="zm-donem" role="group" aria-label="زمان روز">
         <button type="button" data-donem="MORNING" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><b>صبح</b><small>تا ظهر</small></button>
         <button type="button" data-donem="AFTERNOON" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M9 2.5v1.3M3 8.5h1.3M4.8 4.3l.9.9M13.2 4.3l-.9.9"/><path d="M8.5 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.7A2.7 2.7 0 0 0 8.5 20z"/></svg><b>بعدازظهر</b><small>تا عصر</small></button>
         <button type="button" data-donem="FULL" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>تمام روز</b><small>کل روز</small></button>
@@ -344,7 +347,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">اجاره قایق، تورهای دریایی و دستیار قایقرانی. دوازده کشور در یک اپلیکیشن.</p>
       </div>
-      <div><h4>کاوش</h4><ul><li><a href="yacht-charter-fa.html">اجاره و تورها</a></li><li><a href="yacht-charter-bodrum-fa.html">اجاره یات در بُدروم</a></li><li><a href="yacht-charter-istanbul-fa.html">اجاره یات در استانبول</a></li><li><a href="boat-events-istanbul-fa.html">رویدادهای دریایی استانبول</a></li><li><a href="private-yachts-istanbul-fa.html">یات از مالک</a></li><li><a href="yachts-for-sale-fa.html">یات‌های فروشی</a></li><li><a href="weather-fa.html">هوا</a></li><li><a href="coves-fa.html">خلیج‌ها</a></li><li><a href="index-fa.html#fiyat">قیمت‌ها</a></li><li><a href="index-fa.html#sss">پرسش‌های متداول</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-fa.html">همکاری‌ها</a></li><li><a href="mailto:seymen@viracheck.com.tr">تماس</a></li><li><a href="credits-fa.html">منابع تصاویر</a></li><li><a href="tekne-kirala.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>حقوقی</h4><ul><li><a href="privacy-fa.html">حریم خصوصی</a></li><li><a href="kvkk-tr.html">KVKK (به ترکی)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شرایط استفاده</a></li></ul></div>
+      <div><h2>کاوش</h2><ul><li><a href="yacht-charter-fa.html">اجاره و تورها</a></li><li><a href="yacht-charter-bodrum-fa.html">اجاره یات در بُدروم</a></li><li><a href="yacht-charter-istanbul-fa.html">اجاره یات در استانبول</a></li><li><a href="boat-events-istanbul-fa.html">رویدادهای روی یات</a></li><li><a href="private-yachts-istanbul-fa.html">یات از مالک</a></li><li><a href="yachts-for-sale-fa.html">یات‌های فروشی</a></li><li><a href="weather-fa.html">هوا</a></li><li><a href="coves-fa.html">خلیج‌ها</a></li><li><a href="index-fa.html#fiyat">قیمت‌ها</a></li><li><a href="index-fa.html#sss">پرسش‌های متداول</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-fa.html">همکاری‌ها</a></li><li><a href="mailto:seymen@viracheck.com.tr">تماس</a></li><li><a href="credits-fa.html">منابع تصاویر</a></li><li><a href="tekne-kirala.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>حقوقی</h2><ul><li><a href="privacy-fa.html">حریم خصوصی</a></li><li><a href="kvkk-tr.html">KVKK (به ترکی)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شرایط استفاده</a></li></ul></div>
     </div>
     <p class="veri">اطلاعات هوا و دریا از <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · اطلاعات خلیج‌ها و سواحل © مشارکت‌کنندگان <a href="https://www.openstreetmap.org">OpenStreetMap</a> · پرچم آبی: <a href="https://www.blueflag.global">FEE</a>، فصل 2026</p>
     <div class="dip"><span>© 2026 ViraCheck · جایگزین هشدارهای رسمی دریایی یا قضاوت ناخدا نیست.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
@@ -451,6 +454,24 @@
   SIRA.unshift('kaynak'); HEDEF.kaynak = 'as-kaynak'; HEDEF.sehir = 'as-liman';
   var SY = { eksik: 'روش اجاره را انتخاب کنید', dug: 'روش اجاره', ipucu: 'ابتدا اجاره از طریق شرکت یا مستقیم از مالک را انتخاب کنید.', deneyim: 'یات از مالک', rez: 'با مالک · با پیام', gor: 'دیدن یات‌های مالکان', not: 'یات‌های مالکان که در روز شما آزادند را نشان می‌دهیم؛ یکی را انتخاب کنید و در سایت ما به مالک پیام دهید.', etiket: 'از مالکان' };
   EKSIK.kaynak = SY.eksik; EKSIK_DUG.kaynak = SY.dug; IPUCU.kaynak = SY.ipucu;
+  // Seçimler sekme oturumunda saklanır (kişisel veri yok: liman, yat tipi, süre, tarih).
+  function kaydet() {
+    try { sessionStorage.setItem('vc.kirala', JSON.stringify({ s: d.sehir && d.sehir.id, mod: d.mod, tekne: d.tekne, sure: d.sure, gun: d.gun, giris: d.giris, cikis: d.cikis, donem: d.donem, kaynak: d.kaynak || null })); } catch (e) { /* gizli mod */ }
+  }
+  function geriYukle() {
+    var k; try { k = JSON.parse(sessionStorage.getItem('vc.kirala') || 'null'); } catch (e) { k = null; }
+    if (!k) return;
+    var gecerli = function (t) { return typeof t === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t) && t >= BUGUN && t <= SON_GUN ? t : null; };
+    if (k.kaynak === 'sahip' || k.kaynak === 'sirket') kaynakSec(k.kaynak);
+    var sh = k.s ? sehir(k.s) : null;
+    if (sh) d.sehir = sh;
+    if (k.mod === 'yat' || k.mod === 'tur') d.mod = k.mod;
+    if (TEKNE[k.tekne]) d.tekne = k.tekne;
+    if (typeof k.sure === 'string') d.sure = k.sure;
+    if (typeof k.donem === 'string') d.donem = k.donem;
+    d.gun = gecerli(k.gun); d.giris = gecerli(k.giris); d.cikis = d.giris ? gecerli(k.cikis) : null;
+    if (d.kaynak === 'sahip') kaynakSec('sahip');
+  }
   function kaynakSec(k) {
     d.kaynak = k;
     if (k !== 'sahip') return;
@@ -650,6 +671,7 @@
   document.getElementById('ad-secim').addEventListener('click', function (e) { if (e.target.closest('.ad-degistir')) pencereAc(d.sehir.u); });
 
   function guncelle() {
+    kaydet();
     var s = d.sehir, u = s ? V.u[s.u] : null, link = adres();
     document.querySelectorAll('.mod-kart').forEach(function (b) {
       var olmaz = s && ((b.dataset.mod === 'yat' && !s.k) || (b.dataset.mod === 'tur' && !s.t));
@@ -747,6 +769,10 @@
   }
   if (d.kaynak === 'sahip') kaynakSec('sahip');
   if (TEKNE[arama.get('tekne')] && d.mod !== 'tur' && (!d.sehir || d.sehir.k)) { d.tekne = arama.get('tekne'); d.mod = 'yat'; onSecim = true; }
+  // Liman sayfasından ya da tur bağlantısıyla gelen kullanıcı iş ortağı kiralamasına bakıyordur; kaynağı yeniden sordurup başa kaydırmayız.
+  if ((onSecim || d.mod === 'tur') && !d.kaynak) d.kaynak = 'sirket';
+  // Dil değiştirince (aynı sekmede başka dildeki sayfa) yapılan seçimler korunur; bağlantıyla gelen seçim önceliklidir.
+  if (!onSecim && d.mod !== 'tur') geriYukle();
   guncelle();
   if (onSecim) setTimeout(function () { var e = eksikler(); git(e.length ? HEDEF[e[0]] : 'oz-dug', e.length ? 'start' : 'center'); }, 350);
   var gelis = /^#ulke-([a-z]{2})$/.exec(location.hash);

@@ -2,7 +2,7 @@
 // Giriş: Google ya da Apple (Firebase Authentication). Şifre yok, kullanıcıdan başka bilgi istenmez.
 // Sunucu: tek callable fonksiyon `rezervasyon` (europe-west1). Veritabanına tarayıcıdan erişim yok.
 // Güvenlik: sayfaya hiçbir zaman innerHTML ile kullanıcı ya da sunucu metni basılmaz; her şey `h()` ile.
-import { DIL, DILLER, DIL_ADI, EN, dilDegistir } from './ceviri.js?v=d1f776d4bf'; // önce: sayfa metinleri seçili dile çevrilir
+import { DIL, DILLER, DIL_ADI, EN, dilDegistir } from './ceviri.js?v=9de552b0aa'; // önce: sayfa metinleri seçili dile çevrilir
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {
   GoogleAuthProvider,

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yates en venta — yates a motor, veleros, gulets y catamaranes | ViraCheck</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/yachts-for-sale-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/satilik-yat.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -70,13 +73,13 @@
  {"@type":"Question","name":"¿Quién vende estos yates?","acceptedAnswer":{"@type":"Answer","text":"Los yates de esta página los venden empresas náuticas con las que trabaja ViraCheck. Los datos y las fotos los facilita el vendedor."}},
  {"@type":"Question","name":"¿El precio del anuncio es definitivo?","acceptedAnswer":{"@type":"Answer","text":"El precio del anuncio es el que pide el vendedor. La negociación, el pago y las condiciones de entrega se acuerdan con el vendedor; el precio de compra no se paga a través de nuestra web."}},
  {"@type":"Question","name":"¿Puedo ver el yate?","acceptedAnswer":{"@type":"Answer","text":"Sí. Indícalo en tu solicitud y organizaremos con el vendedor la visita, la prueba de mar y la inspección."}},
- {"@type":"Question","name":"¿Quién ve mis datos?","acceptedAnswer":{"@type":"Answer","text":"Tu solicitud llega solo a ViraCheck. Tu nombre y tus datos de contacto no se comparten con el vendedor sin tu consentimiento."}}]}
+ {"@type":"Question","name":"¿Quién ve mis datos?","acceptedAnswer":{"@type":"Answer","text":"ViraCheck recibe primero tu consulta. Enviamos tu nombre, tus datos de contacto y tu mensaje únicamente al vendedor del yate que te interesa, con el único fin de tratar la posible compraventa. No utilizamos estos datos con fines de marketing ni los compartimos con otros vendedores. Nuestros proveedores de servicios técnicos pueden tratarlos conforme a nuestra política de privacidad."}}]}
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="organizasyon.css?v=c7c31a2acd">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="organizasyon.css?v=eee605f7bf">
 <link rel="stylesheet" href="sahibinden.css?v=edf8d6d6cd">
 <link rel="stylesheet" href="satis.css?v=62b90c08d5">
 </head>
@@ -142,7 +145,7 @@
 <section class="ss-bolum" id="sorular">
   <div class="ic ss-ic">
     <div class="bel"><span class="etiket">Yates en venta</span><h2>Preguntas <em>frecuentes.</em></h2><p class="ss-giris">¿Tienes otra pregunta? <a href="mailto:seymen@viracheck.com.tr">Escríbenos</a>.</p></div>
-    <div class="ss-liste"><details class="ss-oge bel"><summary><span>¿Quién vende estos yates?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Los yates de esta página los venden empresas náuticas con las que trabaja ViraCheck. Los datos y las fotos los facilita el vendedor.</p></details><details class="ss-oge bel"><summary><span>¿El precio del anuncio es definitivo?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>El precio del anuncio es el que pide el vendedor. La negociación, el pago y las condiciones de entrega se acuerdan con el vendedor; el precio de compra no se paga a través de nuestra web.</p></details><details class="ss-oge bel"><summary><span>¿Puedo ver el yate?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Sí. Indícalo en tu solicitud y organizaremos con el vendedor la visita, la prueba de mar y la inspección.</p></details><details class="ss-oge bel"><summary><span>¿Quién ve mis datos?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Tu solicitud llega solo a ViraCheck. Tu nombre y tus datos de contacto no se comparten con el vendedor sin tu consentimiento.</p></details></div>
+    <div class="ss-liste"><details class="ss-oge bel"><summary><span>¿Quién vende estos yates?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Los yates de esta página los venden empresas náuticas con las que trabaja ViraCheck. Los datos y las fotos los facilita el vendedor.</p></details><details class="ss-oge bel"><summary><span>¿El precio del anuncio es definitivo?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>El precio del anuncio es el que pide el vendedor. La negociación, el pago y las condiciones de entrega se acuerdan con el vendedor; el precio de compra no se paga a través de nuestra web.</p></details><details class="ss-oge bel"><summary><span>¿Puedo ver el yate?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>Sí. Indícalo en tu solicitud y organizaremos con el vendedor la visita, la prueba de mar y la inspección.</p></details><details class="ss-oge bel"><summary><span>¿Quién ve mis datos?</span><span class="ss-arti" aria-hidden="true"></span></summary><p>ViraCheck recibe primero tu consulta. Enviamos tu nombre, tus datos de contacto y tu mensaje únicamente al vendedor del yate que te interesa, con el único fin de tratar la posible compraventa. No utilizamos estos datos con fines de marketing ni los compartimos con otros vendedores. Nuestros proveedores de servicios técnicos pueden tratarlos conforme a nuestra política de privacidad.</p></details></div>
   </div>
 </section>
 
@@ -159,7 +162,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Alquiler de barcos, excursiones en barco y asistente de navegación. Doce países, una sola app.</p>
       </div>
-      <div><h4>Descubre</h4><ul><li><a href="yacht-charter-es.html">Alquiler y excursiones</a></li><li><a href="yacht-charter-bodrum-es.html">Alquiler de yates en Bodrum</a></li><li><a href="yacht-charter-istanbul-es.html">Alquiler de yates en Estambul</a></li><li><a href="boat-events-istanbul-es.html">Eventos en barco en Estambul</a></li><li><a href="private-yachts-istanbul-es.html">Yates de particulares</a></li><li><a href="yachts-for-sale-es.html">Yates en venta</a></li><li><a href="weather-es.html">Tiempo</a></li><li><a href="coves-es.html">Calas</a></li><li><a href="index-es.html#fiyat">Precios</a></li><li><a href="index-es.html#sss">Preguntas frecuentes</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-es.html">Colaboraciones</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contacto</a></li><li><a href="credits-es.html">Créditos de las fotos</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-es.html">Privacidad</a></li><li><a href="kvkk-tr.html">KVKK (turco)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones de uso</a></li></ul></div>
+      <div><h2>Descubre</h2><ul><li><a href="yacht-charter-es.html">Alquiler y excursiones</a></li><li><a href="yacht-charter-bodrum-es.html">Alquiler de yates en Bodrum</a></li><li><a href="yacht-charter-istanbul-es.html">Alquiler de yates en Estambul</a></li><li><a href="boat-events-istanbul-es.html">Eventos en barco</a></li><li><a href="private-yachts-istanbul-es.html">Yates de particulares</a></li><li><a href="yachts-for-sale-es.html">Yates en venta</a></li><li><a href="weather-es.html">Tiempo</a></li><li><a href="coves-es.html">Calas</a></li><li><a href="index-es.html#fiyat">Precios</a></li><li><a href="index-es.html#sss">Preguntas frecuentes</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-es.html">Colaboraciones</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contacto</a></li><li><a href="credits-es.html">Créditos de las fotos</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="privacy-es.html">Privacidad</a></li><li><a href="kvkk-tr.html">KVKK (turco)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones de uso</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · No sustituye los avisos marítimos oficiales ni el criterio del patrón.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>

@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>يخوت للبيع — يخوت بمحرك وشراعية وغوليت وكاتاماران | ViraCheck</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/yachts-for-sale-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/satilik-yat.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -70,13 +73,13 @@
  {"@type":"Question","name":"من يبيع هذه اليخوت؟","acceptedAnswer":{"@type":"Answer","text":"تبيع اليخوتَ في هذه الصفحة شركاتُ يخوت تتعامل معها ViraCheck. المعلومات والصور مقدّمة من البائع."}},
  {"@type":"Question","name":"هل السعر المذكور نهائي؟","acceptedAnswer":{"@type":"Answer","text":"السعر المذكور هو السعر الذي يطلبه البائع. يُتّفق على التفاوض والدفع وشروط التسليم مع البائع؛ ولا يُدفع ثمن الشراء عبر موقعنا."}},
  {"@type":"Question","name":"هل يمكنني معاينة اليخت؟","acceptedAnswer":{"@type":"Answer","text":"نعم. اذكر ذلك في استفسارك وسنرتّب مع البائع المعاينة والإبحار التجريبي والفحص الفني."}},
- {"@type":"Question","name":"من يرى بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"يصل استفسارك إلى ViraCheck فقط. لا يُشارك اسمك وبيانات الاتصال مع البائع دون موافقتك."}}]}
+ {"@type":"Question","name":"من يرى بياناتي؟","acceptedAnswer":{"@type":"Answer","text":"يصل استفسارك أولًا إلى ViraCheck. نُحيل اسمك وبيانات الاتصال بك ورسالتك إلى بائع اليخت المعني فقط، لغرض مناقشة عملية البيع المحتملة حصرًا. لا نستخدم هذه البيانات لأغراض التسويق ولا نشاركها مع بائعين آخرين. وقد يعالجها مزوّدو الخدمات التقنية لدينا وفقًا لما توضّحه سياسة الخصوصية."}}]}
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="organizasyon.css?v=c7c31a2acd">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="organizasyon.css?v=eee605f7bf">
 <link rel="stylesheet" href="sahibinden.css?v=edf8d6d6cd">
 <link rel="stylesheet" href="satis.css?v=62b90c08d5">
 </head>
@@ -142,7 +145,7 @@
 <section class="ss-bolum" id="sorular">
   <div class="ic ss-ic">
     <div class="bel"><span class="etiket">يخوت للبيع</span><h2>الأسئلة <em>الشائعة.</em></h2><p class="ss-giris">لديك سؤال آخر؟ <a href="mailto:seymen@viracheck.com.tr">راسلنا</a>.</p></div>
-    <div class="ss-liste"><details class="ss-oge bel"><summary><span>من يبيع هذه اليخوت؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تبيع اليخوتَ في هذه الصفحة شركاتُ يخوت تتعامل معها ViraCheck. المعلومات والصور مقدّمة من البائع.</p></details><details class="ss-oge bel"><summary><span>هل السعر المذكور نهائي؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>السعر المذكور هو السعر الذي يطلبه البائع. يُتّفق على التفاوض والدفع وشروط التسليم مع البائع؛ ولا يُدفع ثمن الشراء عبر موقعنا.</p></details><details class="ss-oge bel"><summary><span>هل يمكنني معاينة اليخت؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>نعم. اذكر ذلك في استفسارك وسنرتّب مع البائع المعاينة والإبحار التجريبي والفحص الفني.</p></details><details class="ss-oge bel"><summary><span>من يرى بياناتي؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>يصل استفسارك إلى ViraCheck فقط. لا يُشارك اسمك وبيانات الاتصال مع البائع دون موافقتك.</p></details></div>
+    <div class="ss-liste"><details class="ss-oge bel"><summary><span>من يبيع هذه اليخوت؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تبيع اليخوتَ في هذه الصفحة شركاتُ يخوت تتعامل معها ViraCheck. المعلومات والصور مقدّمة من البائع.</p></details><details class="ss-oge bel"><summary><span>هل السعر المذكور نهائي؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>السعر المذكور هو السعر الذي يطلبه البائع. يُتّفق على التفاوض والدفع وشروط التسليم مع البائع؛ ولا يُدفع ثمن الشراء عبر موقعنا.</p></details><details class="ss-oge bel"><summary><span>هل يمكنني معاينة اليخت؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>نعم. اذكر ذلك في استفسارك وسنرتّب مع البائع المعاينة والإبحار التجريبي والفحص الفني.</p></details><details class="ss-oge bel"><summary><span>من يرى بياناتي؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>يصل استفسارك أولًا إلى ViraCheck. نُحيل اسمك وبيانات الاتصال بك ورسالتك إلى بائع اليخت المعني فقط، لغرض مناقشة عملية البيع المحتملة حصرًا. لا نستخدم هذه البيانات لأغراض التسويق ولا نشاركها مع بائعين آخرين. وقد يعالجها مزوّدو الخدمات التقنية لدينا وفقًا لما توضّحه سياسة الخصوصية.</p></details></div>
   </div>
 </section>
 
@@ -159,7 +162,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">استئجار القوارب والجولات البحرية ومساعد الإبحار. اثنتا عشرة دولة في تطبيق واحد.</p>
       </div>
-      <div><h4>استكشف</h4><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات بحرية في إسطنبول</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="index-ar.html#fiyat">الأسعار</a></li><li><a href="index-ar.html#sss">الأسئلة الشائعة</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>قانوني</h4><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
+      <div><h2>استكشف</h2><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات على اليخوت</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="index-ar.html#fiyat">الأسعار</a></li><li><a href="index-ar.html#sss">الأسئلة الشائعة</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="sahibinden-yat.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>قانوني</h2><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · لا يحل محل التحذيرات البحرية الرسمية أو تقدير الربان.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-EArtXkm7vfPfS57I8EX68luKXS+Wd+oz9rbs4S6eofY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-EArtXkm7vfPfS57I8EX68luKXS+Wd+oz9rbs4S6eofY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Location de yacht à Bodrum — gulet, yacht à moteur et excursions en mer | ViraCheck</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/yacht-charter-bodrum-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/bodrum-yat-kiralama.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -76,8 +79,8 @@
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
 </head>
 <body class="tekne-sayfa liman-sayfa">
 <header class="ust" id="ust">
@@ -108,7 +111,7 @@
 <section class="ad-bolum ad-2" id="yatlar">
   <div class="ic">
     <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">Yachts à Bodrum</span><h2>Choisissez <em>votre yacht.</em></h2></div>
-      <p>Touchez un type pour voir les yachts de Bodrum de ce type, puis choisissez votre date. Les prix sont les plus bas de l’été dans les grands ports turcs.</p></div>
+      <p>Touchez un type pour voir les yachts de Bodrum de ce type, puis choisissez votre date. Les prix ne sont pas propres à la ville : ce sont les tarifs d’été 2026 les plus bas des grands ports turcs. Les prix et disponibilités actuels à Bodrum s’affichent sur la page de notre partenaire dès que vous choisissez votre date.</p></div>
     <div class="tn-izgara bel">
       <a class="tn-kart" href="yacht-charter-fr.html?liman=bodrum&amp;tekne=gulet">
         <picture><source srcset="img/tur-gulet.webp" type="image/webp"><img src="img/tur-gulet.jpg" alt="" loading="lazy" width="1200" height="900"></picture>
@@ -198,7 +201,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Location de bateaux, excursions en mer et assistant de navigation. Douze pays, une seule application.</p>
       </div>
-      <div><h4>Découvrir</h4><ul><li><a href="yacht-charter-fr.html">Location et excursions</a></li><li><a href="yacht-charter-bodrum-fr.html">Location de yacht à Bodrum</a></li><li><a href="yacht-charter-istanbul-fr.html">Location de yacht à Istanbul</a></li><li><a href="boat-events-istanbul-fr.html">Événements en bateau à Istanbul</a></li><li><a href="private-yachts-istanbul-fr.html">Yachts de particuliers</a></li><li><a href="yachts-for-sale-fr.html">Yachts à vendre</a></li><li><a href="weather-fr.html">Météo</a></li><li><a href="coves-fr.html">Criques</a></li><li><a href="index-fr.html#fiyat">Tarifs</a></li><li><a href="index-fr.html#sss">FAQ</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-fr.html">Partenariats</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-fr.html">Crédits photo</a></li><li><a href="bodrum-yat-kiralama.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Mentions légales</h4><ul><li><a href="privacy-fr.html">Confidentialité</a></li><li><a href="kvkk-tr.html">KVKK (turc)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d’utilisation</a></li></ul></div>
+      <div><h2>Découvrir</h2><ul><li><a href="yacht-charter-fr.html">Location et excursions</a></li><li><a href="yacht-charter-bodrum-fr.html">Location de yacht à Bodrum</a></li><li><a href="yacht-charter-istanbul-fr.html">Location de yacht à Istanbul</a></li><li><a href="boat-events-istanbul-fr.html">Événements en bateau</a></li><li><a href="private-yachts-istanbul-fr.html">Yachts de particuliers</a></li><li><a href="yachts-for-sale-fr.html">Yachts à vendre</a></li><li><a href="weather-fr.html">Météo</a></li><li><a href="coves-fr.html">Criques</a></li><li><a href="index-fr.html#fiyat">Tarifs</a></li><li><a href="index-fr.html#sss">FAQ</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-fr.html">Partenariats</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contact</a></li><li><a href="credits-fr.html">Crédits photo</a></li><li><a href="bodrum-yat-kiralama.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>Mentions légales</h2><ul><li><a href="privacy-fr.html">Confidentialité</a></li><li><a href="kvkk-tr.html">KVKK (turc)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d’utilisation</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · Ne remplace pas les avertissements maritimes officiels ni le jugement du skipper.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>

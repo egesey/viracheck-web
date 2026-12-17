@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-9Aw0BaZSV9Hj8WiVNzqjtBcmbVazMdJkm9BPRUuR2H8=' 'sha256-creQzD45kou0V6AxWP/N+D2+vCqxlosGzkBYQ9xg5QE=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-mVonpRkIepdvEUBCLFIsFWKhV2C1SvYoDiLnIwky1Vo=' 'sha256-KgnCmQU2u3ybqHF3tmCMTGpCeE3GAdxCZP0fHJjdw18=' 'sha256-WZAU7u5f239OfmrIj3SaRM6UnGV/VYIfsZDF8Twlt5Y=' 'sha256-creQzD45kou0V6AxWP/N+D2+vCqxlosGzkBYQ9xg5QE=' 'sha256-qCY4nqnlyap5UdpFDQAtXEaV83epPOl7sI9zxC2Ibks='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ViraCheck — استئجار اليخوت والجولات البحرية ومساعد الإبحار</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/index-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -69,7 +72,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل ViraCheck مجاني؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. وجهات الاستئجار والجولات، والرياح وحالة البحر، وتوصية الإبحار، وشاشة الاستغاثة كلها مجانية. يرفع Pro الحدود: توقعات 7 أيام، وكل الخلجان القريبة، وسجل إبحار غير محدود وتصدير PDF. يمكنك تجربة Pro مجانًا لأسبوع، والخطة السنوية أرخص بنسبة 72% من الشهرية."}}, {"@type": "Question", "name": "هل يؤجّر ViraCheck القارب؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. يساعدك ViraCheck على اختيار الميناء واليخت والتاريخ، ثم يفتح صفحة الحجز لدى شريكنا (SamBoat وSkipperCity وViravira وGetYourGuide). السعر والدفع والعقد والإلغاء لدى الشريك. قد نحصل على عمولة؛ ولا يتغير سعرك."}}, {"@type": "Question", "name": "هل أحتاج إلى حساب؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. لا يطلب ViraCheck أبدًا حسابًا أو بريدًا إلكترونيًا أو اسمًا. تبقى قوائم التحقق وسجل الإبحار وبيانات القارب على جهازك."}}, {"@type": "Question", "name": "هل يمكنني استخدامه على Android أو الكمبيوتر؟", "acceptedAnswer": {"@type": "Answer", "text": "التطبيق متوفر في App Store لأجهزة iPhone وiPad. على Android أو الكمبيوتر استخدم نسخة المتصفح على viracheck.com.tr — بالميزات نفسها."}}, {"@type": "Question", "name": "من أين تأتي بيانات الطقس؟", "acceptedAnswer": {"@type": "Answer", "text": "الرياح والأمواج وحالة البحر من Open-Meteo، والخلجان والشواطئ من OpenStreetMap، وبيانات العلم الأزرق من FEE. ViraCheck أداة مساعدة؛ ولا تحل محل التحذيرات البحرية الرسمية أو تقدير الربان."}}, {"@type": "Question", "name": "في أي دول يتوفر الاستئجار؟", "acceptedAnswer": {"@type": "Answer", "text": "تركيا واليونان وكرواتيا وإيطاليا وإسبانيا وفرنسا والبرتغال والجبل الأسود ومالطا وموناكو والولايات المتحدة ودبي — 93 وجهة في 12 دولة مرتّبة حسب بعدها عنك."}}]}</script>
 </head>
 <body class="anasayfa">
@@ -89,10 +92,8 @@
   <!-- Dikey ekranda (telefon) teknenin olduğu bölümün tam çözünürlüklü dikey
        kırpımı; yatay ekranda tam HD. Tek dosya her ikisini taşısaydı telefonda
        görüntü ~5 kat büyütülüp pikselleniyordu. -->
-  <video autoplay muted loop playsinline preload="auto" poster="img/yat-poster.webp">
-    <source src="img/yat-dikey.mp4" type="video/mp4" media="(orientation: portrait)">
-    <source src="img/yat.mp4" type="video/mp4">
-  </video>
+  <video muted loop playsinline preload="none" poster="img/yat-poster.webp" data-dikey="img/yat-dikey.mp4" data-yatay="img/yat.mp4"></video>
+  <button type="button" class="video-dug" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="vd-dur" d="M8 5h3v14H8zM13 5h3v14h-3z"/><path class="vd-oyna" d="M8 5l11 7-11 7z"/></svg><span class="vd-y vd-dur-y">إيقاف الفيديو</span><span class="vd-y vd-oyna-y" hidden>تشغيل الفيديو</span></button>
   <script>if (matchMedia('(orientation: portrait)').matches) document.currentScript.previousElementSibling.poster = 'img/yat-poster-dikey.webp';</script>
   <div class="ic">
     <span class="etiket">استئجار اليخوت · الفعاليات · الإبحار</span>
@@ -112,17 +113,17 @@
   <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="" loading="lazy" width="2400" height="1350" decoding="async"></picture>
   <div class="ic">
     <div class="org-bas bel">
-      <div><span class="etiket">إسطنبول · فعاليات</span><h2>يوم لا يُنسى <em>على البوسفور.</em></h2></div>
-      <p>اثنتا عشرة باقة فعاليات، من طلب الزواج إلى ليلة رأس السنة. اختر واحدة وراسل منظّمنا الخبير على موقعنا؛ يجهّز كل شيء على يختك، من الزينة إلى الموسيقى.</p>
+      <div><span class="etiket">فعاليات على متن اليخت</span><h2>يوم لا يُنسى <em>في البحر.</em></h2></div>
+      <p>باقات فعاليات على متن اليخت، من طلب الزواج إلى ليلة رأس السنة. اختر واحدة وراسل منظّمنا الخبير على موقعنا؛ يجهّز كل شيء على يختك، من الزينة إلى الموسيقى.</p>
     </div>
     <div class="org-kartlar bel">
-        <a class="org-kart" href="boat-events-istanbul-ar.html#p-teklif"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6"/><path d="m9.5 4.5 2.5-2 2.5 2-2.5 3z"/></svg></span><b>طلب الزواج</b><small>لحظة «نعم» عند الغروب مع إضاءة أنوار الجسور.</small><span class="org-sure">3–4 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
-        <a class="org-kart" href="boat-events-istanbul-ar.html#p-dogum"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.8c-.9-.8-.9-2.1 0-3.3.9 1.2.9 2.5 0 3.3z"/></svg></span><b>عيد ميلاد</b><small>احتفال على البوسفور بالزينة والكعكة والموسيقى.</small><span class="org-sure">4 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
-        <a class="org-kart" href="boat-events-istanbul-ar.html#p-kurumsal"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><b>فعالية شركة</b><small>عشاءات الشركات وإطلاق المنتجات ولقاءات الفرق.</small><span class="org-sure">4–6 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
-        <a class="org-kart" href="boat-events-istanbul-ar.html#p-yilbasi"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>ليلة رأس السنة</b><small>العدّ التنازلي على البوسفور أمام الألعاب النارية.</small><span class="org-sure">6 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ar.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6"/><path d="m9.5 4.5 2.5-2 2.5 2-2.5 3z"/></svg></span><b>طلب الزواج</b><small>لحظة «نعم» عند الغروب، في عرض البحر.</small><span class="org-sure">3–4 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ar.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0M12 12V8M12 5.8c-.9-.8-.9-2.1 0-3.3.9 1.2.9 2.5 0 3.3z"/></svg></span><b>عيد ميلاد</b><small>احتفال في البحر بالزينة والكعكة والموسيقى.</small><span class="org-sure">4 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ar.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><b>فعالية شركة</b><small>عشاءات الشركات وإطلاق المنتجات ولقاءات الفرق.</small><span class="org-sure">4–6 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
+        <a class="org-kart" href="boat-events-istanbul-ar.html#paketler"><span class="org-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><b>ليلة رأس السنة</b><small>العدّ التنازلي في عرض البحر أمام الألعاب النارية.</small><span class="org-sure">6 ساعات</span><span class="org-ok">اطلب معلومات <span>←</span></span></a>
     </div>
     <div class="org-alt bel">
-      <a class="dug dug-pirinc" href="boat-events-istanbul-ar.html">كل الفعاليات الـ12 <span>←</span></a>
+      <a class="dug dug-pirinc" href="boat-events-istanbul-ar.html">كل الفعاليات <span>←</span></a>
       <ul class="org-guven"><li>مباشرة مع المنظّم</li><li>دفع آمن</li><li>سعر ثابت</li></ul>
     </div>
   </div>
@@ -135,7 +136,7 @@
       <div><span class="etiket">وجهات مختارة</span><h2>أجمل موانئ<br><em>البحر المتوسط</em></h2></div>
       <p>الوجهات مرتّبة حسب بعدها عنك. اضغط على أي منها لترى اليخوت والجولات هناك.</p>
     </div>
-    <div class="vitrin bel"><a class="vit v1" href="yacht-charter-ar.html#ulke-tr"><span class="vit-no" aria-hidden="true">01</span><picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="البوسفور، إسطنبول" loading="lazy" width="1000" height="699" decoding="async"></picture><div class="yazi"><h3>تركيا</h3><small>17 استئجار<br>15 جولة</small></div></a><a class="vit v2" href="yacht-charter-ar.html#ulke-gr"><span class="vit-no" aria-hidden="true">02</span><picture><source srcset="img/bolge-yunanistan.webp" type="image/webp"><img src="img/bolge-yunanistan.jpg" alt="ميناء هيدرا" loading="lazy" width="1000" height="666" decoding="async"></picture><div class="yazi"><h3>اليونان</h3><small>11 استئجار · 13 جولة</small></div></a><a class="vit v3" href="yacht-charter-ar.html#ulke-it"><span class="vit-no" aria-hidden="true">03</span><picture><source srcset="img/bolge-italya.webp" type="image/webp"><img src="img/bolge-italya.jpg" alt="ساحل أمالفي" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>إيطاليا</h3><small>11 استئجار · 11 جولة</small></div></a><a class="vit v4" href="yacht-charter-ar.html#ulke-hr"><span class="vit-no" aria-hidden="true">04</span><picture><source srcset="img/bolge-hirvatistan.webp" type="image/webp"><img src="img/bolge-hirvatistan.jpg" alt="هفار" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>كرواتيا</h3><small>9 استئجار · 9 جولات</small></div></a><a class="vit v5" href="yacht-charter-ar.html#ulke-fr"><span class="vit-no" aria-hidden="true">05</span><picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="سان تروبيه" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>فرنسا</h3><small>8 استئجار · 8 جولات</small></div></a><a class="vit v6" href="yacht-charter-ar.html#ulke-mc"><span class="vit-no" aria-hidden="true">06</span><picture><source srcset="img/bolge-monako.webp" type="image/webp"><img src="img/bolge-monako.jpg" alt="ميناء موناكو" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>موناكو</h3><small>استئجار · جولة</small></div></a></div>
+    <div class="vitrin bel"><a class="vit v1" href="yacht-charter-ar.html#ulke-tr"><span class="vit-no" aria-hidden="true">01</span><picture><source srcset="img/bolge-istanbul.webp" type="image/webp"><img src="img/bolge-istanbul.jpg" alt="البوسفور، إسطنبول" loading="lazy" width="1000" height="699" decoding="async"></picture><div class="yazi"><h3>تركيا</h3><small>18 استئجار<br>15 جولة</small></div></a><a class="vit v2" href="yacht-charter-ar.html#ulke-gr"><span class="vit-no" aria-hidden="true">02</span><picture><source srcset="img/bolge-yunanistan.webp" type="image/webp"><img src="img/bolge-yunanistan.jpg" alt="ميناء هيدرا" loading="lazy" width="1000" height="666" decoding="async"></picture><div class="yazi"><h3>اليونان</h3><small>11 استئجار · 13 جولة</small></div></a><a class="vit v3" href="yacht-charter-ar.html#ulke-it"><span class="vit-no" aria-hidden="true">03</span><picture><source srcset="img/bolge-italya.webp" type="image/webp"><img src="img/bolge-italya.jpg" alt="ساحل أمالفي" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>إيطاليا</h3><small>11 استئجار · 11 جولة</small></div></a><a class="vit v4" href="yacht-charter-ar.html#ulke-hr"><span class="vit-no" aria-hidden="true">04</span><picture><source srcset="img/bolge-hirvatistan.webp" type="image/webp"><img src="img/bolge-hirvatistan.jpg" alt="هفار" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>كرواتيا</h3><small>9 استئجار · 9 جولات</small></div></a><a class="vit v5" href="yacht-charter-ar.html#ulke-fr"><span class="vit-no" aria-hidden="true">05</span><picture><source srcset="img/bolge-fransa.webp" type="image/webp"><img src="img/bolge-fransa.jpg" alt="سان تروبيه" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>فرنسا</h3><small>8 استئجار · 8 جولات</small></div></a><a class="vit v6" href="yacht-charter-ar.html#ulke-mc"><span class="vit-no" aria-hidden="true">06</span><picture><source srcset="img/bolge-monako.webp" type="image/webp"><img src="img/bolge-monako.jpg" alt="ميناء موناكو" loading="lazy" width="1000" height="750" decoding="async"></picture><div class="yazi"><h3>موناكو</h3><small>استئجار · جولة</small></div></a></div>
     <div class="vitrin-alt bel"><span>وأيضًا إسبانيا ومالطا والبرتغال والجبل الأسود والولايات المتحدة ودبي.</span><a class="ok-link" href="yacht-charter-ar.html#adim-1">كل الوجهات <span>←</span></a></div>
   </div>
 </section>
@@ -161,7 +162,7 @@
   <div class="metin bel">
     <span class="etiket">استئجار اليخوت</span>
     <h2>القارب كله<br><em>لك.</em></h2>
-    <div class="sayi"><b>88</b><span>وجهة<br>للاستئجار</span></div>
+    <div class="sayi"><b>89</b><span>وجهة<br>للاستئجار</span></div>
     <p>دون طاقم أو مع ربان: يخوت شراعية وكاتاماران ويخوت بمحرك. السعر والتوفر والدفع على صفحة شريكنا؛ ولا يتغير سعرك.</p>
     <a class="ok-link" href="yacht-charter-ar.html#adim-1">استكشف وجهات الاستئجار <span>←</span></a>
     <div class="ortaklar">SamBoat · SkipperCity · Viravira</div>
@@ -186,7 +187,7 @@
     <h2>دون وسيط،<br><em>مباشرة من المالك.</em></h2>
     <p>اختر تاريخك واحجز مباشرة من المالكين الذين يؤجّرون يخوتهم بأنفسهم؛ دفعتك محمية من ViraCheck. اليخوت التي تحققنا من ترخيصها وتأمينها تحمل شارة.</p>
     <a class="ok-link" href="private-yachts-istanbul-ar.html">يخوت من أصحابها <span>←</span></a>
-    <div class="ortaklar">إسطنبول حاليًا · يخت بمحرك · غوليت · كاتاماران · يخت شراعي · قارب سريع</div>
+    <div class="ortaklar">في ميناء اليخت · يخت بمحرك · غوليت · كاتاماران · يخت شراعي · قارب سريع</div>
   </div>
 </section>
 
@@ -247,7 +248,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">استئجار القوارب والجولات البحرية ومساعد الإبحار. اثنتا عشرة دولة في تطبيق واحد.</p>
       </div>
-      <div><h4>استكشف</h4><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات بحرية في إسطنبول</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="#fiyat">الأسعار</a></li><li><a href="#sss">الأسئلة الشائعة</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="index.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>قانوني</h4><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
+      <div><h2>استكشف</h2><ul><li><a href="yacht-charter-ar.html">الاستئجار والجولات</a></li><li><a href="yacht-charter-bodrum-ar.html">استئجار يخت في بودروم</a></li><li><a href="yacht-charter-istanbul-ar.html">استئجار يخت في إسطنبول</a></li><li><a href="boat-events-istanbul-ar.html">فعاليات على اليخوت</a></li><li><a href="private-yachts-istanbul-ar.html">يخوت من أصحابها</a></li><li><a href="yachts-for-sale-ar.html">يخوت للبيع</a></li><li><a href="weather-ar.html">الطقس</a></li><li><a href="coves-ar.html">الخلجان</a></li><li><a href="#fiyat">الأسعار</a></li><li><a href="#sss">الأسئلة الشائعة</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-ar.html">الشراكات</a></li><li><a href="mailto:seymen@viracheck.com.tr">اتصل بنا</a></li><li><a href="credits-ar.html">مصادر الصور</a></li><li><a href="index.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>قانوني</h2><ul><li><a href="privacy-ar.html">سياسة الخصوصية</a></li><li><a href="kvkk-tr.html">KVKK (بالتركية)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شروط الاستخدام</a></li></ul></div>
     </div>
     <p class="veri">بيانات الطقس والبحر من <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · بيانات الخلجان والشواطئ © مساهمو <a href="https://www.openstreetmap.org">OpenStreetMap</a> · العلم الأزرق: <a href="https://www.blueflag.global">FEE</a>، موسم 2026</p>
     <div class="dip"><span>© 2026 ViraCheck · لا يحل محل التحذيرات البحرية الرسمية أو تقدير الربان.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
@@ -266,16 +267,26 @@
     var g = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('gor'); g.unobserve(e.target); } }); }, { threshold: 0, rootMargin: '0px 0px 12% 0px' });
     document.querySelectorAll('.bel').forEach(function (el) { g.observe(el); });
   } else document.querySelectorAll('.bel').forEach(function (el) { el.classList.add('gor'); });
-  // Hareket azaltma açıksa video durur.
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('.kahraman video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
-  }
-  // Video yalnızca açılış ekrandayken oynar; aşağıda işlemciyi ve pili yormasın.
+  // Açılış videosu: ekran yönüne uyan tek dosya indirilir (önceden telefon ikisini birden indiriyordu).
+  // Hareket azaltma açıksa ya da veri tasarrufu istenmişse video hiç yüklenmez, afiş görünür.
+  // Durdur/oynat düğmesi (WCAG 2.2.2); ziyaretçi durdurursa video kendiliğinden yeniden başlamaz.
   var video = document.querySelector('.kahraman video');
-  if (video && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { var o = video.play(); if (o && o.catch) o.catch(function () {}); } else video.pause(); });
-    }).observe(video.closest('.kahraman'));
+  var azHareket = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tasarruf = navigator.connection && navigator.connection.saveData;
+  if (video && !azHareket && !tasarruf) {
+    var dikey = window.matchMedia && matchMedia('(orientation: portrait)').matches;
+    video.src = video.getAttribute(dikey ? 'data-dikey' : 'data-yatay');
+    var vdug = document.querySelector('.kahraman .video-dug'), durdu = false;
+    var oynat = function () { if (durdu) return; var o = video.play(); if (o && o.catch) o.catch(function () {}); };
+    var dugGuncelle = function () { vdug.querySelector('.vd-dur-y').hidden = durdu; vdug.querySelector('.vd-oyna-y').hidden = !durdu; vdug.classList.toggle('durdu', durdu); };
+    if (vdug) { var sr = document.querySelector('.kahraman .serit'); if (sr) vdug.style.bottom = (sr.offsetHeight + 16) + 'px'; vdug.hidden = false; dugGuncelle(); vdug.addEventListener('click', function () { durdu = !durdu; dugGuncelle(); if (durdu) video.pause(); else oynat(); }); }
+    oynat();
+    // Video yalnızca açılış ekrandayken oynar; aşağıda işlemciyi ve pili yormasın.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) oynat(); else video.pause(); });
+      }).observe(video.closest('.kahraman'));
+    }
   }
   // Telefon menüsü: bir bağlantıya basınca kapansın.
   document.querySelectorAll('.mmenu a').forEach(function (l) { l.addEventListener('click', function () { l.closest('details').removeAttribute('open'); }); });

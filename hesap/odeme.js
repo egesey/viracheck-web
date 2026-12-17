@@ -1,7 +1,7 @@
 // Ödeme sonucu: iyzico ödeme sayfasından dönüşte (/hesap/odeme.html?o=<ödeme>). Sonuç sunucuda iyzico'dan
 // doğrulanır; bu sayfa yalnızca durumu gösterir (işleniyorsa birkaç kez yeniden sorar).
-import { adres, bosalt, cagir, girisKarti, h, kullanici, tarih, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
-import { kabulBekliyor, kabulBilgisi } from './iade.js?v=d1f776d4bf';
+import { adres, bosalt, cagir, girisKarti, h, kullanici, tarih, tl, ustSerit, yukleniyor } from './uyg.js?v=9de552b0aa';
+import { kabulBekliyor, kabulBilgisi } from './iade.js?v=9de552b0aa';
 
 const KISIM = { kapora: 'Kapora', kalan: 'Kalan ödeme', tamami: 'Ödeme' };
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));

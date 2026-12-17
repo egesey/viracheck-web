@@ -1,9 +1,9 @@
 // Hizmet veren paneli: (eski kayıtlarda) onay bekleyen kiralamalar, kazançlar (iyzico'da bekleyen / aktarılan), mesajlar, rezervasyonlar.
 // Müşteri ilandaki fiyatla doğrudan kiralar ve öder; ödeme alınınca rezervasyon kesinleşir (onay sorulmaz).
 // Ödemeler iyzico'dan alınır; komisyon aktarımda otomatik düşülür, hizmet verenin ayrıca ödeyeceği bir şey yoktur.
-import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, tl, ustSerit, yukleniyor, zaman } from './uyg.js?v=d1f776d4bf';
-import { iadeBilgisi, iadeDugmeleri, kabulBekliyor, kabulBilgisi } from './iade.js?v=d1f776d4bf';
-import { ilanlarimKur } from './ortak-ilan.js?v=d1f776d4bf';
+import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, tl, ustSerit, yukleniyor, zaman } from './uyg.js?v=9de552b0aa';
+import { iadeBilgisi, iadeDugmeleri, kabulBekliyor, kabulBilgisi } from './iade.js?v=9de552b0aa';
+import { ilanlarimKur } from './ortak-ilan.js?v=9de552b0aa';
 
 
 const SEKMELER = [['genel', 'Genel bakış'], ['performans', 'Performans'], ['ilanlar', 'İlanlarım'], ['rezervasyonlar', 'Rezervasyonlar'], ['kazanclar', 'Kazançlar']];

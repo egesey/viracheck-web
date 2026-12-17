@@ -38,7 +38,7 @@ export const DIL = TR_SAYFA || !KENDI_SITEMIZ ? 'tr' : dilBul();
 /** Sayfa Türkçe değil (çeviri açık). Ek dillerde de doğru: "sözleşme Türkçe" notları vb. */
 export const EN = DIL !== 'tr';
 /** Ek dilin paketi (yoksa null): { S: İngilizce→çeviri, K: cümle şablonları, SAYI: tarih/tutar/sayı, BASLIK }. */
-const X = EK_DILLER.includes(DIL) ? await import(`./dil/${DIL}.js?v=d1f776d4bf`) : null;
+const X = EK_DILLER.includes(DIL) ? await import(`./dil/${DIL}.js?v=9de552b0aa`) : null;
 
 /** Dili değiştirir ve sayfayı yeniden yükler (adresteki ?dil= de güncellenir). */
 export function dilDegistir(d) {

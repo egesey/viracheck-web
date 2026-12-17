@@ -1,9 +1,9 @@
 // Rezervasyon belgesi: yalnızca müşteri, hizmet veren ve yönetici açabilir. Yazdır = PDF.
 // İlandan kiralamada (b.ozet) sözleşme maddeleri yoktur: rezervasyon özeti (kalemler, iptal kuralı, onay) gösterilir.
-import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, parametre, siteSayfa, tarih, telefonKarti, tl, ustSerit, yukleniyor, zaman } from './uyg.js?v=d1f776d4bf';
-import { kalanKarti, kalemAdi } from './teklif-gorunum.js?v=d1f776d4bf';
-import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js?v=d1f776d4bf';
-import { EN } from './ceviri.js?v=d1f776d4bf';
+import { adres, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, parametre, siteSayfa, tarih, telefonKarti, tl, ustSerit, yukleniyor, zaman } from './uyg.js?v=9de552b0aa';
+import { kalanKarti, kalemAdi } from './teklif-gorunum.js?v=9de552b0aa';
+import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js?v=9de552b0aa';
+import { EN } from './ceviri.js?v=9de552b0aa';
 
 async function ana() {
   const id = parametre('id');

@@ -131,7 +131,7 @@
 .st-ok svg{width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
 .st-dalga{font:500 .66rem/1 var(--sans); color:var(--soluk); white-space:nowrap}
 .st-kaydir{position:absolute; z-index:2; top:50%; transform:translateY(-50%); display:grid !important; place-items:center; width:46px; height:46px; border-radius:50%; background:var(--gece) !important; color:var(--pirinc-acik) !important; box-shadow:0 14px 30px rgba(11,27,43,.3); transition:background .3s, color .3s}
-.st-kaydir:hover{background:var(--pirinc) !important; color:#fff !important}
+.st-kaydir:hover{background:var(--pirinc) !important; color:#0B1B2B !important}
 .st-geri{left:-23px} .st-ileri{right:-23px}
 .st-anahtar{display:flex; flex-wrap:wrap; gap:10px 24px; list-style:none; margin:22px 0 0; padding:0; font:600 .6rem/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--soluk)}
 .st-anahtar li{display:flex; align-items:center; gap:8px}
@@ -143,7 +143,7 @@
 .gn-kart{position:relative; display:flex; flex-direction:column; gap:14px; padding:22px 18px 18px; background:var(--kart); border:1px solid rgba(169,130,75,.22); border-top:3px solid var(--k); transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s}
 .gn-kart:hover{transform:translateY(-5px); box-shadow:0 26px 50px rgba(11,27,43,.14)}
 .gn-uygun{background:linear-gradient(180deg, #FFFDF8, #FBF4E6); border-color:rgba(169,130,75,.55); box-shadow:0 0 0 1px rgba(169,130,75,.25)}
-.gn-serit{position:absolute; top:-12px; left:50%; transform:translateX(-50%); padding:6px 10px; background:var(--altin); color:#fff; font:600 .52rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; white-space:nowrap; box-shadow:0 8px 18px rgba(169,130,75,.35)}
+.gn-serit{position:absolute; top:-12px; left:50%; transform:translateX(-50%); padding:6px 10px; background:var(--altin); color:#0B1B2B; font:600 .52rem/1 var(--sans); letter-spacing:.18em; text-transform:uppercase; white-space:nowrap; box-shadow:0 8px 18px rgba(169,130,75,.35)}
 .gn-kart header{display:flex; flex-direction:column; gap:4px}
 .gn-ad{font:500 1.45rem/1 var(--serif)}
 .gn-tarih{font:600 .58rem/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; color:var(--pirinc-koyu)}
@@ -207,7 +207,9 @@
 .dz-not{padding:34px 0; background:var(--kum); border-top:1px solid rgba(169,130,75,.2)}
 .dz-not p{display:flex; gap:14px; align-items:flex-start; margin:0; max-width:900px; font-size:.82rem; line-height:1.6; color:var(--soluk)}
 .dz-not .ik{width:22px; height:22px; color:var(--pirinc); flex:none}
-.dz-not a{color:var(--pirinc-koyu); border-bottom:1px solid rgba(169,130,75,.5)}
+.dz-not a{color:#6E5128; border-bottom:1px solid rgba(110,81,40,.6)}
+html[data-tema="koyu"] .dz-not a{color:#D9BE8C; border-bottom-color:rgba(217,190,140,.5)}
+html[data-tema="koyu"] .dz-not p{color:rgba(232,225,211,.78)}
 
 /* ------------------------------------------------------------ koyu tema */
 html[data-tema="koyu"] .st-serit, html[data-tema="koyu"] .gn-kart, html[data-tema="koyu"] .bf-tablo-kap{background:var(--gece-2)}

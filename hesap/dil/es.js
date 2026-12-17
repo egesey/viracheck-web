@@ -1,5 +1,5 @@
 // Hesap sitesi · İspanyolca paket. Sözlük üretilir (dil/es-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
-export { S } from './es-sozluk.js?v=d1f776d4bf';
+export { S } from './es-sozluk.js?v=9de552b0aa';
 
 const say = (n, bir, cok) => `${n} ${Number(n) === 1 ? bir : cok}`;
 const AY = { Ocak: 'enero', Şubat: 'febrero', Mart: 'marzo', Nisan: 'abril', Mayıs: 'mayo', Haziran: 'junio', Temmuz: 'julio', Ağustos: 'agosto', Eylül: 'septiembre', Ekim: 'octubre', Kasım: 'noviembre', Aralık: 'diciembre' };

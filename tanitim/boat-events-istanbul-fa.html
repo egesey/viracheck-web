@@ -2,11 +2,11 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-j2asB5KexBR8VZipxEU6FgJ+itDr2bHh2hSpwB1Qug8=' 'sha256-oye8793xwx7uglWIPH7VVQqgVHQDaLffDsu178nfRJs=' 'sha256-LXjk81xkXdUIVtwHYgYNDIqQBZXFIkeL2gsBJyH3p4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-j2asB5KexBR8VZipxEU6FgJ+itDr2bHh2hSpwB1Qug8=' 'sha256-vRbbb8lXT9YCLX6QyU4Qy0J1ZIWSHolflkB9nT6jW7s=' 'sha256-LXjk81xkXdUIVtwHYgYNDIqQBZXFIkeL2gsBJyH3p4M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>رویدادهای روی یات در استانبول — خواستگاری، تولد و مهمانی روی بسفر | ViraCheck</title>
-<meta name="description" content="رویدادهای روی یات در استانبول: خواستگاری، تولد، مهمانی مجردی، رویداد شرکتی، شام غروب و شب سال نو روی بسفر. بسته‌ای انتخاب کنید و از طریق ViraCheck به برگزارکننده پیام دهید.">
+<title>رویدادهای روی یات — خواستگاری، تولد و مهمانی روی آب | ViraCheck</title>
+<meta name="description" content="رویدادها روی یات: خواستگاری، تولد، جشن مجردی، رویدادهای شرکتی، شام هنگام غروب و شب سال نو روی آب. بسته را انتخاب کنید و از طریق ViraCheck به برگزارکننده پیام دهید.">
 <link rel="canonical" href="https://viracheck.com.tr/tanitim/boat-events-istanbul-fa.html">
 <link rel="alternate" hreflang="tr" href="https://viracheck.com.tr/tanitim/istanbul-organizasyon.html">
 <link rel="alternate" hreflang="en" href="https://viracheck.com.tr/tanitim/boat-events-istanbul.html">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/boat-events-istanbul-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/istanbul-organizasyon.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -55,8 +58,8 @@
 <script>
   try { if (JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').theme === 'dark') document.documentElement.setAttribute('data-tema', 'koyu'); } catch (e) {}
 </script>
-<meta property="og:title" content="رویدادهای روی یات در استانبول — ViraCheck">
-<meta property="og:description" content="خواستگاری، تولد، رویداد شرکتی و شب سال نو روی بسفر. بسته‌ای انتخاب کنید و در سایت ما به برگزارکننده پیام دهید.">
+<meta property="og:title" content="رویدادهای روی یات — ViraCheck">
+<meta property="og:description" content="خواستگاری، تولد، رویدادهای شرکتی و شب سال نو روی آب. بسته را انتخاب کنید و در سایت ما به برگزارکننده پیام دهید.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:url" content="https://viracheck.com.tr/tanitim/boat-events-istanbul-fa.html">
@@ -65,7 +68,7 @@
 {"@context":"https://schema.org","@graph":[
 {"@type":"BreadcrumbList","itemListElement":[
  {"@type":"ListItem","position":1,"name":"ViraCheck","item":"https://viracheck.com.tr/tanitim/index-fa.html"},
- {"@type":"ListItem","position":2,"name":"اجاره یات در استانبول","item":"https://viracheck.com.tr/tanitim/yacht-charter-istanbul-fa.html"},
+ {"@type":"ListItem","position":2,"name":"اجاره و تورها","item":"https://viracheck.com.tr/tanitim/yacht-charter-fa.html"},
  {"@type":"ListItem","position":3,"name":"Events","item":"https://viracheck.com.tr/tanitim/boat-events-istanbul-fa.html"}]},
 {"@type":"FAQPage","mainEntity":[
  {"@type":"Question","name":"چطور پرداخت کنم؟","acceptedAnswer":{"@type":"Answer","text":"تاریخ و خدمات اضافی را در صفحهٔ برنامه انتخاب می‌کنید و با کارت می‌پردازید. پرداخت از طریق ViraCheck و با تضمین iyzico انجام می‌شود و برگزارکننده فقط پس از برنامهٔ شما مبلغ را دریافت می‌کند. حوالهٔ بانکی، بیعانه یا پرداخت نقدی وجود ندارد."}},
@@ -73,13 +76,13 @@
  {"@type":"Question","name":"قیمت‌های این صفحه نهایی است؟","acceptedAnswer":{"@type":"Answer","text":"خیر، این‌ها قیمت‌های شروع برنامه است. مبلغ دقیق در صفحهٔ برنامه بر اساس تاریخ، تعداد مهمانان و خدمات اضافی انتخابی محاسبه می‌شود و پیش از پرداخت آن را می‌بینید. اجارهٔ یات شامل نیست."}},
  {"@type":"Question","name":"یات را چه کسی اجاره می‌کند؟","acceptedAnswer":{"@type":"Answer","text":"شما. یات را خودتان از طریق ViraCheck اجاره می‌کنید. یک ساعت اضافه برای آماده‌سازی رزرو کنید: تیم برگزارکننده در ساعت اول قایق را در اسکله آماده می‌کند. تیم می‌تواند پس از تزئین برود؛ اگر کسی مانند نوازنده، عکاس یا پیشخدمت برای سفر بماند، او را جزو مهمانان حساب کنید. پیش از پرداخت، موافقت مالک را با تیم بیرونی و تزئینات بگیرید."}},
  {"@type":"Question","name":"اگر هوا بد شود چه؟","acceptedAnswer":{"@type":"Answer","text":"اگر ناخدا حرکت را ایمن نداند، قایق حرکت نمی‌کند. اجارهٔ یات و برنامه دو رزرو جداگانه‌اند؛ برای هر دو تاریخ جدیدی تعیین می‌شود و اگر توافق نشود، کل مبلغ شما بازپرداخت می‌شود."}},
- {"@type":"Question","name":"اطلاعات من کجا می‌رود؟","acceptedAnswer":{"@type":"Answer","text":"پیام شما، تاریخ و تعداد مهمانانی که انتخاب می‌کنید فقط به برگزارکننده می‌رسد و گفتگو رمزگذاری‌شده نگهداری می‌شود. شماره تلفن و ایمیل شما با برگزارکننده به اشتراک گذاشته نمی‌شود. برای امنیت شما، شماره تلفن، IBAN و لینک در گفتگو قابل اشتراک نیست."}}]}
+ {"@type":"Question","name":"اطلاعات من کجا می‌رود؟","acceptedAnswer":{"@type":"Answer","text":"پیام شما، تاریخ انتخابی و تعداد مهمانان فقط برای برگزارکننده‌ای ارسال می‌شود که با او در ارتباط هستید. گفت‌وگو به‌صورت رمزگذاری‌شده ذخیره می‌شود. شمارهٔ تلفن شما در اختیار برگزارکننده قرار نمی‌گیرد. در صورت انجام رزرو، نشانی ایمیل شما فقط در خلاصهٔ رزرو برای او قابل مشاهده است. برای حفظ امنیت شما، امکان ارسال شمارهٔ تلفن، شمارهٔ حساب بانکی بین‌المللی (IBAN) و پیوند در گفت‌وگو وجود ندارد."}}]}
 ]}
 </script>
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
-<link rel="stylesheet" href="organizasyon.css?v=c7c31a2acd">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
+<link rel="stylesheet" href="organizasyon.css?v=eee605f7bf">
 </head>
 <body class="tekne-sayfa liman-sayfa sayfa-org">
 <header class="ust" id="ust">
@@ -96,8 +99,8 @@
 <section class="kr-kahraman">
   <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="پل بسفر و کاخ بیلربیی در گرگ‌ومیش" width="2400" height="1350"></picture>
   <div class="ic">
-    <span class="etiket">استانبول · رویدادها</span>
-    <h1>روزی به‌یادماندنی <em>روی بسفر.</em></h1>
+    <span class="etiket">رویدادها روی یات</span>
+    <h1>روزی به‌یادماندنی <em>روی آب.</em></h1>
     <p class="alt">خواستگاری، تولد، شام شرکتی یا شب سال نو. یات خود را اجاره کنید و رویدادتان را انتخاب کنید؛ برگزارکنندهٔ کاربلد ما همه چیز را روی یات آماده می‌کند، از تزئینات تا شام.</p>
     <div class="kr-dug">
       <a class="tk-ara" href="#paketler"><span>رویداد خود را انتخاب کنید</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
@@ -112,7 +115,7 @@
     <div class="bas bel orta"><div><span class="etiket orta">سه مرحله</span><h2>شما انتخاب کنید، <em>بقیه با ما.</em></h2></div></div>
     <ol class="yh-izgara">
       <li class="yh-adim bel"><span class="yh-no">01</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-2.6 4H5.6zM12 3v13M12 4.5 18 14h-6M10.5 7 6 14h4.5"/></svg></span><h3>یات خود را اجاره کنید</h3><p>یات خود را انتخاب کنید و یک ساعت اضافه برای آماده‌سازی رزرو کنید. اعضای تیمی را که برای سفر می‌مانند جزو مهمانان حساب کنید.</p><span class="yh-not">+1 ساعت آماده‌سازی</span></li>
-      <li class="yh-adim bel"><span class="yh-no">02</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/></svg></span><h3>رویداد خود را انتخاب کنید</h3><p>بسته‌ای انتخاب کنید، تاریخ، تعداد مهمانان و خدمات اضافی را بیفزایید و بپردازید. اگر سؤالی دارید، اول در سایت ما به برگزارکننده پیام دهید.</p><span class="yh-not">12 رویداد</span></li>
+      <li class="yh-adim bel"><span class="yh-no">02</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/></svg></span><h3>رویداد خود را انتخاب کنید</h3><p>بسته‌ای انتخاب کنید، تاریخ، تعداد مهمانان و خدمات اضافی را بیفزایید و بپردازید. اگر سؤالی دارید، اول در سایت ما به برگزارکننده پیام دهید.</p><span class="yh-not">بسته‌های آماده</span></li>
       <li class="yh-adim bel"><span class="yh-no">03</span><span class="yh-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M5 9l2 2M19 9l-2 2"/></svg></span><h3>آماده‌سازی در اسکله، سپس حرکت</h3><p>تیم در ساعت اول قایق را در اسکله آماده می‌کند. وقتی برسید تزئینات و پذیرایی آماده است و حرکت می‌کنید.</p><span class="yh-not">پرداخت امن</span></li>
     </ol>
   </div>
@@ -120,9 +123,9 @@
 
 <section class="ad-bolum ad-2" id="paketler">
   <div class="ic">
-    <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">رویدادها در استانبول</span><h2>چه چیزی را <em>جشن می‌گیریم؟</em></h2></div>
+    <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">رویدادها روی یات</span><h2>چه چیزی را <em>جشن می‌گیریم؟</em></h2></div>
       <p>قیمت‌ها قیمت‌های شروع برنامه است و اجارهٔ یات را شامل نمی‌شود. با انتخاب تاریخ، تعداد مهمانان و خدمات اضافی، مبلغ دقیق را پیش از پرداخت می‌بینید.</p></div>
-    <div class="og-bilgi bel"><h3 class="og-bilgi-bas">دانستنی‌ها</h3><ul><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-2.6 4H5.6zM12 3v13M12 4.5 18 14h-6M10.5 7 6 14h4.5"/></svg></span><span><b>یات را شما اجاره می‌کنید</b><small>قیمت رویدادها شامل یات نیست. یات را خودتان از طریق ViraCheck اجاره می‌کنید.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5M17.5 14a5 5 0 0 1 3 5"/></svg></span><span><b>تیمی را که روی یات می‌ماند حساب کنید</b><small>تیم می‌تواند قایق را در اسکله تزئین کند و برود. اگر کسی مانند نوازنده، عکاس یا پیشخدمت برای سفر بماند، او را جزو مهمانان حساب کنید.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>یک ساعت اضافه رزرو کنید</b><small>در ساعت اول تیم قایق را در اسکله تزئین و آماده می‌کند؛ وقتی برسید همه چیز آماده است و حرکت می‌کنید. زمان‌های اجاره روی کارت‌ها این ساعت را شامل می‌شود.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/><path d="m8.5 12 2.3 2.3L15.5 9.6"/></svg></span><span><b>اول از مالک بپرسید</b><small>پیش از پرداخت، از طریق پیام‌های سایت موافقت مالک را با تیم بیرونی، تزئینات و کیک بگیرید.</small></span></li></ul><a class="og-yat-link" href="yacht-charter-istanbul-fa.html">دیدن یات‌های استانبول<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a class="og-yat-link" href="private-yachts-istanbul-fa.html">یات از مالک<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+    <div class="og-bilgi bel"><h3 class="og-bilgi-bas">دانستنی‌ها</h3><ul><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-2.6 4H5.6zM12 3v13M12 4.5 18 14h-6M10.5 7 6 14h4.5"/></svg></span><span><b>یات را شما اجاره می‌کنید</b><small>قیمت رویدادها شامل یات نیست. یات را خودتان از طریق ViraCheck اجاره می‌کنید.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5M17.5 14a5 5 0 0 1 3 5"/></svg></span><span><b>تیمی را که روی یات می‌ماند حساب کنید</b><small>تیم می‌تواند قایق را در اسکله تزئین کند و برود. اگر کسی مانند نوازنده، عکاس یا پیشخدمت برای سفر بماند، او را جزو مهمانان حساب کنید.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>یک ساعت اضافه رزرو کنید</b><small>در ساعت اول تیم قایق را در اسکله تزئین و آماده می‌کند؛ وقتی برسید همه چیز آماده است و حرکت می‌کنید. زمان‌های اجاره روی کارت‌ها این ساعت را شامل می‌شود.</small></span></li><li><span class="og-bilgi-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8.1 19z"/><path d="m8.5 12 2.3 2.3L15.5 9.6"/></svg></span><span><b>اول از مالک بپرسید</b><small>پیش از پرداخت، از طریق پیام‌های سایت موافقت مالک را با تیم بیرونی، تزئینات و کیک بگیرید.</small></span></li></ul><a class="og-yat-link" href="yacht-charter-fa.html">دیدن یات‌های اجاره‌ای<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a><a class="og-yat-link" href="private-yachts-istanbul-fa.html">یات از مالک<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
     <div class="og-suz bel" role="group" aria-label="فیلتر رویدادها">
       <button type="button" data-suz="hepsi" aria-pressed="true">همه</button>
       <button type="button" data-suz="cift" aria-pressed="false">برای زوج‌ها</button>
@@ -155,8 +158,8 @@
 
 <section class="ss-bolum" id="sorular">
   <div class="ic ss-ic">
-    <div class="bel"><span class="etiket">رویدادها در استانبول</span><h2>پرسش‌های شما، <em>پاسخ‌های ما.</em></h2><p class="ss-giris">سؤال دیگری دارید؟ <a href="mailto:seymen@viracheck.com.tr">برای ما بنویسید</a>.</p></div>
-    <div class="ss-liste"><details class="ss-oge bel"><summary><span>چطور پرداخت کنم؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تاریخ و خدمات اضافی را در صفحهٔ برنامه انتخاب می‌کنید و با کارت می‌پردازید. پرداخت از طریق ViraCheck و با تضمین iyzico انجام می‌شود و برگزارکننده فقط پس از برنامهٔ شما مبلغ را دریافت می‌کند. حوالهٔ بانکی، بیعانه یا پرداخت نقدی وجود ندارد.</p></details><details class="ss-oge bel"><summary><span>رزرو چگونه تأیید می‌شود؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>رزرو شما به‌محض دریافت پرداخت قطعی می‌شود و منتظر تأیید نمی‌مانید. شمارهٔ تلفن برگزارکننده، محل ملاقات و خلاصهٔ رزرو بلافاصله پس از پرداخت به ایمیل شما ارسال می‌شود. اگر برگزارکننده نتواند برنامه را اجرا کند، کل مبلغ به کارت شما بازگردانده می‌شود.</p></details><details class="ss-oge bel"><summary><span>قیمت‌های این صفحه نهایی است؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>خیر، این‌ها قیمت‌های شروع برنامه است. مبلغ دقیق در صفحهٔ برنامه بر اساس تاریخ، تعداد مهمانان و خدمات اضافی انتخابی محاسبه می‌شود و پیش از پرداخت آن را می‌بینید. اجارهٔ یات شامل نیست.</p></details><details class="ss-oge bel"><summary><span>یات را چه کسی اجاره می‌کند؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>شما. یات را خودتان از طریق ViraCheck اجاره می‌کنید. یک ساعت اضافه برای آماده‌سازی رزرو کنید: تیم برگزارکننده در ساعت اول قایق را در اسکله آماده می‌کند. تیم می‌تواند پس از تزئین برود؛ اگر کسی مانند نوازنده، عکاس یا پیشخدمت برای سفر بماند، او را جزو مهمانان حساب کنید. پیش از پرداخت، موافقت مالک را با تیم بیرونی و تزئینات بگیرید.</p></details><details class="ss-oge bel"><summary><span>اگر هوا بد شود چه؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>اگر ناخدا حرکت را ایمن نداند، قایق حرکت نمی‌کند. اجارهٔ یات و برنامه دو رزرو جداگانه‌اند؛ برای هر دو تاریخ جدیدی تعیین می‌شود و اگر توافق نشود، کل مبلغ شما بازپرداخت می‌شود.</p></details><details class="ss-oge bel"><summary><span>اطلاعات من کجا می‌رود؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>پیام شما، تاریخ و تعداد مهمانانی که انتخاب می‌کنید فقط به برگزارکننده می‌رسد و گفتگو رمزگذاری‌شده نگهداری می‌شود. شماره تلفن و ایمیل شما با برگزارکننده به اشتراک گذاشته نمی‌شود. برای امنیت شما، شماره تلفن، IBAN و لینک در گفتگو قابل اشتراک نیست.</p></details></div>
+    <div class="bel"><span class="etiket">رویدادها روی یات</span><h2>پرسش‌های شما، <em>پاسخ‌های ما.</em></h2><p class="ss-giris">سؤال دیگری دارید؟ <a href="mailto:seymen@viracheck.com.tr">برای ما بنویسید</a>.</p></div>
+    <div class="ss-liste"><details class="ss-oge bel"><summary><span>چطور پرداخت کنم؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>تاریخ و خدمات اضافی را در صفحهٔ برنامه انتخاب می‌کنید و با کارت می‌پردازید. پرداخت از طریق ViraCheck و با تضمین iyzico انجام می‌شود و برگزارکننده فقط پس از برنامهٔ شما مبلغ را دریافت می‌کند. حوالهٔ بانکی، بیعانه یا پرداخت نقدی وجود ندارد.</p></details><details class="ss-oge bel"><summary><span>رزرو چگونه تأیید می‌شود؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>رزرو شما به‌محض دریافت پرداخت قطعی می‌شود و منتظر تأیید نمی‌مانید. شمارهٔ تلفن برگزارکننده، محل ملاقات و خلاصهٔ رزرو بلافاصله پس از پرداخت به ایمیل شما ارسال می‌شود. اگر برگزارکننده نتواند برنامه را اجرا کند، کل مبلغ به کارت شما بازگردانده می‌شود.</p></details><details class="ss-oge bel"><summary><span>قیمت‌های این صفحه نهایی است؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>خیر، این‌ها قیمت‌های شروع برنامه است. مبلغ دقیق در صفحهٔ برنامه بر اساس تاریخ، تعداد مهمانان و خدمات اضافی انتخابی محاسبه می‌شود و پیش از پرداخت آن را می‌بینید. اجارهٔ یات شامل نیست.</p></details><details class="ss-oge bel"><summary><span>یات را چه کسی اجاره می‌کند؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>شما. یات را خودتان از طریق ViraCheck اجاره می‌کنید. یک ساعت اضافه برای آماده‌سازی رزرو کنید: تیم برگزارکننده در ساعت اول قایق را در اسکله آماده می‌کند. تیم می‌تواند پس از تزئین برود؛ اگر کسی مانند نوازنده، عکاس یا پیشخدمت برای سفر بماند، او را جزو مهمانان حساب کنید. پیش از پرداخت، موافقت مالک را با تیم بیرونی و تزئینات بگیرید.</p></details><details class="ss-oge bel"><summary><span>اگر هوا بد شود چه؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>اگر ناخدا حرکت را ایمن نداند، قایق حرکت نمی‌کند. اجارهٔ یات و برنامه دو رزرو جداگانه‌اند؛ برای هر دو تاریخ جدیدی تعیین می‌شود و اگر توافق نشود، کل مبلغ شما بازپرداخت می‌شود.</p></details><details class="ss-oge bel"><summary><span>اطلاعات من کجا می‌رود؟</span><span class="ss-arti" aria-hidden="true"></span></summary><p>پیام شما، تاریخ انتخابی و تعداد مهمانان فقط برای برگزارکننده‌ای ارسال می‌شود که با او در ارتباط هستید. گفت‌وگو به‌صورت رمزگذاری‌شده ذخیره می‌شود. شمارهٔ تلفن شما در اختیار برگزارکننده قرار نمی‌گیرد. در صورت انجام رزرو، نشانی ایمیل شما فقط در خلاصهٔ رزرو برای او قابل مشاهده است. برای حفظ امنیت شما، امکان ارسال شمارهٔ تلفن، شمارهٔ حساب بانکی بین‌المللی (IBAN) و پیوند در گفت‌وگو وجود ندارد.</p></details></div>
   </div>
 </section>
 
@@ -171,7 +174,7 @@
   <div class="ic bel">
     <span class="etiket orta">گام اول</span>
     <h2>با <em>یات خود شروع کنید.</em></h2>
-    <a class="tk-ara" href="yacht-charter-istanbul-fa.html"><span>یات‌های استانبول</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    <a class="tk-ara" href="yacht-charter-fa.html"><span>یات‌های اجاره‌ای</span><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -182,7 +185,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">اجاره قایق، تورهای دریایی و دستیار قایقرانی. دوازده کشور در یک اپلیکیشن.</p>
       </div>
-      <div><h4>کاوش</h4><ul><li><a href="yacht-charter-fa.html">اجاره و تورها</a></li><li><a href="yacht-charter-bodrum-fa.html">اجاره یات در بُدروم</a></li><li><a href="yacht-charter-istanbul-fa.html">اجاره یات در استانبول</a></li><li><a href="boat-events-istanbul-fa.html">رویدادهای دریایی استانبول</a></li><li><a href="private-yachts-istanbul-fa.html">یات از مالک</a></li><li><a href="yachts-for-sale-fa.html">یات‌های فروشی</a></li><li><a href="weather-fa.html">هوا</a></li><li><a href="coves-fa.html">خلیج‌ها</a></li><li><a href="index-fa.html#fiyat">قیمت‌ها</a></li><li><a href="index-fa.html#sss">پرسش‌های متداول</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-fa.html">همکاری‌ها</a></li><li><a href="mailto:seymen@viracheck.com.tr">تماس</a></li><li><a href="credits-fa.html">منابع تصاویر</a></li><li><a href="istanbul-organizasyon.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>حقوقی</h4><ul><li><a href="privacy-fa.html">حریم خصوصی</a></li><li><a href="kvkk-tr.html">KVKK (به ترکی)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شرایط استفاده</a></li></ul></div>
+      <div><h2>کاوش</h2><ul><li><a href="yacht-charter-fa.html">اجاره و تورها</a></li><li><a href="yacht-charter-bodrum-fa.html">اجاره یات در بُدروم</a></li><li><a href="yacht-charter-istanbul-fa.html">اجاره یات در استانبول</a></li><li><a href="boat-events-istanbul-fa.html">رویدادهای روی یات</a></li><li><a href="private-yachts-istanbul-fa.html">یات از مالک</a></li><li><a href="yachts-for-sale-fa.html">یات‌های فروشی</a></li><li><a href="weather-fa.html">هوا</a></li><li><a href="coves-fa.html">خلیج‌ها</a></li><li><a href="index-fa.html#fiyat">قیمت‌ها</a></li><li><a href="index-fa.html#sss">پرسش‌های متداول</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-fa.html">همکاری‌ها</a></li><li><a href="mailto:seymen@viracheck.com.tr">تماس</a></li><li><a href="credits-fa.html">منابع تصاویر</a></li><li><a href="istanbul-organizasyon.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>حقوقی</h2><ul><li><a href="privacy-fa.html">حریم خصوصی</a></li><li><a href="kvkk-tr.html">KVKK (به ترکی)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">شرایط استفاده</a></li></ul></div>
     </div>
     <div class="dip"><span>© 2026 ViraCheck · جایگزین هشدارهای رسمی دریایی یا قضاوت ناخدا نیست.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
   </div>
@@ -194,7 +197,7 @@
     <div class="og-pbas">
       <picture><source srcset="img/istanbul-kahraman.webp" type="image/webp"><img src="img/istanbul-kahraman.jpg" alt="" width="2400" height="1350"></picture>
       <div class="og-pbas-ic">
-        <span class="etiket">رویداد ویژه · استانبول</span>
+        <span class="etiket">رویداد ویژه</span>
         <h2 id="og-baslik">رویداد</h2>
         <div class="og-pbas-alt"><ul class="og-pozet" id="og-ozet"></ul><span class="og-pfiyat"><small>حدود</small><b id="og-fiyat"></b></span></div>
       </div>
@@ -264,7 +267,7 @@
   });
 
   // Mesaj penceresi
-  var D = {yerel: 'fa-u-ca-gregory-nu-latn', gunler: ['د', 'س', 'چ', 'پ', 'ج', 'ش', 'ی'], ozel: {'02-14': 'ولنتاین', '12-31': 'شب سال نو'}, sec: 'تاریخ را انتخاب کنید', esnek: 'تاریخم انعطاف‌پذیر است', yer: 'روی قایق، بسفر', m1: 'سلام، ', m3: 'می‌خواهم دربارهٔ بستهٔ «', m4: '» شما روی قایق در استانبول اطلاعات بگیرم.', tarih: 'تاریخ: ', esnekM: 'انعطاف‌پذیر', saat: 'زمان: ', kisi: 'مهمانان: ', ekstra: 'موارد اضافی: ', not: 'یادداشت: '};
+  var D = {yerel: 'fa-u-ca-gregory-nu-latn', gunler: ['د', 'س', 'چ', 'پ', 'ج', 'ش', 'ی'], ozel: {'02-14': 'ولنتاین', '12-31': 'شب سال نو'}, sec: 'تاریخ را انتخاب کنید', esnek: 'تاریخم انعطاف‌پذیر است', yer: 'روی یات', m1: 'سلام، ', m3: 'می‌خواهم دربارهٔ بستهٔ «', m4: '» شما روی یات اطلاعات بگیرم.', tarih: 'تاریخ: ', esnekM: 'انعطاف‌پذیر', saat: 'زمان: ', kisi: 'مهمانان: ', ekstra: 'موارد اضافی: ', not: 'یادداشت: '};
   var veri = { ortaklar: [] };
   try { veri = JSON.parse(document.getElementById('og-veri').textContent); } catch (e) {}
   function $(i) { return document.getElementById(i); }

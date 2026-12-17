@@ -2,8 +2,8 @@
 // Sohbet yalnızca sorular içindir: teklif ve sözleşme yok, müşteri ilandan doğrudan kiralar (kirala.html).
 // Kiralanan rezervasyonlar sohbete kart olarak düşer (ödeme alınınca kesinleşir).
 // İptal / sorun görünümleri açılır pencere değil, yazışma bölmesinin içinde açılır. Yeni mesajlar birkaç saniyede bir alınır.
-import { adres, SITE, siteSayfa, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, okunmamisYaz, parametre, telefonKarti, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
-import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js?v=d1f776d4bf';
+import { adres, SITE, siteSayfa, bosalt, cagir, durumRozeti, girisKarti, h, hizmetZamani, kullanici, okunmamisYaz, parametre, telefonKarti, tl, ustSerit, yukleniyor } from './uyg.js?v=9de552b0aa';
+import { iadeBilgisi, iadeDugmeleri, kabulBilgisi } from './iade.js?v=9de552b0aa';
 
 const ARALIK = 4000;
 const LISTE_ARALIK = 15000;

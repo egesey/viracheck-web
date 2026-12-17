@@ -1,8 +1,8 @@
 // Profil (sitedeki kişi simgesi buraya açılır): müşterinin yaklaşan ve geçmiş yat kiralamaları,
 // organizasyonları, rezervasyon özetleri ve mesajları. Hizmet veren ve yönetici panellerine
 // yalnızca sayfanın altındaki küçük bağlantılarla gidilir; profil kimseyi panele yönlendirmez.
-import { adres, SITE, siteSayfa, bosalt, cagir, cikis, durumRozeti, girisKarti, h, kullanici, onayIste, tl, ustSerit, yukleniyor } from './uyg.js?v=d1f776d4bf';
-import { iadeBilgisi, iptalEdilebilir, kabulBekliyor, kabulBilgisi } from './iade.js?v=d1f776d4bf';
+import { adres, SITE, siteSayfa, bosalt, cagir, cikis, durumRozeti, girisKarti, h, kullanici, onayIste, tl, ustSerit, yukleniyor } from './uyg.js?v=9de552b0aa';
+import { iadeBilgisi, iptalEdilebilir, kabulBekliyor, kabulBilgisi } from './iade.js?v=9de552b0aa';
 
 const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const AYLAR_UZUN = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];

@@ -1,6 +1,6 @@
 // Teklif: müşteri teklifi ve belgenin önizlemesini görür; giriş yapıp koşulları onaylar ve iyzico'da öder.
-import { adres, bosalt, cagir, girisKarti, h, kullanici, parametre, ustSerit, yukleniyor, zaman } from './uyg.js?v=d1f776d4bf';
-import { onayKarti, teklifKartlari } from './teklif-gorunum.js?v=d1f776d4bf';
+import { adres, bosalt, cagir, girisKarti, h, kullanici, parametre, ustSerit, yukleniyor, zaman } from './uyg.js?v=9de552b0aa';
+import { onayKarti, teklifKartlari } from './teklif-gorunum.js?v=9de552b0aa';
 
 async function ana() {
   const kod = parametre('k');

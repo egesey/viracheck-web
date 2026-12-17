@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-psjo1lDy1urH5TaKfUjm97Aaoa23Aawa906XwTYRnKc=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-qSqHk75sUiIg0NOvu0GCyCokV/nIJVMKyB8txZQKI3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Sd5TPVlvI6achX8yc0R8DsskYQPtreSDGcK64J3ktyk=' 'sha256-S0qcoLf2nNYdoWlxvCav6QYfDHOgjQzCn5kUBmODFJc=' 'sha256-huuSWnAzlJLR1NE8F2DgmcArkZ4aUfq0UOE8gg6c48I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://europe-west1-viracheck-app.cloudfunctions.net; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alquiler de yates en Turquía y el Mediterráneo — gulet, yate a motor, catamarán | ViraCheck</title>
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="es" href="https://viracheck.com.tr/tanitim/yacht-charter-es.html">
 <link rel="alternate" hreflang="x-default" href="https://viracheck.com.tr/tanitim/tekne-kirala.html">
 <script>
-  // Dil: ziyaretçinin seçtiği dil, yoksa tarayıcının dili; sayfa başka dildeyse karşılığına geçilir.
+  // Dil: ?dil= ile gelen ya da Türkçe ana sayfaya giren ziyaretçi seçtiği dile (yoksa tarayıcının diline) geçirilir.
   // Arama motorları ve otomatik tarayıcılar yönlendirilmez; her dil kendi adresinde dizinlenir.
   (function () {
     var D = ['tr', 'en', 'de', 'ru', 'ar', 'fa', 'fr', 'es'];
@@ -35,6 +35,9 @@
       var t = null, q = new URLSearchParams(location.search).get('dil');
       // Hesap sitesinden gelen bağlantı dili taşır (?dil=…): o dil seçilmiş sayılır.
       if (var_(q)) { yaz(q); t = q; }
+      // Yalnızca Türkçe ana sayfaya (varsayılan giriş) gelen ziyaretçi kendi diline götürülür. Belirli bir dildeki
+      // sayfanın bağlantısı (paylaşılan link, arama sonucu) her zaman o dilde açılır; dil menüden değiştirilir.
+      if (!t && !(document.documentElement.lang === 'tr' && /\/(index\.html)?$/.test(location.pathname))) return;
       if (!t) { var s = localStorage.getItem('vc.dil'); if (var_(s)) t = s; }
       if (!t) { var u = JSON.parse(localStorage.getItem('vira.settings.v1') || '{}').language; if (u === 'tr' || u === 'en') t = u; }
       if (!t) {
@@ -62,8 +65,8 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://viracheck.com.tr/tanitim/img/kira-kahraman.jpg">
 <link rel="preload" href="yazi/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vip.css?v=cec40f4747">
-<link rel="stylesheet" href="tekne.css?v=d2ed92f260">
+<link rel="stylesheet" href="vip.css?v=8d57e2895a">
+<link rel="stylesheet" href="tekne.css?v=bf1c5bb81c">
 </head>
 <body class="tekne-sayfa">
 <header class="ust" id="ust">
@@ -111,12 +114,12 @@
     <div class="ad-bas bel"><span class="ad-no">01</span><div><span class="etiket">Paso 1 / 3 · Puerto</span><h2>¿Adónde <em>navegamos?</em></h2></div>
       <p>Primero elige la forma de alquiler: a través de una empresa de confianza o directamente del propietario. Luego toca un país y elige el puerto.</p></div>
     <div class="as-bas bel" id="as-kaynak"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">Forma de alquiler</span><span class="as-durum">Continuar</span></div>
-    <div class="kn-izgara bel" role="radiogroup" aria-label="Empresa o propietario">
+    <div class="kn-izgara bel" role="group" aria-label="Empresa o propietario">
       <button type="button" class="kn-kart" data-kaynak="sirket" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><span class="kn-etiket">12 países · 93 puertos</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>A través de una empresa de confianza</b><small>Reserva en las páginas seguras de las empresas socias; pago y cancelación con la garantía de la empresa.</small><span class="kn-liste"><span>Pago seguro</span><span>Reserva al instante</span><span>Miles de yates</span></span></button>
-      <button type="button" class="kn-kart" data-kaynak="sahip" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="kn-etiket">De momento, Estambul</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>Directo del propietario</b><small>Sin intermediarios. Elige tu fecha y reserva directamente con propietarios que alquilan su propio yate.</small><span class="kn-liste"><span>Sin intermediarios</span><span>Precio fijo</span><span>Pago seguro</span></span></button>
+      <button type="button" class="kn-kart" data-kaynak="sahip" aria-pressed="false"><span class="kn-ust"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="kn-etiket">Directo del propietario</span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>Directo del propietario</b><small>Sin intermediarios. Elige tu fecha y reserva directamente con propietarios que alquilan su propio yate.</small><span class="kn-liste"><span>Sin intermediarios</span><span>Precio fijo</span><span>Pago seguro</span></span></button>
     </div>
     <div class="as-bas bel" id="as-liman"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">Puerto</span><span class="as-durum">Continuar</span></div>
-    <p class="kn-not" id="kn-not" hidden data-bos="Aún no hay yates de particulares; llegarán pronto. Mientras tanto, puedes ver y reservar yates al instante en «A través de una empresa de confianza»."><span id="kn-not-metin">De momento, yates de particulares solo en Estambul. Otras ciudades, pronto.</span><a class="kn-ortak" href="mailto:seymen@viracheck.com.tr?subject=Listing%20my%20yacht%20-%20partnership">¿Quieres anunciar tu yate en nuestra web? Contáctanos para colaborar<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
+    <p class="kn-not" id="kn-not" hidden data-bos="Aún no hay yates de particulares; llegarán pronto. Mientras tanto, puedes ver y reservar yates al instante en «A través de una empresa de confianza»."><span id="kn-not-metin">Solo se muestran los países y ciudades con yates de particulares; la lista crece a medida que añadimos nuevos yates asociados.</span><a class="kn-ortak" href="mailto:seymen@viracheck.com.tr?subject=Listing%20my%20yacht%20-%20partnership">¿Quieres anunciar tu yate en nuestra web? Contáctanos para colaborar<svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></p>
     <div class="ul-izgara">
       <button type="button" class="ul-kart bel ul-0" data-ulke="tr">
         <picture><source srcset="img/koy-oludeniz.webp" type="image/webp"><img src="img/koy-oludeniz.jpg" alt="" loading="eager" width="1200" height="900"></picture>
@@ -236,7 +239,7 @@
       <div class="ad-secim" id="ad-secim"><span class="ad-secim-bos"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></svg>Aún no has elegido puerto</span></div></div>
 
     <div class="as-bas bel" id="as-mod"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">Experiencia</span><span class="as-durum">Continuar</span></div>
-    <div class="mod-izgara bel" role="radiogroup" aria-label="Experiencia">
+    <div class="mod-izgara bel" role="group" aria-label="Experiencia">
       <button type="button" class="mod-kart" data-mod="yat" aria-pressed="false"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3 4.5 15H11zM13 6.5 18.5 15H13zM3 17.5h18l-2.2 3H5.2z"/></svg></span><span><b>Alquiler de yate privado</b><small>El yate solo para ti: tu ruta, tu horario, tu menú</small></span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
       <button type="button" class="mod-kart" data-mod="tur" aria-pressed="false"><span class="mod-ik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span><b>Excursión en barco</b><small>Salidas guiadas de un día y al atardecer</small></span><span class="mod-isaret"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
     </div>
@@ -283,12 +286,12 @@
 
     <div class="as-bas bel" id="as-zaman"><span class="as-tik"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="as-ad">Fecha<span class="as-yat"> y duración</span></span><span class="as-durum">Continuar</span><span class="as-ozet" id="zm-ozet"></span></div>
     <div class="zm-kart bel" id="zm-kart">
-      <div class="zm-sekme" id="zm-sekme" role="radiogroup" aria-label="Tipo de alquiler">
+      <div class="zm-sekme" id="zm-sekme" role="group" aria-label="Tipo de alquiler">
         <button type="button" data-sure="saatlik" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Por horas</button>
         <button type="button" data-sure="gunluk" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Por noches</button>
       </div>
       <div class="zm-kutular" id="zm-kutular"><button type="button" class="zm-kutu" id="zm-k1"></button><button type="button" class="zm-kutu" id="zm-k2" hidden></button></div>
-      <div class="zm-donem" id="zm-donem" role="radiogroup" aria-label="Momento del día">
+      <div class="zm-donem" id="zm-donem" role="group" aria-label="Momento del día">
         <button type="button" data-donem="MORNING" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><b>Mañana</b><small>hasta mediodía</small></button>
         <button type="button" data-donem="AFTERNOON" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M9 2.5v1.3M3 8.5h1.3M4.8 4.3l.9.9M13.2 4.3l-.9.9"/><path d="M8.5 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.4 1.7A2.7 2.7 0 0 0 8.5 20z"/></svg><b>Tarde</b><small>hasta el anochecer</small></button>
         <button type="button" data-donem="FULL" aria-pressed="false"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Día completo</b><small>todo el día</small></button>
@@ -344,7 +347,7 @@
         <div class="marka"><img src="icon.png" alt="" width="34" height="34"> ViraCheck</div>
         <p style="max-width:300px;margin:0">Alquiler de barcos, excursiones en barco y asistente de navegación. Doce países, una sola app.</p>
       </div>
-      <div><h4>Descubre</h4><ul><li><a href="yacht-charter-es.html">Alquiler y excursiones</a></li><li><a href="yacht-charter-bodrum-es.html">Alquiler de yates en Bodrum</a></li><li><a href="yacht-charter-istanbul-es.html">Alquiler de yates en Estambul</a></li><li><a href="boat-events-istanbul-es.html">Eventos en barco en Estambul</a></li><li><a href="private-yachts-istanbul-es.html">Yates de particulares</a></li><li><a href="yachts-for-sale-es.html">Yates en venta</a></li><li><a href="weather-es.html">Tiempo</a></li><li><a href="coves-es.html">Calas</a></li><li><a href="index-es.html#fiyat">Precios</a></li><li><a href="index-es.html#sss">Preguntas frecuentes</a></li></ul></div><div><h4>ViraCheck</h4><ul><li><a href="partners-es.html">Colaboraciones</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contacto</a></li><li><a href="credits-es.html">Créditos de las fotos</a></li><li><a href="tekne-kirala.html" hreflang="tr">Türkçe</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="privacy-es.html">Privacidad</a></li><li><a href="kvkk-tr.html">KVKK (turco)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones de uso</a></li></ul></div>
+      <div><h2>Descubre</h2><ul><li><a href="yacht-charter-es.html">Alquiler y excursiones</a></li><li><a href="yacht-charter-bodrum-es.html">Alquiler de yates en Bodrum</a></li><li><a href="yacht-charter-istanbul-es.html">Alquiler de yates en Estambul</a></li><li><a href="boat-events-istanbul-es.html">Eventos en barco</a></li><li><a href="private-yachts-istanbul-es.html">Yates de particulares</a></li><li><a href="yachts-for-sale-es.html">Yates en venta</a></li><li><a href="weather-es.html">Tiempo</a></li><li><a href="coves-es.html">Calas</a></li><li><a href="index-es.html#fiyat">Precios</a></li><li><a href="index-es.html#sss">Preguntas frecuentes</a></li></ul></div><div><h2>ViraCheck</h2><ul><li><a href="partners-es.html">Colaboraciones</a></li><li><a href="mailto:seymen@viracheck.com.tr">Contacto</a></li><li><a href="credits-es.html">Créditos de las fotos</a></li><li><a href="tekne-kirala.html" hreflang="tr">Türkçe</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="privacy-es.html">Privacidad</a></li><li><a href="kvkk-tr.html">KVKK (turco)</a></li><li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Condiciones de uso</a></li></ul></div>
     </div>
     <p class="veri">Datos de tiempo y mar <a href="https://open-meteo.com">Open-Meteo</a> (CC BY 4.0) · Datos de calas y playas © colaboradores de <a href="https://www.openstreetmap.org">OpenStreetMap</a> · Bandera Azul: <a href="https://www.blueflag.global">FEE</a>, temporada 2026</p>
     <div class="dip"><span>© 2026 ViraCheck · No sustituye los avisos marítimos oficiales ni el criterio del patrón.</span><a href="mailto:seymen@viracheck.com.tr">seymen@viracheck.com.tr</a></div>
@@ -451,6 +454,24 @@
   SIRA.unshift('kaynak'); HEDEF.kaynak = 'as-kaynak'; HEDEF.sehir = 'as-liman';
   var SY = { eksik: 'Elige la forma de alquiler', dug: 'Forma de alquiler', ipucu: 'Primero elige alquilar a través de una empresa o directamente del propietario.', deneyim: 'Yate de particular', rez: 'Con el propietario · por mensajes', gor: 'Ver yates de particulares', not: 'Mostramos los yates de particulares libres en tu día; elige uno y escribe al propietario en nuestra web.', etiket: 'De particulares' };
   EKSIK.kaynak = SY.eksik; EKSIK_DUG.kaynak = SY.dug; IPUCU.kaynak = SY.ipucu;
+  // Seçimler sekme oturumunda saklanır (kişisel veri yok: liman, yat tipi, süre, tarih).
+  function kaydet() {
+    try { sessionStorage.setItem('vc.kirala', JSON.stringify({ s: d.sehir && d.sehir.id, mod: d.mod, tekne: d.tekne, sure: d.sure, gun: d.gun, giris: d.giris, cikis: d.cikis, donem: d.donem, kaynak: d.kaynak || null })); } catch (e) { /* gizli mod */ }
+  }
+  function geriYukle() {
+    var k; try { k = JSON.parse(sessionStorage.getItem('vc.kirala') || 'null'); } catch (e) { k = null; }
+    if (!k) return;
+    var gecerli = function (t) { return typeof t === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t) && t >= BUGUN && t <= SON_GUN ? t : null; };
+    if (k.kaynak === 'sahip' || k.kaynak === 'sirket') kaynakSec(k.kaynak);
+    var sh = k.s ? sehir(k.s) : null;
+    if (sh) d.sehir = sh;
+    if (k.mod === 'yat' || k.mod === 'tur') d.mod = k.mod;
+    if (TEKNE[k.tekne]) d.tekne = k.tekne;
+    if (typeof k.sure === 'string') d.sure = k.sure;
+    if (typeof k.donem === 'string') d.donem = k.donem;
+    d.gun = gecerli(k.gun); d.giris = gecerli(k.giris); d.cikis = d.giris ? gecerli(k.cikis) : null;
+    if (d.kaynak === 'sahip') kaynakSec('sahip');
+  }
   function kaynakSec(k) {
     d.kaynak = k;
     if (k !== 'sahip') return;
@@ -650,6 +671,7 @@
   document.getElementById('ad-secim').addEventListener('click', function (e) { if (e.target.closest('.ad-degistir')) pencereAc(d.sehir.u); });
 
   function guncelle() {
+    kaydet();
     var s = d.sehir, u = s ? V.u[s.u] : null, link = adres();
     document.querySelectorAll('.mod-kart').forEach(function (b) {
       var olmaz = s && ((b.dataset.mod === 'yat' && !s.k) || (b.dataset.mod === 'tur' && !s.t));
@@ -747,6 +769,10 @@
   }
   if (d.kaynak === 'sahip') kaynakSec('sahip');
   if (TEKNE[arama.get('tekne')] && d.mod !== 'tur' && (!d.sehir || d.sehir.k)) { d.tekne = arama.get('tekne'); d.mod = 'yat'; onSecim = true; }
+  // Liman sayfasından ya da tur bağlantısıyla gelen kullanıcı iş ortağı kiralamasına bakıyordur; kaynağı yeniden sordurup başa kaydırmayız.
+  if ((onSecim || d.mod === 'tur') && !d.kaynak) d.kaynak = 'sirket';
+  // Dil değiştirince (aynı sekmede başka dildeki sayfa) yapılan seçimler korunur; bağlantıyla gelen seçim önceliklidir.
+  if (!onSecim && d.mod !== 'tur') geriYukle();
   guncelle();
   if (onSecim) setTimeout(function () { var e = eksikler(); git(e.length ? HEDEF[e[0]] : 'oz-dug', e.length ? 'start' : 'center'); }, 350);
   var gelis = /^#ulke-([a-z]{2})$/.exec(location.hash);

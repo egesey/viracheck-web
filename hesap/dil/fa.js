@@ -1,6 +1,6 @@
 // Hesap sitesi · Farsça paket. Sözlük üretilir (dil/fa-sozluk.js); şablonlar ve tarih/tutar yazımı burada.
 // Tarihler miladi (ay adları Farsça); rakamlar Latin; tutar İngilizce biçimde (₺1,500).
-export { S } from './fa-sozluk.js?v=d1f776d4bf';
+export { S } from './fa-sozluk.js?v=9de552b0aa';
 
 const AY = { Ocak: 'ژانویه', Şubat: 'فوریه', Mart: 'مارس', Nisan: 'آوریل', Mayıs: 'مه', Haziran: 'ژوئن', Temmuz: 'ژوئیه', Ağustos: 'اوت', Eylül: 'سپتامبر', Ekim: 'اکتبر', Kasım: 'نوامبر', Aralık: 'دسامبر' };
 
